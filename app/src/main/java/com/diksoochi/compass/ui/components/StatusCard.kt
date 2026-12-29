@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -103,8 +102,8 @@ fun StatusCard(
         ) {
             Icon(painterResource(content.icon), contentDescription = null, Modifier.size(32.dp))
             Column(Modifier.weight(1f)) {
-                Text(stringResource(content.title), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(content.detail), style = MaterialTheme.typography.bodySmall)
+                WholeWordsText(stringResource(content.title), MaterialTheme.typography.titleSmall)
+                WholeWordsText(stringResource(content.detail), MaterialTheme.typography.bodySmall)
             }
             if (onClick != null) {
                 Icon(

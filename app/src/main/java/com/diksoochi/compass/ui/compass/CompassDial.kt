@@ -177,8 +177,10 @@ private const val TICK_MEDIUM_INNER = 0.905f
 private const val TICK_MINOR_INNER = 0.922f
 private const val NUMBER_RADIUS = 0.775f
 private const val LABEL_RADIUS = 0.690f
-/** Widest name; it has to clear the ticks on one side and the needle on the other. */
+/** Widest north or south; it has to clear the ticks on one side and the needle on the other. */
 private const val LABEL_MAX_WIDTH = 0.345f
+/** Widest east or west. Only the hub is beside them, so a long name may reach further in. */
+private const val SIDE_LABEL_MAX_WIDTH = 0.500f
 private const val NEEDLE_TIP = 0.510f
 private const val HUB_RADIUS = 0.295f
 
@@ -282,22 +284,22 @@ private fun dialMarks(
     density: Density,
 ): List<DialMark> {
     val cardinals = listOf(labels.north, labels.east, labels.south, labels.west)
-    // Keep the longest name inside its ring at every angle, whatever the language.
-    val probe = cardinals.maxOf {
-        measurer.measureAt(it, baseStyle, radius * 0.13f, FontWeight.Bold, colors.label, density).size.width
+    // All four have the same size, so that the longest fits at every angle, whatever the language.
+    val scale = cardinals.withIndex().minOf { (index, name) ->
+        val room = radius * if (index % 2 == 0) LABEL_MAX_WIDTH else SIDE_LABEL_MAX_WIDTH
+        room / measurer.measureAt(name, baseStyle, radius * 0.13f, FontWeight.Bold, colors.label, density).size.width
     }
-    val labelSize = radius * 0.13f * minOf(1f, radius * LABEL_MAX_WIDTH / probe)
+    val labelSize = radius * 0.13f * minOf(1f, scale)
 
     return DIAL_NUMBERS.mapIndexed { index, degree ->
         if (degree % 90 == 0) {
             val color = if (degree == 0) colors.north else colors.label
-            DialMark(
-                degrees = degree.toFloat(),
-                radiusFraction = LABEL_RADIUS,
-                layout = measurer.measureAt(
-                    cardinals[degree / 90], baseStyle, labelSize, FontWeight.Bold, color, density,
-                ),
+            val name = measurer.measureAt(
+                cardinals[degree / 90], baseStyle, labelSize, FontWeight.Bold, color, density,
             )
+            // A wide name keeps the same distance from the rim, so its centre moves inwards.
+            val excess = (name.size.width / radius - LABEL_MAX_WIDTH).coerceAtLeast(0f)
+            DialMark(degrees = degree.toFloat(), radiusFraction = LABEL_RADIUS - excess / 2f, layout = name)
         } else {
             DialMark(
                 degrees = degree.toFloat(),
