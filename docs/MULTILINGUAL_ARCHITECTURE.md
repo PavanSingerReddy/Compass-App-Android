@@ -89,9 +89,9 @@ do Bengali and Assamese. The language is also passed to the text renderer, so th
 ### Numbers
 
 Use `AppLanguage.formatNumber()`, or `pluralNumberResource()` for a text with a `%d` placeholder, never `toString()`.
-Both write the digits that are usual for the language. Bengali, Assamese, Marathi, Nepali and Santali have their own digits, such as ४५ in
-Marathi; the other apps show 45. Android decides which ones, and an old version that does not know a language
-writes 45. A language whose tag names a script always gets the digits 0 to 9, see
+Both write the digits that are usual for the language. Bengali, Assamese, Marathi, Nepali and Santali have their own
+digits, such as ४५ in Marathi; the other apps show 45. Android decides which ones, and an old version that does not
+know a language writes 45. A language whose tag names a script always gets the digits 0 to 9, see
 [A language with several scripts](#a-language-with-several-scripts).
 
 The figure of 8 in the calibration texts is a shape, not a number. Always write the Latin 8, because ८ and ৮ look
