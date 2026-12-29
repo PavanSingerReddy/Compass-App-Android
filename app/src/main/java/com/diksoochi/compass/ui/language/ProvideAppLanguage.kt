@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import android.content.res.Resources
 import android.view.ContextThemeWrapper
 import android.view.View
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -13,6 +14,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.LayoutDirection
 import com.diksoochi.compass.data.AppLanguage
 import com.diksoochi.compass.data.Edition
@@ -63,7 +65,25 @@ fun ProvideAppLanguage(language: AppLanguage, content: @Composable () -> Unit) {
 fun companionStringResource(@StringRes id: Int): String = LocalCompanionResources.current.getString(id)
 
 /** [value] in the digits its readers expect: 45 in Telugu, ४५ in Marathi. */
-fun AppLanguage.formatNumber(value: Int): String = String.format(Locale.forLanguageTag(tag), "%d", value)
+fun AppLanguage.formatNumber(value: Int): String = String.format(numberLocale, "%d", value)
+
+/** Like `pluralStringResource` with arguments, but the numbers have the digits of [formatNumber]. */
+@Composable
+@ReadOnlyComposable
+fun pluralNumberResource(@PluralsRes id: Int, count: Int, vararg arguments: Any): String =
+    String.format(LocalAppLanguage.current.numberLocale, pluralStringResource(id, count), *arguments)
+
+/**
+ * A language whose tag names a script always gets the digits 0 to 9. An Android that does not know the language in
+ * this script would write the digits of its usual one: Arabic digits in Sindhi, although the text is in Devanagari.
+ * The wish must not be part of [AppLanguage.tag], because Android 8 would not find the texts any more.
+ */
+private val AppLanguage.numberLocale: Locale
+    get() {
+        val locale = Locale.forLanguageTag(tag)
+        if (locale.script.isEmpty()) return locale
+        return Locale.Builder().setLocale(locale).setUnicodeLocaleKeyword("nu", "latn").build()
+    }
 
 private val Configuration.readingDirection: LayoutDirection
     get() = if (layoutDirection == View.LAYOUT_DIRECTION_RTL) LayoutDirection.Rtl else LayoutDirection.Ltr
