@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">होकायंत्र</string>
+    <string name="app_subtitle">Marathi Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">उत्तर</string>
+    <string name="direction_north_east">ईशान्य</string>
+    <string name="direction_east">पूर्व</string>
+    <string name="direction_south_east">आग्नेय</string>
+    <string name="direction_south">दक्षिण</string>
+    <string name="direction_south_west">नैऋत्य</string>
+    <string name="direction_west">पश्चिम</string>
+    <string name="direction_north_west">वायव्य</string>
+
+    <!-- Compass -->
+    <string name="your_direction">तुमची दिशा</string>
+    <string name="degrees">अंश</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">होकायंत्र. तुमची दिशा %1$s, %2$d अंश.</item>
+        <item quantity="other">होकायंत्र. तुमची दिशा %1$s, %2$d अंश.</item>
+    </plurals>
+    <string name="compass_starting">होकायंत्र सुरू होत आहे…</string>
+    <string name="compass_starting_detail">कृपया थोडे थांबा</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">सेन्सरची स्थिती</string>
+    <string name="status_good">चांगली अचूकता</string>
+    <string name="status_good_detail">व्यवस्थित काम करत आहे</string>
+    <string name="status_fair">मध्यम अचूकता</string>
+    <string name="status_fair_detail">दिशेत थोडा फरक असू शकतो</string>
+    <string name="status_low">कमी अचूकता</string>
+    <string name="status_low_detail">सुधारण्यासाठी येथे दाबा</string>
+    <string name="status_needs_calibration">कॅलिब्रेशन आवश्यक आहे</string>
+    <string name="status_needs_calibration_detail">ही दिशा चुकीची असू शकते. येथे दाबा</string>
+    <string name="status_interference">चुंबकीय अडथळा आहे</string>
+    <string name="status_interference_detail">फोन लोखंड आणि चुंबकापासून दूर ठेवा</string>
+    <string name="sensor_missing">आवश्यक सेन्सर नाही</string>
+    <string name="sensor_missing_detail">दिशा ओळखण्यासाठी लागणारा चुंबकीय सेन्सर या फोनमध्ये नाही. त्यामुळे या फोनवर होकायंत्र चालणार नाही.</string>
+    <string name="sensor_not_responding">सेन्सर प्रतिसाद देत नाही</string>
+    <string name="sensor_not_responding_detail">ॲप बंद करून पुन्हा उघडा</string>
+
+    <!-- Navigation -->
+    <string name="calibration">कॅलिब्रेशन</string>
+    <string name="settings">सेटिंग्ज</string>
+    <string name="how_to_use">कसे वापरावे?</string>
+    <string name="back">मागे</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">फोन हलवा</string>
+    <string name="calibration_instruction">फोन हवेत इंग्रजी 8 च्या आकारात हळूहळू फिरवा.</string>
+    <string name="calibration_repeat">असे चार-पाच वेळा करा.</string>
+    <string name="calibration_note">होकायंत्राचा सेन्सर फोन स्वतःच दुरुस्त करतो. असे फिरवल्याने त्याला मदत होते.</string>
+    <string name="calibration_done">समजले</string>
+    <string name="calibration_animation_description">इंग्रजी 8 च्या आकारात फोन फिरवण्याचे चित्र</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">फोन सपाट धरा</string>
+    <string name="howto_hold_body">स्क्रीन वरच्या बाजूला ठेवून फोन तळहातावर ठेवा.</string>
+    <string name="howto_turn_title">हळूहळू वळा</string>
+    <string name="howto_turn_body">तुम्ही ज्या दिशेला तोंड कराल, त्या दिशेचे नाव वर मोठ्या अक्षरांत दिसेल.</string>
+    <string name="howto_needle_title">सोनेरी काटा उत्तर दाखवतो</string>
+    <string name="howto_needle_body">तुम्ही कोणत्याही बाजूला वळलात, तरी सोनेरी काटा नेहमी उत्तरच दाखवतो.</string>
+    <string name="howto_magnet_title">चुंबकापासून दूर ठेवा</string>
+    <string name="howto_magnet_body">स्पीकर, लोखंडी वस्तू किंवा चुंबक असलेले फोनचे कव्हर जवळ असल्यास दिशा चुकीची दिसू शकते.</string>
+    <string name="howto_outdoors_title">मोकळ्या जागेत अधिक अचूक</string>
+    <string name="howto_outdoors_body">घराबाहेर मोकळ्या जागेत दिशा अधिक अचूक दिसते. वाहनात फरक पडू शकतो.</string>
+    <string name="howto_calibrate_title">दिशा चुकीची वाटल्यास</string>
+    <string name="howto_calibrate_body">फोन हवेत इंग्रजी 8 च्या आकारात चार-पाच वेळा हळूहळू फिरवा. त्यामुळे अचूकता वाढते.</string>
+
+    <!-- Settings -->
+    <string name="language">भाषा</string>
+    <string name="theme">स्क्रीनचा रंग</string>
+    <string name="theme_light">फिकट रंग</string>
+    <string name="theme_dark">गडद रंग</string>
+    <string name="theme_system">फोनप्रमाणे</string>
+    <string name="direction_alerts">दिशा बदलल्यावर</string>
+    <string name="haptics">व्हायब्रेशन</string>
+    <string name="haptics_detail">फोन हलकेच थरथरतो</string>
+    <string name="sound">आवाज</string>
+    <string name="sound_detail">हलका आवाज येतो</string>
+    <string name="about">ॲपबद्दल</string>
+
+    <!-- About -->
+    <string name="about_description">योग्य दिशा दाखवणारे एक सोपे होकायंत्र.</string>
+    <string name="about_version">आवृत्ती %1$s</string>
+    <string name="about_privacy_title">तुमची माहिती तुमच्याकडेच राहते</string>
+    <string name="about_privacy_body">या ॲपला इंटरनेट लागत नाही. यात जाहिराती नाहीत आणि ते तुमची कोणतीही माहिती गोळा करत नाही.</string>
+    <string name="about_north_title">हे कोणती उत्तर दिशा दाखवते?</string>
+    <string name="about_north_body">हे होकायंत्र चुंबकीय उत्तर दिशा दाखवते. ती भौगोलिक उत्तर दिशेपेक्षा थोडी वेगळी असू शकते.</string>
+    <string name="about_font">फॉन्ट: %1$s (SIL Open Font License 1.1)</string>
+</resources>
