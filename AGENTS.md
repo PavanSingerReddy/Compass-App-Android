@@ -41,8 +41,8 @@ After every change to code, resources, build files, tests or branches:
 4. Write only what you have checked in the code. Never claim that a test, build or device was tried when
    it was not.
 5. Run `./gradlew testDebugUnitTest`. `DocumentationTest` fails when a file is missing from the file
-   index, a link is dead, or a version or tuning value is out of date. It cannot tell whether an
-   explanation is still correct. That is your part.
+   index, a link is dead, a version or tuning value is out of date, or two apps have the same name. It
+   cannot tell whether an explanation is still correct. That is your part.
 
 If a change affects none of this, leave the documents alone and say so in your summary.
 
