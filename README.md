@@ -1,4 +1,4 @@
-# कम्पास – Maithili Compass
+# मैथिली कम्पास – Maithili Compass
 
 A Maithili-first Android compass designed for older people: one large dial, the direction in big Maithili
 letters, and nothing else in the way. It works offline, asks for no permissions, and has no ads or

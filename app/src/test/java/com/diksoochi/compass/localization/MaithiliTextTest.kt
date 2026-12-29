@@ -23,7 +23,7 @@ class MaithiliTextTest {
 
     @Test
     fun mainWords() = assertTexts(
-        "app_name" to "कम्पास",
+        "app_name" to "मैथिली कम्पास",
         "your_direction" to "अहाँक दिशा",
         "degrees" to "डिग्री",
         "calibration" to "कैलिब्रेशन",
