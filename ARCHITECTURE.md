@@ -38,7 +38,7 @@ nearly every part of the code:
    help.
 
 Technically it is a single-activity app in Kotlin and Jetpack Compose with one Gradle module, `:app`, no
-dependency injection framework and no backend. The Kotlin code is about 3,300 lines long.
+dependency injection framework and no backend. The Kotlin code is about 3,400 lines long, without the tests.
 
 ## Layers
 
@@ -117,7 +117,8 @@ unregistered when nobody does.
 - **The magnetometer always runs.** It is half of the fallback, reports how well the phone is calibrated, and
   reveals nearby magnets.
 - **Without a magnetometer the answer is `SensorMissing`**, even if a rotation vector exists. Such a rotation
-  vector is relative to wherever the phone happened to start and knows nothing about north.
+  vector is relative to wherever the phone happened to start and knows nothing about north. The answer is the same
+  if the phone has neither a rotation vector nor an accelerometer, because its tilt is then unknown.
 
 Sensors deliver 25 readings a second. The dial is animated between them, so a faster rate would only cost
 battery.
@@ -212,7 +213,7 @@ All in one place, as they are written in the code. `DocumentationTest` compares 
 | `CompassReading` | When | On screen |
 |---|---|---|
 | `Starting` | No reading has arrived yet | "…" instead of a direction, a dial without a needle, "Getting ready" |
-| `SensorMissing` | The phone has no magnetometer | No dial at all, a large explanation, no calibration button |
+| `SensorMissing` | The phone has no magnetometer, or no sensor for its tilt | No dial at all, a large explanation, no calibration button |
 | `NotResponding` | The sensors have been silent for too long | "…", a dial without a needle, advice to reopen the app |
 | `Heading` | A real reading | Direction, needle, number and the status below |
 
@@ -275,12 +276,13 @@ All three share `Header`, with the app's name and the settings button. If a long
 system font leaves too little room, the name shrinks to 16sp at the smallest. Where even that would be cut off, it
 is left out, and the button and the dial keep their size.
 
-Phones stay in portrait, set in `AndroidManifest.xml`, so that the screen does not flip while the phone lies
-flat.
+The app stays in portrait, set in `AndroidManifest.xml`, so that the screen does not flip while the phone lies
+flat. Android 16 and later ignore this on displays at least 600 dp wide at their narrowest, so tablets and unfolded
+phones can be turned sideways there and get `WideLayout`. On older versions they show `TallLayout` in portrait.
 
 `DirectionFeedback` vibrates and plays a sound when the settled direction changes, never for the first direction
-after opening. Vibration goes through the view, so it needs no permission and respects the phone's own setting.
-The sound is loaded only while it is switched on.
+after opening. North gets a firmer vibration than the others. Vibration goes through the view, so it needs no
+permission and respects the phone's own setting. The sound is loaded only while it is switched on.
 
 ## The dial
 
@@ -348,15 +350,15 @@ English. The full guide, including how to add a language, is
 - `Color.kt` holds the palette, forest green, ivory and antique gold, as Material 3 colour schemes for light and
   dark, plus `DialColors` for the instrument. The dial is deep green in both.
 - `Theme.kt` applies colours and typography. Dark is the default.
-- `Type.kt` defines the type scale. Nothing outside the dial is smaller than 16sp. Lines are taller than usual for Latin text,
-  because Indian scripts stack signs above and below the letters.
+- `Type.kt` defines the type scale. Nothing outside the dial is smaller than 16sp. Lines are taller than usual for
+  Latin text, because Indian scripts stack signs above and below the letters.
 - Fonts are bundled, because the built-in Indian fonts differ between phone makers. A sans is used for reading and
   a serif for large words, if the script has one.
 - `Buttons.kt` has the one button shape, always an icon with a word. `ButtonGroup` places buttons side by side if
   every word fits and stacks them otherwise, so that no word is ever broken in the middle.
 - `WholeWordsText.kt` is for headings, labels and messages. If one word alone is wider than its place, as happens
-  in languages with long words when the system font is large, the text shrinks until the word fits. Paragraphs use
-  the ordinary `Text` and keep the size the user has chosen.
+  in languages with long words when the system font is large, the text shrinks until the word fits, but never below
+  16 dp. Paragraphs use the ordinary `Text` and keep the size the user has chosen.
 
 ## Accessibility
 
@@ -364,8 +366,8 @@ English. The full guide, including how to add a language, is
   degrees."
 - The direction and the status card are polite live regions: changes are read aloud without interrupting.
 - Status is told by wording and icon shape. Colour only underlines it.
-- Titles are marked as headings. In Settings, a whole row is one touch target with the role of a radio button or
-  a switch.
+- The app's name, the title of each screen and the section titles in Settings are marked as headings. In Settings, a
+  whole row is one touch target with the role of a radio button or a switch.
 - Buttons are at least 52dp tall, the main ones 64dp.
 - All text except that on the dial follows the system font size. Screens scroll when it no longer fits.
 
@@ -411,10 +413,10 @@ Unit tests in `app/src/test` run on the computer in seconds:
 | `SensorQualityTest.kt` | Accuracy levels and magnet detection |
 | `CompassViewModelTest.kt` | Number and name agree, no false headings, sensors shared and switched off |
 | `SettingsRepositoryTest.kt` | The first launch uses the app's own language and the dark theme, choices survive a restart, unknown values and a damaged file are harmless |
-| `TranslationsTest.kt` | Every text in both languages, placeholders intact, no text in Kotlin, no third language |
+| `TranslationsTest.kt` | Every text in both languages, placeholders intact, one script in each file, eight different direction names, the same app name on the launcher and inside, no Indian text in Kotlin, no third language |
 | `FontCoverageTest.kt` | Every bundled font has every letter and digit that the app shows |
 | `TeluguTextTest`, or its counterpart for the app's language | The agreed wording in the app's own language |
-| `DocumentationTest.kt` | This document and the README name the right files, links, versions and values; no two apps have the same name |
+| `DocumentationTest.kt` | The documents name files, links, versions and tuning values that exist; no two apps have the same name, and none is longer than Google Play allows |
 
 `StringFiles.kt` helps the tests in `localization/` read the string files.
 
@@ -422,7 +424,7 @@ Instrumented tests in `app/src/androidTest` need a phone or an emulator:
 
 | File | Checks |
 |---|---|
-| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, reading direction, digits of the right script, everything visible on a 5-inch phone, the buttons at the bottom visible at every text size, the app's name on a narrow phone and in large text, whole words in headings and messages at 200 % |
+| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, a double tap on Back, button size, reading direction, digits of the right script, everything visible on a 5-inch phone, the buttons at the bottom visible at every text size, the app's name on a narrow phone and in large text, whole words in headings and messages at 200 % |
 | `AndroidCompassSourceTest.kt` | On real or emulated sensors: the fallback agrees with the rotation vector within 5° |
 | `MainActivityTest.kt` | The icon returns to the app that was opened from the installer, without a second copy |
 
