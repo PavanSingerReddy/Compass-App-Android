@@ -125,8 +125,14 @@ class CompassFlowTest(private val language: AppLanguage) {
         compose.waitForIdle()
     }
 
-    private fun tapButton(text: String) =
-        compose.onNode(hasText(text) and hasClickAction()).performScrollTo().performClick()
+    private fun tapButton(text: String) {
+        val button = compose.onNode(hasText(text) and hasClickAction())
+        // The buttons at the bottom of a screen are fixed; the others may have to be scrolled to.
+        if (generateSequence(button.fetchSemanticsNode()) { it.parent }.any { SemanticsActions.ScrollBy in it.config }) {
+            button.performScrollTo()
+        }
+        button.performClick()
+    }
 
     @Test
     fun allEightDirectionsAreShownInBothLanguagesOfTheScreen() {
@@ -238,6 +244,35 @@ class CompassFlowTest(private val language: AppLanguage) {
             compose.onNode(hasText(text(label)) and hasClickAction())
                 .assertHasClickAction()
                 .assertHeightIsAtLeast(48.dp)
+        }
+    }
+
+    @Test
+    fun aSmallPhoneShowsEverythingWithoutScrolling() {
+        // As on a 5-inch phone. The status bar and the button bar of the test phone are taken off this height.
+        phone = DeviceConfigurationOverride.ForcedSize(DpSize(360.dp, 640.dp))
+        show(0f)
+        for (label in listOf(
+            R.string.settings, R.string.direction_north, R.string.status_good, R.string.status_good_detail,
+            R.string.calibration, R.string.how_to_use,
+        )) {
+            val node = compose.onNodeWithText(text(label)).assertIsDisplayed().fetchSemanticsNode()
+            assertEquals("cut off: ${text(label)}", node.size.height.toFloat(), node.boundsInRoot.height, 1f)
+        }
+    }
+
+    @Test
+    fun theButtonsAtTheBottomAreVisibleWithoutScrollingWhateverTheTextSize() {
+        val smallPhone = DpSize(360.dp, 640.dp)
+        val halfTheScreen = DpSize(411.dp, 420.dp)
+        val sizes = listOf(1f, 1.15f, 1.3f, 1.5f, 2f).map { smallPhone to it } + (halfTheScreen to 1f)
+        for ((size, scale) in sizes) {
+            phone = DeviceConfigurationOverride.ForcedSize(size) then DeviceConfigurationOverride.FontScale(scale)
+            show(0f)
+            compose.onNode(hasText(text(R.string.calibration)) and hasClickAction()).assertIsDisplayed()
+            compose.onNode(hasText(text(R.string.how_to_use)) and hasClickAction()).assertIsDisplayed()
+            reading.value = CompassReading.SensorMissing
+            compose.onNode(hasText(text(R.string.how_to_use)) and hasClickAction()).assertIsDisplayed()
         }
     }
 
