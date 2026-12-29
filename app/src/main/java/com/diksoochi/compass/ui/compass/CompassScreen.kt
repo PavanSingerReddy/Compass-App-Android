@@ -223,7 +223,8 @@ private fun FittedLine(text: String, style: TextStyle, modifier: Modifier = Modi
 @Composable
 private fun Actions(onOpenCalibration: (() -> Unit)?, onOpenHowTo: () -> Unit) {
     val textStyle = MaterialTheme.typography.labelLarge.copy(fontSize = 17.sp)
-    val padding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+    // Narrow, so that both buttons fit side by side on more phones; spare room is shared out anyway.
+    val padding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
     ButtonGroup {
         if (onOpenCalibration != null) {
             IconTextButton(
