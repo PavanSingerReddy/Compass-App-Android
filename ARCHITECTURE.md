@@ -217,7 +217,8 @@ All in one place, as they are written in the code. `DocumentationTest` compares 
 | `Heading` | A real reading | Direction, needle, number and the status below |
 
 A watchdog in `AndroidCompassSource` notices sensors that exist but never deliver. It first switches from the
-rotation vector to the fallback, and reports `NotResponding` only if that stays silent too.
+rotation vector to the fallback, and reports `NotResponding` only if that stays silent too. It then keeps
+registering both in turn, so the direction returns by itself as soon as one of them delivers.
 
 With a heading, the status card gives one verdict, `SensorStatus`:
 
@@ -260,10 +261,15 @@ and an optional footer.
 
 **The compass screen has three layouts**, chosen from the state and the window's shape:
 
-- `TallLayout`, for portrait. It measures all text first and gives the dial the height that is left. With very
-  large system fonts the dial keeps at least 280 dp and the screen scrolls.
-- `WideLayout`, for tablets and foldables held sideways: dial on one side, words and buttons on the other.
+- `TallLayout`, for portrait. It measures all text first and gives the dial the height that is left. If that would
+  make the dial smaller than 260 dp, as on a 5-inch phone, the line "Your direction" is left out. The dial never
+  gets smaller than 200 dp; with large system fonts the part above the buttons scrolls instead.
+- `WideLayout`, for windows that are wider than high and at least 600 dp wide, such as tablets and foldables held
+  sideways: dial on one side, words and buttons on the other.
 - `SensorMissingLayout`, without a dial.
+
+In `TallLayout` and `SensorMissingLayout` the buttons stay at the bottom of the screen (`ButtonsAtBottom`), whatever
+the size of the phone or the text.
 
 All three share `Header`, with the app's name and the settings button. If a long name, a narrow phone or a large
 system font leaves too little room, the name shrinks to 16sp at the smallest. Where even that would be cut off, it
@@ -313,7 +319,8 @@ It consists of layers, so that a moving frame does as little work as possible:
 | Sound on a new direction | `sound` | Off |
 
 Enums are stored by name, so **entries of `AppLanguage` and `ThemeMode` must never be renamed**. An unknown name
-or an unreadable file leads to the defaults, never to a crash.
+or an unreadable file leads to the defaults, never to a crash. A damaged file is replaced
+(`SettingsRepository.replaceDamagedFile`), so that settings can be saved again.
 
 `SettingsViewModel.settings` is `null` until the file has been read. That is what the splash screen waits for.
 
@@ -400,7 +407,7 @@ Unit tests in `app/src/test` run on the computer in seconds:
 | `HeadingStabilizersTest.kt` | A calm number and calm vibration |
 | `SensorQualityTest.kt` | Accuracy levels and magnet detection |
 | `CompassViewModelTest.kt` | Number and name agree, no false headings, sensors shared and switched off |
-| `SettingsRepositoryTest.kt` | Choices survive a restart, unknown values are harmless |
+| `SettingsRepositoryTest.kt` | Choices survive a restart, unknown values and a damaged file are harmless |
 | `TranslationsTest.kt` | Every text in both languages, placeholders intact, no text in Kotlin, no third language |
 | `FontCoverageTest.kt` | Every bundled font has every letter and digit that the app shows |
 | `TeluguTextTest`, or its counterpart for the app's language | The agreed wording in the app's own language |
@@ -412,7 +419,7 @@ Instrumented tests in `app/src/androidTest` need a phone or an emulator:
 
 | File | Checks |
 |---|---|
-| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, reading direction, the app's name on a narrow phone and in large text, whole words in headings and messages at 200 % |
+| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, reading direction, everything visible on a 5-inch phone, the buttons at the bottom visible at every text size, the app's name on a narrow phone and in large text, whole words in headings and messages at 200 % |
 | `AndroidCompassSourceTest.kt` | On real or emulated sensors: the fallback agrees with the rotation vector within 5° |
 
 `CompassFlowTest` replaces `CompassSource` with a scripted one, so it can also show states that an emulator
@@ -435,6 +442,7 @@ Those need a person.
 | Heading and text are separate streams | Text changes rarely, the dial every frame |
 | No needle without a reading | A compass that points somewhere looks as if it knew |
 | The app's name is left out when there is no room for it | Stacking it above the settings button would take height from the dial, and half a name looks broken |
+| The buttons of the compass screen do not scroll | On a small phone or with large text they were below the edge of the screen, and nothing showed that they were there |
 | The calibration button only says "OK" | The app cannot calibrate the sensor, only show the movement that helps the phone do so |
 | Compose BOM 2026.09.00 | Later versions need compile SDK 37.1. Lint reports the available update; that is expected |
 | Espresso is named explicitly | The version that Compose brings along crashes on current Android |
