@@ -20,15 +20,30 @@ import com.diksoochi.compass.ui.language.localeList
  * @property text for everything that is read.
  * @property display only for large words: the direction, the app name and screen titles.
  * @property lineHeightScale for scripts that need taller or shorter lines than Telugu.
- * @property displayAlignment where large words sit in their line. A font that reserves much more room
- *   below the letters than above needs [LineHeightStyle.Alignment.Bottom] to look centred.
+ * @property displayLineStyle how large words sit in their line. The default suits fonts that fit into
+ *   the line heights below; [CompactLines] is for fonts that reserve more room than that.
  */
 @Immutable
 class ScriptFonts(
     val text: FontFamily,
     val display: FontFamily,
     val lineHeightScale: Float = 1f,
-    val displayAlignment: LineHeightStyle.Alignment = LineHeightStyle.Alignment.Center,
+    val displayLineStyle: LineHeightStyle = CenteredLines,
+)
+
+private val CenteredLines = LineHeightStyle(
+    alignment = LineHeightStyle.Alignment.Center,
+    trim = LineHeightStyle.Trim.None,
+)
+
+/**
+ * Keeps to the line height although the font asks for more, and takes the difference from the empty
+ * space below the letters. Only tight mode together with trimming does this.
+ */
+internal val CompactLines = LineHeightStyle(
+    alignment = LineHeightStyle.Alignment.Bottom,
+    trim = LineHeightStyle.Trim.Both,
+    mode = LineHeightStyle.Mode.Tight,
 )
 
 val TeluguFonts = ScriptFonts(
@@ -56,10 +71,7 @@ internal fun typographyFor(language: AppLanguage): Typography {
             lineHeight = (lineHeight * fonts.lineHeightScale).sp,
             letterSpacing = 0.sp,
             localeList = language.localeList,
-            lineHeightStyle = LineHeightStyle(
-                alignment = if (family === fonts.display) fonts.displayAlignment else LineHeightStyle.Alignment.Center,
-                trim = LineHeightStyle.Trim.None,
-            ),
+            lineHeightStyle = if (family === fonts.display) fonts.displayLineStyle else CenteredLines,
         )
 
     return Typography(
