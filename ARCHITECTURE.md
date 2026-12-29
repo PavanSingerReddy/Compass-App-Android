@@ -338,6 +338,9 @@ English. The full guide, including how to add a language, is
 - `ProvideAppLanguage.kt` wraps all screens in a context with the chosen locale, so `stringResource()` follows the
   choice made inside the app. The phone's language is neither read nor changed. The screen reads from right to left
   if the chosen language does, whatever the phone uses. The dial is drawn, not laid out, so it is never mirrored.
+- Numbers are written with `formatNumber()` or `pluralNumberResource()`, in the digits of the chosen language. A
+  language whose tag names a script always gets 0 to 9, because some versions of Android would use those of another
+  script.
 - The second line under the direction shows the same word in the other language (`AppLanguage.companion`).
 
 ## Theme and text
@@ -419,8 +422,9 @@ Instrumented tests in `app/src/androidTest` need a phone or an emulator:
 
 | File | Checks |
 |---|---|
-| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, reading direction, everything visible on a 5-inch phone, the buttons at the bottom visible at every text size, the app's name on a narrow phone and in large text, whole words in headings and messages at 200 % |
+| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, reading direction, digits of the right script, everything visible on a 5-inch phone, the buttons at the bottom visible at every text size, the app's name on a narrow phone and in large text, whole words in headings and messages at 200 % |
 | `AndroidCompassSourceTest.kt` | On real or emulated sensors: the fallback agrees with the rotation vector within 5° |
+| `MainActivityTest.kt` | The icon returns to the app that was opened from the installer, without a second copy |
 
 `CompassFlowTest` replaces `CompassSource` with a scripted one, so it can also show states that an emulator
 cannot produce, such as a missing sensor.
@@ -443,6 +447,7 @@ Those need a person.
 | No needle without a reading | A compass that points somewhere looks as if it knew |
 | The app's name is left out when there is no room for it | Stacking it above the settings button would take height from the dial, and half a name looks broken |
 | The buttons of the compass screen do not scroll | On a small phone or with large text they were below the edge of the screen, and nothing showed that they were there |
+| The activity is `singleTop` | After "Open" in the installer, Android 8 put a second compass on top of the first when the icon was tapped, and Back led to the same screen again |
 | The calibration button only says "OK" | The app cannot calibrate the sensor, only show the movement that helps the phone do so |
 | Compose BOM 2026.09.00 | Later versions need compile SDK 37.1. Lint reports the available update; that is expected |
 | Espresso is named explicitly | The version that Compose brings along crashes on current Android |
@@ -528,7 +533,7 @@ Paths are relative to `app/src/main/java/com/diksoochi/compass/`.
 | `WholeWordsText.kt` | Headings and messages that shrink rather than break a word |
 | `Illustrations.kt` | Drawings for the tips, and the calibration animation |
 | **`ui/language/`** | |
-| `ProvideAppLanguage.kt` | Shows everything in the chosen language; second-language texts; number format |
+| `ProvideAppLanguage.kt` | Shows everything in the chosen language; second-language texts; the digits of numbers |
 | `LanguageAppearance.kt` | Name and fonts of each language |
 | **`ui/theme/`** | |
 | `Color.kt` | Palette, colour schemes, dial colours |
