@@ -29,7 +29,7 @@ everything that is not about languages, see [ARCHITECTURE.md](../ARCHITECTURE.md
 | `feature/nepali` | कम्पास | Nepali, English | `values-ne` | Devanagari |
 | `feature/maithili` | कम्पास | Maithili, English | `values-mai` | Devanagari |
 | `feature/santali` | ᱠᱚᱢᱯᱟᱥ | Santali, English | `values-sat` | Ol Chiki |
-| `feature/sindhi` | قطب نما | Sindhi, English | `values-sd` | Arabic, right to left |
+| `feature/sindhi` | क़ुतुबनुमा | Sindhi, English | `values-b+sd+Deva` | Devanagari |
 
 There is no `main` branch. `feature/telugu` takes its place: new languages start from it, and shared
 improvements go there first.
@@ -83,13 +83,13 @@ which is English, or the edition's own language when the app is in English.
 
 `ScriptFonts` holds the fonts of one script, a `lineHeightScale`, because some scripts need taller
 lines, and a `displayLineStyle`, because some fonts reserve too much empty space below large words.
-Languages that share a script share the fonts: Hindi, Marathi, Nepali and Maithili use the same files, and so do
-Bengali and Assamese. The language is also passed to the text renderer, so that Marathi gets Marathi letter shapes.
+Languages that share a script share the fonts: Hindi, Marathi, Nepali, Maithili and Sindhi use the same files, and so
+do Bengali and Assamese. The language is also passed to the text renderer, so that Marathi gets Marathi letter shapes.
 
 ### Numbers
 
 Use `AppLanguage.formatNumber()` or a `%d` placeholder, never `toString()`. Both write the digits that
-are usual for the language. Bengali, Assamese, Marathi, Nepali, Santali and Sindhi have their own digits, such as ४५ in
+are usual for the language. Bengali, Assamese, Marathi, Nepali and Santali have their own digits, such as ४५ in
 Marathi; the other apps show 45. Android decides which ones, and an old version that does not know a language
 writes 45.
 
@@ -102,7 +102,7 @@ or a line may break between the two.
 A language written from right to left needs no extra code. `ProvideAppLanguage` sets the direction from the
 language, rows and back arrows follow, and the dial stays as it is. In new screens use `start` and `end`, never
 `left` and `right`, `placeRelative` instead of `place`, and `android:autoMirrored="true"` for icons that point
-along the text. The Sindhi app is the one to try such changes on.
+along the text. None of the apps is written from right to left today, so nothing tests this. Try it before you add one.
 
 ## Add a language app, step by step
 
@@ -154,9 +154,8 @@ Check three things, because the Noto families differ:
 - The Latin letters really get bolder in SemiBold and Bold. If they do not, as in Noto Sans Kannada, copy them from
   Noto Sans and Noto Serif.
 - Letters sit in the middle of their line, so that a word on a button is level with its icon. If they do not, set
-  the ascent and descent in the font file, as was done for Kannada, Odia and Sindhi.
-- There is a serif. Ol Chiki has none, so the Santali app uses the bold sans for large words, and Sindhi uses Noto
-  Naskh Arabic.
+  the ascent and descent in the font file, as was done for Kannada and Odia.
+- There is a serif. Ol Chiki has none, so the Santali app uses the bold sans for large words.
 
 A language in Devanagari, such as Marathi, can take the files from the Hindi branch instead:
 
@@ -182,7 +181,7 @@ val TamilFonts = ScriptFonts(
 
 | File | Change |
 |---|---|
-| `AppLanguage.kt` | `TELUGU("te-IN")` becomes `TAMIL("ta-IN")`. Name the script in the tag if the language has several: `sd-IN` alone would mean Sindhi in Devanagari, so the Sindhi app uses `sd-Arab-IN` |
+| `AppLanguage.kt` | `TELUGU("te-IN")` becomes `TAMIL("ta-IN")`. For a language with several scripts, see [below](#a-language-with-several-scripts) |
 | `LanguageAppearance.kt` | The Telugu line in `nameRes` and in `fonts` becomes Tamil |
 | `languages.xml` | `language_telugu` becomes `<string name="language_tamil" translatable="false">தமிழ்</string>`; name the new fonts in `bundled_typefaces` |
 | `Edition.kt` | `defaultLanguage = AppLanguage.TAMIL` |
@@ -198,6 +197,17 @@ forgotten there. Settings shows the new language without further changes.
 
 Do not change the `applicationId` after an app has been published: phones would treat it as a different
 app.
+
+### A language with several scripts
+
+Android assumes one script for each language, and for Sindhi that is Arabic. The Sindhi app is written in Devanagari,
+as is usual in India, so it names the script in three places. Without it, Android shows the English texts instead.
+
+| Place | Sindhi |
+|---|---|
+| Tag in `AppLanguage.kt` | `sd-Deva-IN` |
+| Folder of the texts | `values-b+sd+Deva` |
+| `localeFilters` in `app/build.gradle.kts` | `"b+sd+Deva"` |
 
 ## Test a language
 
