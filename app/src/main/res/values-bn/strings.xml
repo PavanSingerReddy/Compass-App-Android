@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">কম্পাস</string>
+    <string name="app_subtitle">Bengali Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">উত্তর</string>
+    <string name="direction_north_east">উত্তর-পূর্ব</string>
+    <string name="direction_east">পূর্ব</string>
+    <string name="direction_south_east">দক্ষিণ-পূর্ব</string>
+    <string name="direction_south">দক্ষিণ</string>
+    <string name="direction_south_west">দক্ষিণ-পশ্চিম</string>
+    <string name="direction_west">পশ্চিম</string>
+    <string name="direction_north_west">উত্তর-পশ্চিম</string>
+
+    <!-- Compass -->
+    <string name="your_direction">আপনার দিক</string>
+    <string name="degrees">ডিগ্রি</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">কম্পাস। আপনার দিক %1$s, %2$d ডিগ্রি।</item>
+        <item quantity="other">কম্পাস। আপনার দিক %1$s, %2$d ডিগ্রি।</item>
+    </plurals>
+    <string name="compass_starting">কম্পাস চালু হচ্ছে…</string>
+    <string name="compass_starting_detail">একটু অপেক্ষা করুন</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">সেন্সরের অবস্থা</string>
+    <string name="status_good">নির্ভুলতা ভালো</string>
+    <string name="status_good_detail">ঠিকমতো কাজ করছে</string>
+    <string name="status_fair">নির্ভুলতা মাঝারি</string>
+    <string name="status_fair_detail">দিক সামান্য আলাদা হতে পারে</string>
+    <string name="status_low">নির্ভুলতা কম</string>
+    <string name="status_low_detail">ঠিক করতে এখানে চাপুন</string>
+    <string name="status_needs_calibration">ক্যালিব্রেশন দরকার</string>
+    <string name="status_needs_calibration_detail">এই দিক ভুল হতে পারে। এখানে চাপুন</string>
+    <string name="status_interference">চুম্বকের বাধা রয়েছে</string>
+    <string name="status_interference_detail">ফোনটি লোহা ও চুম্বক থেকে দূরে রাখুন</string>
+    <string name="sensor_missing">প্রয়োজনীয় সেন্সর নেই</string>
+    <string name="sensor_missing_detail">দিক জানার জন্য যে চৌম্বক সেন্সর দরকার, তা এই ফোনে নেই। তাই এই ফোনে কম্পাস কাজ করবে না।</string>
+    <string name="sensor_not_responding">সেন্সর সাড়া দিচ্ছে না</string>
+    <string name="sensor_not_responding_detail">অ্যাপটি বন্ধ করে আবার খুলুন</string>
+
+    <!-- Navigation -->
+    <string name="calibration">ক্যালিব্রেশন</string>
+    <string name="settings">সেটিংস</string>
+    <string name="how_to_use">ব্যবহারবিধি</string>
+    <string name="back">ফিরে যান</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">ফোনটি নাড়ান</string>
+    <string name="calibration_instruction">ফোনটি হাতে নিয়ে বাতাসে ধীরে ধীরে ইংরেজি 8-এর মতো করে ঘোরান।</string>
+    <string name="calibration_repeat">এভাবে চার-পাঁচবার করুন।</string>
+    <string name="calibration_note">ফোন নিজেই তার কম্পাস সেন্সর ঠিক করে নেয়। এভাবে ঘোরালে সেই কাজে সাহায্য হয়।</string>
+    <string name="calibration_done">বুঝেছি</string>
+    <string name="calibration_animation_description">ইংরেজি 8-এর মতো করে ফোন ঘোরানোর ছবি</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">ফোনটি সমান করে ধরুন</string>
+    <string name="howto_hold_body">স্ক্রিন উপরের দিকে রেখে ফোনটি হাতের তালুতে রাখুন।</string>
+    <string name="howto_turn_title">ধীরে ধীরে ঘুরুন</string>
+    <string name="howto_turn_body">আপনি যেদিকে মুখ করবেন, সেই দিকের নাম উপরে বড় অক্ষরে দেখা যাবে।</string>
+    <string name="howto_needle_title">সোনালি কাঁটা উত্তর দিক দেখায়</string>
+    <string name="howto_needle_body">আপনি যেদিকেই ঘুরুন, সোনালি কাঁটা সবসময় উত্তর দিকই দেখাবে।</string>
+    <string name="howto_magnet_title">চুম্বক থেকে দূরে রাখুন</string>
+    <string name="howto_magnet_body">স্পিকার, লোহার জিনিস বা চুম্বক লাগানো ফোনের কভার কাছে থাকলে দিক ভুল দেখাতে পারে।</string>
+    <string name="howto_outdoors_title">খোলা জায়গায় ভালো কাজ করে</string>
+    <string name="howto_outdoors_body">ঘরের বাইরে খোলা জায়গায় দিক আরও ঠিকমতো দেখা যায়। গাড়িতে দিক আলাদা দেখাতে পারে।</string>
+    <string name="howto_calibrate_title">দিক ভুল মনে হলে</string>
+    <string name="howto_calibrate_body">ফোনটি বাতাসে ধীরে ধীরে ইংরেজি 8-এর মতো করে চার-পাঁচবার ঘোরান। এতে নির্ভুলতা বাড়ে।</string>
+
+    <!-- Settings -->
+    <string name="language">ভাষা</string>
+    <string name="theme">স্ক্রিনের রং</string>
+    <string name="theme_light">হালকা রং</string>
+    <string name="theme_dark">গাঢ় রং</string>
+    <string name="theme_system">ফোনে যেমন আছে</string>
+    <string name="direction_alerts">দিক বদলালে</string>
+    <string name="haptics">কম্পন</string>
+    <string name="haptics_detail">ফোন হালকা কাঁপবে</string>
+    <string name="sound">শব্দ</string>
+    <string name="sound_detail">মৃদু শব্দ শোনা যাবে</string>
+    <string name="about">অ্যাপ সম্পর্কে</string>
+
+    <!-- About -->
+    <string name="about_description">সঠিক দিক দেখানোর একটি সহজ কম্পাস।</string>
+    <string name="about_version">সংস্করণ %1$s</string>
+    <string name="about_privacy_title">আপনার তথ্য আপনার কাছেই থাকে</string>
+    <string name="about_privacy_body">এই অ্যাপের ইন্টারনেট লাগে না। এতে বিজ্ঞাপন নেই এবং এটি আপনার কোনো তথ্য সংগ্রহ করে না।</string>
+    <string name="about_north_title">এটি কোন উত্তর দেখায়?</string>
+    <string name="about_north_body">এই কম্পাস চৌম্বক উত্তর দেখায়। ভৌগোলিক উত্তর থেকে তা সামান্য আলাদা হতে পারে।</string>
+    <string name="about_font">ফন্ট: %1$s (SIL Open Font License 1.1)</string>
+</resources>
