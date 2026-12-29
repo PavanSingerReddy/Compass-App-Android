@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">திசைகாட்டி</string>
+    <string name="app_subtitle">Tamil Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">வடக்கு</string>
+    <string name="direction_north_east">வடகிழக்கு</string>
+    <string name="direction_east">கிழக்கு</string>
+    <string name="direction_south_east">தென்கிழக்கு</string>
+    <string name="direction_south">தெற்கு</string>
+    <string name="direction_south_west">தென்மேற்கு</string>
+    <string name="direction_west">மேற்கு</string>
+    <string name="direction_north_west">வடமேற்கு</string>
+
+    <!-- Compass -->
+    <string name="your_direction">உங்கள் திசை</string>
+    <string name="degrees">டிகிரி</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">திசைகாட்டி. உங்கள் திசை %1$s, %2$d டிகிரி.</item>
+        <item quantity="other">திசைகாட்டி. உங்கள் திசை %1$s, %2$d டிகிரி.</item>
+    </plurals>
+    <string name="compass_starting">திசைகாட்டி தயாராகிறது…</string>
+    <string name="compass_starting_detail">ஒரு நொடி பொறுங்கள்</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">சென்சார் நிலை</string>
+    <string name="status_good">நல்ல துல்லியம்</string>
+    <string name="status_good_detail">சரியாக வேலை செய்கிறது</string>
+    <string name="status_fair">மிதமான துல்லியம்</string>
+    <string name="status_fair_detail">சிறிது வித்தியாசம் இருக்கலாம்</string>
+    <string name="status_low">குறைந்த துல்லியம்</string>
+    <string name="status_low_detail">சரிசெய்ய இங்கே தொடுங்கள்</string>
+    <string name="status_needs_calibration">திசைகாட்டியைச் சரிசெய்யவும்</string>
+    <string name="status_needs_calibration_detail">இந்தத் திசை தவறாக இருக்கலாம். இங்கே தொடுங்கள்</string>
+    <string name="status_interference">காந்த இடையூறு உள்ளது</string>
+    <string name="status_interference_detail">இரும்பு, காந்தங்களிலிருந்து ஃபோனைத் தள்ளி வையுங்கள்</string>
+    <string name="sensor_missing">தேவையான சென்சார் இல்லை</string>
+    <string name="sensor_missing_detail">திசையைக் கண்டறியத் தேவையான காந்த சென்சார் இந்த ஃபோனில் இல்லை. அதனால் இந்த ஃபோனில் திசைகாட்டி வேலை செய்யாது.</string>
+    <string name="sensor_not_responding">சென்சார் பதிலளிக்கவில்லை</string>
+    <string name="sensor_not_responding_detail">செயலியை மூடிவிட்டு மீண்டும் திறந்து பாருங்கள்</string>
+
+    <!-- Navigation. "Calibration" is given in everyday words: adjusting, putting right. "How to use" is
+         "Help": the literal translation is too long to stand beside the calibration button -->
+    <string name="calibration">சரிசெய்தல்</string>
+    <string name="settings">அமைப்புகள்</string>
+    <string name="how_to_use">உதவி</string>
+    <string name="back">முந்தைய பக்கம்</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">ஃபோனை நகர்த்துங்கள்</string>
+    <string name="calibration_instruction">உங்கள் ஃபோனைக் காற்றில் 8 வடிவில் மெதுவாக நகர்த்துங்கள்.</string>
+    <string name="calibration_repeat">இப்படி நான்கைந்து முறை செய்யுங்கள்.</string>
+    <string name="calibration_note">திசைகாட்டியின் சென்சாரை ஃபோன் தானாகவே சரிசெய்துகொள்ளும். இப்படி நகர்த்துவது அதற்கு உதவும்.</string>
+    <string name="calibration_done">சரி, புரிந்தது</string>
+    <string name="calibration_animation_description">ஃபோனை 8 வடிவில் நகர்த்துவதைக் காட்டும் படம்</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">ஃபோனைச் சமமாகப் பிடியுங்கள்</string>
+    <string name="howto_hold_body">திரை மேலே பார்த்தபடி இருக்க, ஃபோனை உள்ளங்கையில் வையுங்கள்.</string>
+    <string name="howto_turn_title">மெதுவாகத் திரும்புங்கள்</string>
+    <string name="howto_turn_body">நீங்கள் எந்தப் பக்கம் திரும்புகிறீர்களோ, அந்தத் திசையின் பெயர் மேலே பெரிய எழுத்துகளில் தெரியும்.</string>
+    <string name="howto_needle_title">தங்க நிற முள் வடக்கைக் காட்டும்</string>
+    <string name="howto_needle_body">நீங்கள் எந்தப் பக்கம் திரும்பினாலும், தங்க நிற முள் எப்போதும் வடக்கையே காட்டும்.</string>
+    <string name="howto_magnet_title">காந்தங்களிலிருந்து தள்ளி வையுங்கள்</string>
+    <string name="howto_magnet_body">ஸ்பீக்கர், இரும்புப் பொருட்கள், காந்தம் உள்ள ஃபோன் கவர் ஆகியவை அருகில் இருந்தால் திசை தவறாகத் தெரியலாம்.</string>
+    <string name="howto_outdoors_title">திறந்த வெளியில் நன்றாக வேலை செய்யும்</string>
+    <string name="howto_outdoors_body">வீட்டுக்கு வெளியே, திறந்த இடத்தில் திசை இன்னும் சரியாகத் தெரியும். வாகனங்களில் வித்தியாசம் வரலாம்.</string>
+    <string name="howto_calibrate_title">திசை தவறாகத் தோன்றினால்</string>
+    <string name="howto_calibrate_body">ஃபோனைக் காற்றில் 8 வடிவில் நான்கைந்து முறை மெதுவாக நகர்த்துங்கள். துல்லியம் மேம்படும்.</string>
+
+    <!-- Settings -->
+    <string name="language">மொழி</string>
+    <string name="theme">திரையின் நிறம்</string>
+    <string name="theme_light">வெளிர் நிறம்</string>
+    <string name="theme_dark">அடர் நிறம்</string>
+    <string name="theme_system">ஃபோனில் உள்ளபடி</string>
+    <string name="direction_alerts">திசை மாறும்போது</string>
+    <string name="haptics">அதிர்வு</string>
+    <string name="haptics_detail">ஃபோன் லேசாக அதிரும்</string>
+    <string name="sound">ஒலி</string>
+    <string name="sound_detail">மெல்லிய ஒலி கேட்கும்</string>
+    <string name="about">செயலி பற்றி</string>
+
+    <!-- About -->
+    <string name="about_description">உங்களுக்குச் சரியான திசையைக் காட்டும் எளிமையான திசைகாட்டி.</string>
+    <string name="about_version">பதிப்பு %1$s</string>
+    <string name="about_privacy_title">உங்கள் தகவல் உங்களிடமே இருக்கும்</string>
+    <string name="about_privacy_body">இந்தச் செயலிக்கு இணையம் தேவையில்லை. விளம்பரங்கள் இல்லை. உங்கள் தகவல்களைச் சேகரிக்காது.</string>
+    <string name="about_north_title">எந்த வடக்கைக் காட்டுகிறது?</string>
+    <string name="about_north_body">இந்தத் திசைகாட்டி காந்த வடக்கைக் காட்டுகிறது. இது புவியியல் வடக்கிலிருந்து சற்று மாறுபடலாம்.</string>
+    <string name="about_font">எழுத்துருக்கள்: %1$s (SIL Open Font License 1.1)</string>
+</resources>

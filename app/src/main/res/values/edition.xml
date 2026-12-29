@@ -4,6 +4,6 @@
     docs/MULTILINGUAL_ARCHITECTURE.md. The launcher shows edition_name whatever the phone's language.
 -->
 <resources>
-    <string name="edition_name" translatable="false">దిక్సూచి</string>
-    <string name="edition_subtitle" translatable="false">Telugu Compass</string>
+    <string name="edition_name" translatable="false">திசைகாட்டி</string>
+    <string name="edition_subtitle" translatable="false">Tamil Compass</string>
 </resources>
