@@ -1,12 +1,12 @@
 package com.diksoochi.compass.localization
 
 import com.diksoochi.compass.data.AppLanguage
+import com.diksoochi.compass.ui.language.formatNumber
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 import java.nio.ByteBuffer
-import java.util.Locale
 
 /**
  * A letter that a bundled font lacks is taken from whatever the phone has, or shown as an empty box.
@@ -19,7 +19,7 @@ class FontCoverageTest {
         val fonts = File(StringFiles.resources, "font").listFiles().orEmpty().filter { it.extension == "ttf" }
         assertTrue("No fonts found", fonts.isNotEmpty())
         val needed = AppLanguage.entries.flatMap { language ->
-            val digits = String.format(Locale.forLanguageTag(language.tag), "%d", 1234567890)
+            val digits = language.formatNumber(1234567890)
             (StringFiles.read(language).values + digits + "°–").flatMap { it.codePoints().toArray().toList() }
         }.toSet().filterNot { Character.isWhitespace(it) || Character.getType(it) == Character.FORMAT.toInt() }
 
