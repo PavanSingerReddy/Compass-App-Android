@@ -341,7 +341,7 @@ English. The full guide, including how to add a language, is
 - `Type.kt` defines the type scale. Nothing outside the dial is smaller than 16sp. Lines are taller than usual for Latin text,
   because Indian scripts stack signs above and below the letters.
 - Fonts are bundled, because the built-in Indian fonts differ between phone makers. A sans is used for reading and
-  a serif for large words.
+  a serif for large words, if the script has one.
 - `Buttons.kt` has the one button shape, always an icon with a word. `ButtonGroup` places buttons side by side if
   every word fits and stacks them otherwise, so that no word is ever broken in the middle.
 - `WholeWordsText.kt` is for headings, labels and messages. If one word alone is wider than its place, as happens
