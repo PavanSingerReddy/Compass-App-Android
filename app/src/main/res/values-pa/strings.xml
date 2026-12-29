@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ਦਿਸ਼ਾ ਸੂਚਕ</string>
+    <string name="app_subtitle">Punjabi Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">ਉੱਤਰ</string>
+    <string name="direction_north_east">ਉੱਤਰ-ਪੂਰਬ</string>
+    <string name="direction_east">ਪੂਰਬ</string>
+    <string name="direction_south_east">ਦੱਖਣ-ਪੂਰਬ</string>
+    <string name="direction_south">ਦੱਖਣ</string>
+    <string name="direction_south_west">ਦੱਖਣ-ਪੱਛਮ</string>
+    <string name="direction_west">ਪੱਛਮ</string>
+    <string name="direction_north_west">ਉੱਤਰ-ਪੱਛਮ</string>
+
+    <!-- Compass -->
+    <string name="your_direction">ਤੁਹਾਡੀ ਦਿਸ਼ਾ</string>
+    <string name="degrees">ਡਿਗਰੀ</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">ਦਿਸ਼ਾ ਸੂਚਕ। ਤੁਹਾਡੀ ਦਿਸ਼ਾ %1$s, %2$d ਡਿਗਰੀ।</item>
+        <item quantity="other">ਦਿਸ਼ਾ ਸੂਚਕ। ਤੁਹਾਡੀ ਦਿਸ਼ਾ %1$s, %2$d ਡਿਗਰੀ।</item>
+    </plurals>
+    <string name="compass_starting">ਦਿਸ਼ਾ ਸੂਚਕ ਚਾਲੂ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="compass_starting_detail">ਥੋੜ੍ਹੀ ਉਡੀਕ ਕਰੋ</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">ਸੈਂਸਰ ਦੀ ਹਾਲਤ</string>
+    <string name="status_good">ਚੰਗੀ ਸਟੀਕਤਾ</string>
+    <string name="status_good_detail">ਠੀਕ ਕੰਮ ਕਰ ਰਿਹਾ ਹੈ</string>
+    <string name="status_fair">ਦਰਮਿਆਨੀ ਸਟੀਕਤਾ</string>
+    <string name="status_fair_detail">ਦਿਸ਼ਾ ਵਿੱਚ ਥੋੜ੍ਹਾ ਫ਼ਰਕ ਹੋ ਸਕਦਾ ਹੈ</string>
+    <string name="status_low">ਘੱਟ ਸਟੀਕਤਾ</string>
+    <string name="status_low_detail">ਠੀਕ ਕਰਨ ਲਈ ਇੱਥੇ ਦਬਾਓ</string>
+    <string name="status_needs_calibration">ਕੈਲੀਬ੍ਰੇਸ਼ਨ ਦੀ ਲੋੜ ਹੈ</string>
+    <string name="status_needs_calibration_detail">ਇਹ ਦਿਸ਼ਾ ਗਲਤ ਹੋ ਸਕਦੀ ਹੈ। ਇੱਥੇ ਦਬਾਓ</string>
+    <string name="status_interference">ਚੁੰਬਕੀ ਰੁਕਾਵਟ ਹੈ</string>
+    <string name="status_interference_detail">ਫ਼ੋਨ ਨੂੰ ਲੋਹੇ ਅਤੇ ਚੁੰਬਕ ਤੋਂ ਦੂਰ ਰੱਖੋ</string>
+    <string name="sensor_missing">ਲੋੜੀਂਦਾ ਸੈਂਸਰ ਨਹੀਂ ਹੈ</string>
+    <string name="sensor_missing_detail">ਦਿਸ਼ਾ ਜਾਣਨ ਲਈ ਲੋੜੀਂਦਾ ਚੁੰਬਕੀ ਸੈਂਸਰ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਇਸ ਲਈ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਦਿਸ਼ਾ ਸੂਚਕ ਕੰਮ ਨਹੀਂ ਕਰੇਗਾ।</string>
+    <string name="sensor_not_responding">ਸੈਂਸਰ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ</string>
+    <string name="sensor_not_responding_detail">ਐਪ ਬੰਦ ਕਰਕੇ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ</string>
+
+    <!-- Navigation -->
+    <string name="calibration">ਕੈਲੀਬ੍ਰੇਸ਼ਨ</string>
+    <string name="settings">ਸੈਟਿੰਗਾਂ</string>
+    <string name="how_to_use">ਵਰਤੋਂ ਦਾ ਤਰੀਕਾ</string>
+    <string name="back">ਪਿੱਛੇ</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">ਫ਼ੋਨ ਨੂੰ ਘੁਮਾਓ</string>
+    <string name="calibration_instruction">ਫ਼ੋਨ ਨੂੰ ਹਵਾ ਵਿੱਚ ਹੌਲੀ-ਹੌਲੀ ਅੰਗਰੇਜ਼ੀ ਦੇ 8 ਵਾਂਗ ਘੁਮਾਓ।</string>
+    <string name="calibration_repeat">ਇਸ ਤਰ੍ਹਾਂ ਚਾਰ-ਪੰਜ ਵਾਰ ਕਰੋ।</string>
+    <string name="calibration_note">ਦਿਸ਼ਾ ਸੂਚਕ ਦੇ ਸੈਂਸਰ ਨੂੰ ਫ਼ੋਨ ਆਪ ਹੀ ਠੀਕ ਕਰਦਾ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਘੁਮਾਉਣ ਨਾਲ ਉਸ ਨੂੰ ਮਦਦ ਮਿਲਦੀ ਹੈ।</string>
+    <string name="calibration_done">ਸਮਝ ਲਿਆ</string>
+    <string name="calibration_animation_description">ਫ਼ੋਨ ਨੂੰ ਅੰਗਰੇਜ਼ੀ ਦੇ 8 ਵਾਂਗ ਘੁਮਾਉਣ ਦੀ ਤਸਵੀਰ</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">ਫ਼ੋਨ ਨੂੰ ਪੱਧਰਾ ਫੜੋ</string>
+    <string name="howto_hold_body">ਸਕ੍ਰੀਨ ਉੱਪਰ ਵੱਲ ਰੱਖ ਕੇ ਫ਼ੋਨ ਨੂੰ ਹਥੇਲੀ ਉੱਤੇ ਰੱਖੋ।</string>
+    <string name="howto_turn_title">ਹੌਲੀ-ਹੌਲੀ ਘੁੰਮੋ</string>
+    <string name="howto_turn_body">ਤੁਸੀਂ ਜਿਸ ਪਾਸੇ ਮੂੰਹ ਕਰੋਗੇ, ਉਸ ਦਿਸ਼ਾ ਦਾ ਨਾਂ ਉੱਪਰ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ ਦਿਸੇਗਾ।</string>
+    <string name="howto_needle_title">ਸੁਨਹਿਰੀ ਸੂਈ ਉੱਤਰ ਦਿਖਾਉਂਦੀ ਹੈ</string>
+    <string name="howto_needle_body">ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਪਾਸੇ ਘੁੰਮੋ, ਸੁਨਹਿਰੀ ਸੂਈ ਹਮੇਸ਼ਾ ਉੱਤਰ ਦਿਸ਼ਾ ਹੀ ਦਿਖਾਉਂਦੀ ਹੈ।</string>
+    <string name="howto_magnet_title">ਚੁੰਬਕ ਤੋਂ ਦੂਰ ਰੱਖੋ</string>
+    <string name="howto_magnet_body">ਸਪੀਕਰ, ਲੋਹੇ ਦੀਆਂ ਚੀਜ਼ਾਂ ਜਾਂ ਚੁੰਬਕ ਵਾਲਾ ਫ਼ੋਨ ਕਵਰ ਨੇੜੇ ਹੋਵੇ ਤਾਂ ਦਿਸ਼ਾ ਗਲਤ ਦਿਸ ਸਕਦੀ ਹੈ।</string>
+    <string name="howto_outdoors_title">ਖੁੱਲ੍ਹੀ ਥਾਂ ਉੱਤੇ ਵਧੇਰੇ ਸਹੀ</string>
+    <string name="howto_outdoors_body">ਘਰ ਤੋਂ ਬਾਹਰ ਖੁੱਲ੍ਹੀ ਥਾਂ ਉੱਤੇ ਦਿਸ਼ਾ ਵਧੇਰੇ ਸਹੀ ਦਿਸਦੀ ਹੈ। ਗੱਡੀ ਵਿੱਚ ਫ਼ਰਕ ਆ ਸਕਦਾ ਹੈ।</string>
+    <string name="howto_calibrate_title">ਜੇ ਦਿਸ਼ਾ ਗਲਤ ਲੱਗੇ</string>
+    <string name="howto_calibrate_body">ਫ਼ੋਨ ਨੂੰ ਹਵਾ ਵਿੱਚ ਹੌਲੀ-ਹੌਲੀ ਅੰਗਰੇਜ਼ੀ ਦੇ 8 ਵਾਂਗ ਚਾਰ-ਪੰਜ ਵਾਰ ਘੁਮਾਓ। ਇਸ ਨਾਲ ਸਟੀਕਤਾ ਵਧਦੀ ਹੈ।</string>
+
+    <!-- Settings -->
+    <string name="language">ਭਾਸ਼ਾ</string>
+    <string name="theme">ਸਕ੍ਰੀਨ ਦਾ ਰੰਗ</string>
+    <string name="theme_light">ਹਲਕਾ ਰੰਗ</string>
+    <string name="theme_dark">ਗੂੜ੍ਹਾ ਰੰਗ</string>
+    <string name="theme_system">ਫ਼ੋਨ ਮੁਤਾਬਕ</string>
+    <string name="direction_alerts">ਜਦੋਂ ਦਿਸ਼ਾ ਬਦਲੇ</string>
+    <string name="haptics">ਵਾਈਬ੍ਰੇਸ਼ਨ</string>
+    <string name="haptics_detail">ਫ਼ੋਨ ਹਲਕਾ ਜਿਹਾ ਥਰਥਰਾਏਗਾ</string>
+    <string name="sound">ਅਵਾਜ਼</string>
+    <string name="sound_detail">ਹਲਕੀ ਜਿਹੀ ਅਵਾਜ਼ ਆਵੇਗੀ</string>
+    <string name="about">ਐਪ ਬਾਰੇ</string>
+
+    <!-- About -->
+    <string name="about_description">ਸਹੀ ਦਿਸ਼ਾ ਦਿਖਾਉਣ ਵਾਲਾ ਸੌਖਾ ਦਿਸ਼ਾ ਸੂਚਕ।</string>
+    <string name="about_version">ਵਰਜਨ %1$s</string>
+    <string name="about_privacy_title">ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਤੁਹਾਡੇ ਕੋਲ ਹੀ ਰਹਿੰਦੀ ਹੈ</string>
+    <string name="about_privacy_body">ਇਸ ਐਪ ਨੂੰ ਇੰਟਰਨੈੱਟ ਦੀ ਲੋੜ ਨਹੀਂ। ਇਸ ਵਿੱਚ ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ ਅਤੇ ਇਹ ਤੁਹਾਡੀ ਕੋਈ ਜਾਣਕਾਰੀ ਇਕੱਠੀ ਨਹੀਂ ਕਰਦੀ।</string>
+    <string name="about_north_title">ਇਹ ਕਿਹੜਾ ਉੱਤਰ ਦਿਖਾਉਂਦਾ ਹੈ?</string>
+    <string name="about_north_body">ਇਹ ਦਿਸ਼ਾ ਸੂਚਕ ਚੁੰਬਕੀ ਉੱਤਰ ਦਿਖਾਉਂਦਾ ਹੈ। ਇਹ ਭੂਗੋਲਿਕ ਉੱਤਰ ਤੋਂ ਥੋੜ੍ਹਾ ਵੱਖਰਾ ਹੋ ਸਕਦਾ ਹੈ।</string>
+    <string name="about_font">ਫ਼ੌਂਟ: %1$s (SIL Open Font License 1.1)</string>
+</resources>
