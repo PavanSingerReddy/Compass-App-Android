@@ -33,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
@@ -57,6 +56,7 @@ import com.diksoochi.compass.ui.components.WholeWordsText
 import com.diksoochi.compass.ui.language.LocalAppLanguage
 import com.diksoochi.compass.ui.language.companionStringResource
 import com.diksoochi.compass.ui.language.formatNumber
+import com.diksoochi.compass.ui.language.pluralNumberResource
 import com.diksoochi.compass.ui.language.inLanguage
 import kotlin.math.max
 import kotlin.math.min
@@ -101,7 +101,7 @@ fun CompassScreen(
                 degreesUnit = stringResource(R.string.degrees),
             ),
             description = if (active != null) {
-                pluralStringResource(
+                pluralNumberResource(
                     R.plurals.compass_description,
                     active.degrees,
                     stringResource(active.direction.nameRes),
