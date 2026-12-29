@@ -21,7 +21,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +39,7 @@ import com.diksoochi.compass.data.AppSettings
 import com.diksoochi.compass.data.Edition
 import com.diksoochi.compass.data.ThemeMode
 import com.diksoochi.compass.ui.components.SubScreen
+import com.diksoochi.compass.ui.components.WholeWordsText
 import com.diksoochi.compass.ui.language.inLanguage
 import com.diksoochi.compass.ui.language.nameRes
 
@@ -117,7 +117,7 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             RowIcon(R.drawable.ic_info)
-            Text(
+            WholeWordsText(
                 text = stringResource(R.string.about),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
@@ -130,7 +130,7 @@ fun SettingsScreen(
 
 @Composable
 private fun SectionTitle(text: String) {
-    Text(
+    WholeWordsText(
         text = text,
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.secondary,
@@ -178,7 +178,7 @@ private fun Choice(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(28.dp))
-            Text(text, style = textStyle, modifier = Modifier.weight(1f))
+            WholeWordsText(text, textStyle, Modifier.weight(1f))
             if (selected) {
                 Icon(
                     painterResource(R.drawable.ic_check_circle),
@@ -210,12 +210,12 @@ private fun ToggleRow(
     ) {
         RowIcon(icon)
         Column(Modifier.weight(1f)) {
-            Text(
+            WholeWordsText(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
-            Text(
+            WholeWordsText(
                 text = detail,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
