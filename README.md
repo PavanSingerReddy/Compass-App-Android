@@ -1,6 +1,6 @@
-# దిక్సూచి (Diksoochi) – Telugu Compass
+# कम्पास – Maithili Compass
 
-A Telugu-first Android compass designed for older people: one large dial, the direction in big Telugu
+A Maithili-first Android compass designed for older people: one large dial, the direction in big Maithili
 letters, and nothing else in the way. It works offline, asks for no permissions, and has no ads or
 tracking.
 
@@ -10,11 +10,11 @@ tracking.
 
 | | |
 |---|---|
-| Languages in the app | Telugu (first launch) and English |
-| Git branch | `feature/telugu`, the default branch |
-| Application id | `com.diksoochi.compass` |
-| Texts | `app/src/main/res/values-te/strings.xml`, English in `app/src/main/res/values/strings.xml` |
-| Fonts | Noto Sans Telugu, Noto Serif Telugu |
+| Languages in the app | Maithili (first launch) and English |
+| Git branch | `feature/maithili` |
+| Application id | `com.diksoochi.compass.maithili` |
+| Texts | `app/src/main/res/values-mai/strings.xml`, English in `app/src/main/res/values/strings.xml` |
+| Fonts | Noto Sans Devanagari, Noto Serif Devanagari |
 
 Every language is an app of its own, built from the same code on its own branch. The apps can be installed side
 by side. All editions are listed in [docs/MULTILINGUAL_ARCHITECTURE.md](docs/MULTILINGUAL_ARCHITECTURE.md),
