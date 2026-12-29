@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">വടക്കുനോക്കി</string>
+    <string name="app_subtitle">Malayalam Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">വടക്ക്</string>
+    <string name="direction_north_east">വടക്കുകിഴക്ക്</string>
+    <string name="direction_east">കിഴക്ക്</string>
+    <string name="direction_south_east">തെക്കുകിഴക്ക്</string>
+    <string name="direction_south">തെക്ക്</string>
+    <string name="direction_south_west">തെക്കുപടിഞ്ഞാറ്</string>
+    <string name="direction_west">പടിഞ്ഞാറ്</string>
+    <string name="direction_north_west">വടക്കുപടിഞ്ഞാറ്</string>
+
+    <!-- Compass -->
+    <string name="your_direction">നിങ്ങളുടെ ദിശ</string>
+    <string name="degrees">ഡിഗ്രി</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">വടക്കുനോക്കി. നിങ്ങളുടെ ദിശ %1$s, %2$d ഡിഗ്രി.</item>
+        <item quantity="other">വടക്കുനോക്കി. നിങ്ങളുടെ ദിശ %1$s, %2$d ഡിഗ്രി.</item>
+    </plurals>
+    <string name="compass_starting">തയ്യാറാകുന്നു…</string>
+    <string name="compass_starting_detail">അല്പം കാത്തിരിക്കൂ</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">സെൻസറിന്റെ സ്ഥിതി</string>
+    <string name="status_good">നല്ല കൃത്യത</string>
+    <string name="status_good_detail">എല്ലാം ശരിയാണ്</string>
+    <string name="status_fair">ഇടത്തരം കൃത്യത</string>
+    <string name="status_fair_detail">ദിശയിൽ ചെറിയ വ്യത്യാസം ഉണ്ടാകാം</string>
+    <string name="status_low">കുറഞ്ഞ കൃത്യത</string>
+    <string name="status_low_detail">ശരിയാക്കാൻ ഇവിടെ തൊടുക</string>
+    <string name="status_needs_calibration">കാലിബ്രേഷൻ വേണം</string>
+    <string name="status_needs_calibration_detail">ഈ ദിശ തെറ്റാകാം. ഇവിടെ തൊടുക</string>
+    <string name="status_interference">കാന്തിക തടസ്സമുണ്ട്</string>
+    <string name="status_interference_detail">ഇരുമ്പും കാന്തവും ഫോണിന് അടുത്ത് വയ്ക്കരുത്</string>
+    <string name="sensor_missing">ആവശ്യമായ സെൻസർ ഇല്ല</string>
+    <string name="sensor_missing_detail">ദിശ അറിയാൻ വേണ്ട കാന്തിക സെൻസർ ഈ ഫോണിൽ ഇല്ല. അതിനാൽ ഈ ഫോണിൽ വടക്കുനോക്കി പ്രവർത്തിക്കില്ല.</string>
+    <string name="sensor_not_responding">സെൻസർ പ്രതികരിക്കുന്നില്ല</string>
+    <string name="sensor_not_responding_detail">ആപ്പ് അടച്ച് വീണ്ടും തുറക്കുക</string>
+
+    <!-- Navigation -->
+    <string name="calibration">കാലിബ്രേഷൻ</string>
+    <string name="settings">ക്രമീകരണം</string>
+    <string name="how_to_use">സഹായം</string>
+    <string name="back">തിരികെ</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">ഫോൺ ചലിപ്പിക്കുക</string>
+    <string name="calibration_instruction">ഫോൺ വായുവിൽ ഇംഗ്ലീഷിലെ 8 പോലെ പതുക്കെ ചലിപ്പിക്കുക.</string>
+    <string name="calibration_repeat">ഇങ്ങനെ നാലഞ്ച് തവണ ചെയ്യുക.</string>
+    <string name="calibration_note">സെൻസർ ശരിയാക്കുന്നത് ഫോൺ തന്നെയാണ്. ഈ ചലനം അതിന് സഹായിക്കും.</string>
+    <string name="calibration_done">മനസ്സിലായി</string>
+    <string name="calibration_animation_description">ഇംഗ്ലീഷിലെ 8 എന്ന ആകൃതിയിൽ ഫോൺ ചലിപ്പിക്കുന്ന ചിത്രം</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">ഫോൺ നിരപ്പായി പിടിക്കുക</string>
+    <string name="howto_hold_body">സ്ക്രീൻ മുകളിൽ വരുന്ന രീതിയിൽ ഫോൺ കൈയിൽ വയ്ക്കുക.</string>
+    <string name="howto_turn_title">പതുക്കെ തിരിയുക</string>
+    <string name="howto_turn_body">നിങ്ങൾ നോക്കുന്ന ദിശയുടെ പേര് മുകളിൽ വലുതായി കാണാം.</string>
+    <string name="howto_needle_title">സ്വർണ്ണ സൂചി വടക്ക് കാട്ടും</string>
+    <string name="howto_needle_body">നിങ്ങൾ എങ്ങോട്ട് തിരിഞ്ഞാലും സ്വർണ്ണ നിറമുള്ള സൂചി എപ്പോഴും വടക്ക് തന്നെ കാണിക്കും.</string>
+    <string name="howto_magnet_title">കാന്തം അകറ്റി വയ്ക്കുക</string>
+    <string name="howto_magnet_body">സ്പീക്കർ, ഇരുമ്പ് സാധനങ്ങൾ, കാന്തമുള്ള ഫോൺ കവർ എന്നിവ അടുത്ത് ഉണ്ടെങ്കിൽ ദിശ തെറ്റാം.</string>
+    <string name="howto_outdoors_title">തുറന്ന സ്ഥലത്ത് കൂടുതൽ കൃത്യം</string>
+    <string name="howto_outdoors_body">വീടിന് പുറത്ത് തുറന്ന സ്ഥലത്ത് ദിശ കൂടുതൽ കൃത്യമായി കാണിക്കും. വണ്ടിയിൽ വ്യത്യാസം വരാം.</string>
+    <string name="howto_calibrate_title">ദിശ തെറ്റിയാൽ</string>
+    <string name="howto_calibrate_body">ഫോൺ വായുവിൽ ഇംഗ്ലീഷിലെ 8 പോലെ നാലഞ്ച് തവണ പതുക്കെ ചലിപ്പിക്കുക. ഇത് കൃത്യത കൂട്ടും.</string>
+
+    <!-- Settings -->
+    <string name="language">ഭാഷ</string>
+    <string name="theme">സ്ക്രീനിന്റെ നിറം</string>
+    <string name="theme_light">ഇളം നിറം</string>
+    <string name="theme_dark">ഇരുണ്ട നിറം</string>
+    <string name="theme_system">ഫോണിലേതുപോലെ</string>
+    <string name="direction_alerts">ദിശ മാറുമ്പോൾ</string>
+    <string name="haptics">വൈബ്രേഷൻ</string>
+    <string name="haptics_detail">ഫോൺ ചെറുതായി വിറയ്ക്കും</string>
+    <string name="sound">ശബ്ദം</string>
+    <string name="sound_detail">നേരിയ ശബ്ദം കേൾക്കാം</string>
+    <string name="about">ആപ്പ് വിവരം</string>
+
+    <!-- About -->
+    <string name="about_description">ശരിയായ ദിശ കാണിക്കുന്ന ലളിതമായ വടക്കുനോക്കി.</string>
+    <string name="about_version">പതിപ്പ് %1$s</string>
+    <string name="about_privacy_title">നിങ്ങളുടെ വിവരങ്ങൾ നിങ്ങളുടെ പക്കൽ തന്നെ</string>
+    <string name="about_privacy_body">ഈ ആപ്പിന് ഇന്റർനെറ്റ് ആവശ്യമില്ല. ഇതിൽ പരസ്യങ്ങളില്ല. നിങ്ങളുടെ ഒരു വിവരവും ഇത് ശേഖരിക്കുന്നില്ല.</string>
+    <string name="about_north_title">ഇത് ഏത് വടക്കാണ് കാണിക്കുന്നത്?</string>
+    <string name="about_north_body">ഈ വടക്കുനോക്കി കാന്തിക വടക്കാണ് കാണിക്കുന്നത്. ഇതിന് യഥാർത്ഥ വടക്കിൽ നിന്ന് അല്പം വ്യത്യാസം ഉണ്ടാകാം.</string>
+    <string name="about_font">ഫോണ്ട്: %1$s (SIL Open Font License 1.1)</string>
+</resources>
