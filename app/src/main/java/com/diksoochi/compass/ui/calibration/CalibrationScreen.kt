@@ -22,6 +22,7 @@ import com.diksoochi.compass.ui.components.FigureEightAnimation
 import com.diksoochi.compass.ui.components.IconTextButton
 import com.diksoochi.compass.ui.components.StatusCard
 import com.diksoochi.compass.ui.components.SubScreen
+import com.diksoochi.compass.ui.components.WholeWordsText
 import com.diksoochi.compass.ui.theme.ForestGreen
 
 /**
@@ -57,7 +58,7 @@ fun CalibrationScreen(viewModel: CompassViewModel, onBack: () -> Unit) {
                 .semantics { contentDescription = animationDescription },
         )
         Spacer(Modifier.height(18.dp))
-        Text(
+        WholeWordsText(
             text = stringResource(R.string.move_your_phone),
             style = typography.headlineSmall,
             color = colors.primary,
