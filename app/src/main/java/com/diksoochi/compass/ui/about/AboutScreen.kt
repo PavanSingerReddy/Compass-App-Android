@@ -75,7 +75,7 @@ fun AboutScreen(onBack: () -> Unit) {
         Section(stringResource(R.string.about_north_title), stringResource(R.string.about_north_body))
         HorizontalDivider(color = colors.outlineVariant)
         Text(
-            stringResource(R.string.about_font),
+            stringResource(R.string.about_font, stringResource(R.string.bundled_typefaces)),
             style = typography.bodySmall,
             color = colors.onSurfaceVariant,
             modifier = Modifier.padding(top = 16.dp),

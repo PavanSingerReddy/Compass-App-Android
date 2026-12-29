@@ -15,9 +15,9 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.diksoochi.compass.ui.AppNavigation
 import com.diksoochi.compass.ui.compass.CompassViewModel
+import com.diksoochi.compass.ui.language.ProvideAppLanguage
 import com.diksoochi.compass.ui.settings.SettingsViewModel
 import com.diksoochi.compass.ui.theme.DiksoochiTheme
-import com.diksoochi.compass.ui.theme.ProvideAppLanguage
 import com.diksoochi.compass.ui.theme.isDark
 
 class MainActivity : ComponentActivity() {

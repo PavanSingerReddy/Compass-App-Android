@@ -32,12 +32,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.diksoochi.compass.R
 import com.diksoochi.compass.data.AppLanguage
 import com.diksoochi.compass.data.AppSettings
+import com.diksoochi.compass.data.Edition
 import com.diksoochi.compass.data.ThemeMode
 import com.diksoochi.compass.ui.components.SubScreen
+import com.diksoochi.compass.ui.language.inLanguage
+import com.diksoochi.compass.ui.language.nameRes
 
 @Composable
 fun SettingsScreen(
@@ -52,18 +56,15 @@ fun SettingsScreen(
     SubScreen(title = stringResource(R.string.settings), onBack = onBack) {
         SectionTitle(stringResource(R.string.language))
         ChoiceGroup {
-            Choice(
-                text = stringResource(R.string.language_telugu),
-                icon = R.drawable.ic_language,
-                selected = settings.language == AppLanguage.TELUGU,
-                onSelect = { onLanguageChange(AppLanguage.TELUGU) },
-            )
-            Choice(
-                text = stringResource(R.string.language_english),
-                icon = R.drawable.ic_language,
-                selected = settings.language == AppLanguage.ENGLISH,
-                onSelect = { onLanguageChange(AppLanguage.ENGLISH) },
-            )
+            for (language in Edition.languages) {
+                Choice(
+                    text = stringResource(language.nameRes),
+                    icon = R.drawable.ic_language,
+                    selected = settings.language == language,
+                    onSelect = { onLanguageChange(language) },
+                    textStyle = MaterialTheme.typography.titleMedium.inLanguage(language),
+                )
+            }
         }
 
         SectionTitle(stringResource(R.string.theme))
@@ -150,7 +151,13 @@ private fun ChoiceGroup(content: @Composable () -> Unit) {
 
 /** A large option. The chosen one is marked with a tick as well as with colour. */
 @Composable
-private fun Choice(text: String, @DrawableRes icon: Int, selected: Boolean, onSelect: () -> Unit) {
+private fun Choice(
+    text: String,
+    @DrawableRes icon: Int,
+    selected: Boolean,
+    onSelect: () -> Unit,
+    textStyle: TextStyle = MaterialTheme.typography.titleMedium,
+) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(18.dp)
     Surface(
@@ -171,7 +178,7 @@ private fun Choice(text: String, @DrawableRes icon: Int, selected: Boolean, onSe
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(28.dp))
-            Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text(text, style = textStyle, modifier = Modifier.weight(1f))
             if (selected) {
                 Icon(
                     painterResource(R.drawable.ic_check_circle),

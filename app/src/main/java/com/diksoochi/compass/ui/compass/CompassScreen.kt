@@ -27,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
@@ -50,6 +51,10 @@ import com.diksoochi.compass.ui.components.ButtonEmphasis
 import com.diksoochi.compass.ui.components.ButtonGroup
 import com.diksoochi.compass.ui.components.IconTextButton
 import com.diksoochi.compass.ui.components.StatusCard
+import com.diksoochi.compass.ui.language.LocalAppLanguage
+import com.diksoochi.compass.ui.language.companionStringResource
+import com.diksoochi.compass.ui.language.formatNumber
+import com.diksoochi.compass.ui.language.inLanguage
 import kotlin.math.max
 import kotlin.math.min
 
@@ -78,15 +83,18 @@ fun CompassScreen(
     val status: @Composable () -> Unit = {
         StatusCard(state, onClick = onOpenCalibration.takeIf { active != null })
     }
+    val language = LocalAppLanguage.current
+    val dialNumbers = remember(language) { DIAL_NUMBERS.map(language::formatNumber) }
     val dial: @Composable () -> Unit = {
         CompassDial(
             heading = heading,
-            degrees = active?.degrees,
+            degrees = active?.let { language.formatNumber(it.degrees) },
             labels = DialLabels(
                 north = stringResource(R.string.direction_north),
                 east = stringResource(R.string.direction_east),
                 south = stringResource(R.string.direction_south),
                 west = stringResource(R.string.direction_west),
+                numbers = dialNumbers,
                 degreesUnit = stringResource(R.string.degrees),
             ),
             description = if (active != null) {
@@ -170,8 +178,8 @@ private fun Readout(state: CompassUiState) {
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 )
                 Text(
-                    text = if (shown != null) stringResource(shown.secondaryNameRes) else "",
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = if (shown != null) companionStringResource(shown.nameRes) else "",
+                    style = MaterialTheme.typography.bodyMedium.inLanguage(LocalAppLanguage.current.companion),
                     color = colors.onSurfaceVariant,
                 )
             }

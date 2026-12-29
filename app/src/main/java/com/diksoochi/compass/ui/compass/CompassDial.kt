@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.State
@@ -38,17 +39,24 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.diksoochi.compass.ui.theme.DialColors
 import com.diksoochi.compass.ui.theme.LocalDialColors
-import com.diksoochi.compass.ui.theme.NotoSansTelugu
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Names printed on the dial, in the app's language. */
+/** Marks every 30 degrees; the four with a direction's name are printed as that name. */
+internal val DIAL_NUMBERS = 0 until 360 step 30
+
+/**
+ * Words and numbers printed on the dial, in the app's language.
+ *
+ * @property numbers one for each of [DIAL_NUMBERS].
+ */
 @Immutable
 data class DialLabels(
     val north: String,
     val east: String,
     val south: String,
     val west: String,
+    val numbers: List<String>,
     val degreesUnit: String,
 )
 
@@ -62,18 +70,21 @@ data class DialLabels(
  * All sizes are fractions of the dial radius, so it looks the same on every screen.
  *
  * @param heading unwrapped heading in degrees; read only while drawing.
- * @param degrees whole degrees for the centre, or null while there is no reading.
+ * @param degrees whole degrees for the centre in the language's digits, or null without a reading.
  */
 @Composable
 fun CompassDial(
     heading: State<Float>,
-    degrees: Int?,
+    degrees: String?,
     labels: DialLabels,
     description: String,
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalDialColors.current
     val textMeasurer = rememberTextMeasurer(cacheSize = 32)
+    val baseStyle = MaterialTheme.typography.labelLarge.let {
+        TextStyle(fontFamily = it.fontFamily, localeList = it.localeList)
+    }
     // Without a real reading there is no needle at all, so the dial never suggests a direction.
     val needleAlpha by animateFloatAsState(
         targetValue = if (degrees != null) 1f else 0f,
@@ -115,7 +126,7 @@ fun CompassDial(
                 Modifier
                     .fillMaxSize()
                     .drawWithCache {
-                        val marks = dialMarks(textMeasurer, labels, colors, size.minDimension / 2f, this)
+                        val marks = dialMarks(textMeasurer, baseStyle, labels, colors, size.minDimension / 2f, this)
                         onDrawBehind { drawMarks(marks, heading.value) }
                     },
             )
@@ -126,6 +137,7 @@ fun CompassDial(
                         val radius = size.minDimension / 2f
                         val number = textMeasurer.measureAt(
                             text = degrees?.let { "$it°" } ?: "–",
+                            baseStyle = baseStyle,
                             sizePx = radius * 0.192f,
                             weight = FontWeight.Bold,
                             color = colors.hubText,
@@ -133,6 +145,7 @@ fun CompassDial(
                         )
                         val unit = textMeasurer.measureAt(
                             text = labels.degreesUnit,
+                            baseStyle = baseStyle,
                             sizePx = radius * 0.085f,
                             weight = FontWeight.SemiBold,
                             color = colors.hubText,
@@ -261,6 +274,7 @@ private class DialMark(val degrees: Float, val radiusFraction: Float, val layout
 
 private fun dialMarks(
     measurer: TextMeasurer,
+    baseStyle: TextStyle,
     labels: DialLabels,
     colors: DialColors,
     radius: Float,
@@ -269,18 +283,18 @@ private fun dialMarks(
     val cardinals = listOf(labels.north, labels.east, labels.south, labels.west)
     // Keep the longest name inside its ring at every angle, whatever the language.
     val probe = cardinals.maxOf {
-        measurer.measureAt(it, radius * 0.13f, FontWeight.Bold, colors.label, density).size.width
+        measurer.measureAt(it, baseStyle, radius * 0.13f, FontWeight.Bold, colors.label, density).size.width
     }
     val labelSize = radius * 0.13f * minOf(1f, radius * LABEL_MAX_WIDTH / probe)
 
-    return (0 until 360 step 30).map { degree ->
+    return DIAL_NUMBERS.mapIndexed { index, degree ->
         if (degree % 90 == 0) {
             val color = if (degree == 0) colors.north else colors.label
             DialMark(
                 degrees = degree.toFloat(),
                 radiusFraction = LABEL_RADIUS,
                 layout = measurer.measureAt(
-                    cardinals[degree / 90], labelSize, FontWeight.Bold, color, density,
+                    cardinals[degree / 90], baseStyle, labelSize, FontWeight.Bold, color, density,
                 ),
             )
         } else {
@@ -288,7 +302,7 @@ private fun dialMarks(
                 degrees = degree.toFloat(),
                 radiusFraction = NUMBER_RADIUS,
                 layout = measurer.measureAt(
-                    degree.toString(), radius * 0.082f, FontWeight.SemiBold, colors.number, density,
+                    labels.numbers[index], baseStyle, radius * 0.082f, FontWeight.SemiBold, colors.number, density,
                 ),
             )
         }
@@ -365,6 +379,7 @@ private fun DrawScope.drawPointer(path: Path, colors: DialColors) {
 /** Measures text at a size tied to the dial, not to the system font scale. */
 private fun TextMeasurer.measureAt(
     text: String,
+    baseStyle: TextStyle,
     sizePx: Float,
     weight: FontWeight,
     color: Color,
@@ -373,8 +388,7 @@ private fun TextMeasurer.measureAt(
     val fixedScale = Density(density.density, fontScale = 1f)
     return measure(
         text = text,
-        style = TextStyle(
-            fontFamily = NotoSansTelugu,
+        style = baseStyle.copy(
             fontWeight = weight,
             fontSize = (sizePx / density.density).sp,
             color = color,

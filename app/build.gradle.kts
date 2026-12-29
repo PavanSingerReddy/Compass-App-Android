@@ -16,6 +16,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
+        // Each language edition has its own id, so that they can be installed side by side.
         applicationId = "com.diksoochi.compass"
         minSdk = 26
         targetSdk = 37
@@ -25,7 +26,7 @@ android {
     }
 
     androidResources {
-        // Telugu lives in the default `values/` folder; English is the only translation.
+        // Every language in AppLanguage. Texts that libraries bring in other languages are left out.
         localeFilters += listOf("te", "en")
     }
 
@@ -62,7 +63,7 @@ android {
     }
 
     bundle {
-        // The language is chosen inside the app, so both must always be installed.
+        // The language is chosen inside the app, so all of them must always be installed.
         language { enableSplit = false }
     }
 

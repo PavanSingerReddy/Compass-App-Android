@@ -1,5 +1,7 @@
 package com.diksoochi.compass
 
+import android.content.res.Configuration
+import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
@@ -15,29 +17,38 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.diksoochi.compass.core.CompassAccuracy
+import com.diksoochi.compass.core.CompassDirection
+import com.diksoochi.compass.data.AppLanguage
 import com.diksoochi.compass.data.SettingsRepository
 import com.diksoochi.compass.sensor.CompassReading
 import com.diksoochi.compass.sensor.CompassSource
 import com.diksoochi.compass.ui.AppNavigation
 import com.diksoochi.compass.ui.compass.CompassViewModel
+import com.diksoochi.compass.ui.compass.nameRes
+import com.diksoochi.compass.ui.language.ProvideAppLanguage
+import com.diksoochi.compass.ui.language.nameRes
 import com.diksoochi.compass.ui.settings.SettingsViewModel
 import com.diksoochi.compass.ui.theme.DiksoochiTheme
-import com.diksoochi.compass.ui.theme.ProvideAppLanguage
 import com.diksoochi.compass.ui.theme.isDark
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.junit.runners.Parameterized
 import java.io.File
+import java.util.Locale
 import java.util.UUID
 
-/** Drives the whole app with scripted sensor readings, including ones an emulator cannot produce. */
-@RunWith(AndroidJUnit4::class)
-class CompassFlowTest {
+/**
+ * Drives the whole app with scripted sensor readings, including ones an emulator cannot produce.
+ * Runs once for each language, so a new language is tested without writing new tests.
+ */
+@RunWith(Parameterized::class)
+class CompassFlowTest(private val language: AppLanguage) {
 
     @get:Rule
     val compose = createComposeRule()
@@ -50,12 +61,14 @@ class CompassFlowTest {
         val store = PreferenceDataStoreFactory.create {
             File(directory, "test-${UUID.randomUUID()}.preferences_pb")
         }
+        val repository = SettingsRepository(store)
+        runBlocking { repository.setLanguage(language) }
         val compassViewModel = CompassViewModel(
             object : CompassSource {
                 override fun readings() = reading
             },
         )
-        val settingsViewModel = SettingsViewModel(SettingsRepository(store))
+        val settingsViewModel = SettingsViewModel(repository)
         compose.setContent {
             val settings by settingsViewModel.settings.collectAsStateWithLifecycle()
             settings?.let {
@@ -66,9 +79,21 @@ class CompassFlowTest {
                 }
             }
         }
-        compose.waitUntil(5_000) {
-            compose.onAllNodes(hasText("దిక్సూచి")).fetchSemanticsNodes().isNotEmpty()
+        waitFor(text(R.string.app_name))
+    }
+
+    private fun resources(language: AppLanguage) =
+        InstrumentationRegistry.getInstrumentation().targetContext.let { context ->
+            val configuration = Configuration(context.resources.configuration)
+            configuration.setLocale(Locale.forLanguageTag(language.tag))
+            context.createConfigurationContext(configuration).resources
         }
+
+    private fun text(@StringRes id: Int, language: AppLanguage = this.language): String =
+        resources(language).getString(id)
+
+    private fun waitFor(text: String) = compose.waitUntil(5_000) {
+        compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
     }
 
     private fun show(degrees: Float, accuracy: CompassAccuracy = CompassAccuracy.HIGH, interference: Boolean = false) {
@@ -80,105 +105,121 @@ class CompassFlowTest {
         compose.onNode(hasText(text) and hasClickAction()).performScrollTo().performClick()
 
     @Test
-    fun allEightDirectionsAreShownInTelugu() {
-        val names = listOf("ఉత్తరం", "ఈశాన్యం", "తూర్పు", "ఆగ్నేయం", "దక్షిణం", "నైరుతి", "పడమర", "వాయువ్యం")
-        names.forEachIndexed { index, name ->
-            show(index * 45f)
+    fun allEightDirectionsAreShownInBothLanguagesOfTheScreen() {
+        CompassDirection.entries.forEachIndexed { index, direction ->
+            val degrees = index * 45
+            show(degrees.toFloat())
+            val name = text(direction.nameRes)
             compose.onNodeWithText(name).assertIsDisplayed()
-            compose.onNodeWithContentDescription("దిక్సూచి. మీ దిశ $name, ${index * 45} డిగ్రీలు.")
-                .assertIsDisplayed()
+            compose.onNodeWithText(text(direction.nameRes, language.companion)).assertIsDisplayed()
+            compose.onNodeWithContentDescription(
+                resources(language).getQuantityString(R.plurals.compass_description, degrees, name, degrees),
+            ).assertIsDisplayed()
         }
     }
 
     @Test
     fun beforeTheFirstReadingNoDirectionIsClaimed() {
-        compose.onNodeWithText("దిక్సూచి సిద్ధమవుతోంది…").assertIsDisplayed()
-        compose.onNodeWithText("ఉత్తరం").assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.compass_starting)).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.direction_north)).assertDoesNotExist()
     }
 
     @Test
     fun missingSensorIsExplainedAndNoDialIsShown() {
         reading.value = CompassReading.SensorMissing
-        compose.onNodeWithText("సెన్సార్ అందుబాటులో లేదు").assertIsDisplayed()
-        compose.onNodeWithText("మీ దిశ").assertDoesNotExist()
-        compose.onNodeWithText("క్రమాంకనం").assertDoesNotExist()
-        compose.onNodeWithText("ఎలా ఉపయోగించాలి?").assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.sensor_missing)).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.your_direction)).assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.calibration)).assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.how_to_use)).assertIsDisplayed()
     }
 
     @Test
     fun aSensorThatGoesSilentRemovesTheOldDirection() {
         show(90f)
-        compose.onNodeWithText("తూర్పు").assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.direction_east)).assertIsDisplayed()
         reading.value = CompassReading.NotResponding
-        compose.onNodeWithText("సెన్సార్ స్పందించడం లేదు").assertIsDisplayed()
-        compose.onNodeWithText("తూర్పు").assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.sensor_not_responding)).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.direction_east)).assertDoesNotExist()
     }
 
     @Test
     fun everyAccuracyLevelHasItsOwnWords() {
         show(0f, CompassAccuracy.HIGH)
-        compose.onNodeWithText("మంచి ఖచ్చితత్వం").assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.status_good)).assertIsDisplayed()
         show(0f, CompassAccuracy.MEDIUM)
-        compose.onNodeWithText("మధ్యస్థ ఖచ్చితత్వం").assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.status_fair)).assertIsDisplayed()
         show(0f, CompassAccuracy.LOW)
-        compose.onNodeWithText("తక్కువ ఖచ్చితత్వం").assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.status_low)).assertIsDisplayed()
         show(0f, CompassAccuracy.UNRELIABLE)
-        compose.onNodeWithText("క్రమాంకనం అవసరం").assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.status_needs_calibration)).assertIsDisplayed()
         show(0f, CompassAccuracy.HIGH, interference = true)
-        compose.onNodeWithText("అయస్కాంత జోక్యం ఉంది").assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.status_interference)).assertIsDisplayed()
     }
 
     @Test
     fun lowAccuracyLeadsToCalibrationAndBack() {
         show(0f, CompassAccuracy.UNRELIABLE)
-        tapButton("క్రమాంకనం అవసరం")
-        compose.onNodeWithText("ఫోన్‌ను కదిలించండి").assertIsDisplayed()
-        compose.onNodeWithText("క్రమాంకనం అవసరం").assertExists()
+        tapButton(text(R.string.status_needs_calibration))
+        compose.onNodeWithText(text(R.string.move_your_phone)).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.status_needs_calibration)).assertExists()
         show(0f, CompassAccuracy.HIGH)
-        compose.onNodeWithText("మంచి ఖచ్చితత్వం").assertExists()
-        compose.onNodeWithText("సరే, అర్థమైంది").performClick()
-        compose.onNodeWithText("మీ దిశ").assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.status_good)).assertExists()
+        compose.onNodeWithText(text(R.string.calibration_done)).performClick()
+        compose.onNodeWithText(text(R.string.your_direction)).assertIsDisplayed()
     }
 
     @Test
-    fun languageCanBeSwitchedAndSwitchedBack() {
+    fun everyOtherLanguageCanBeChosenAndIsUsedOnEveryScreen() {
         show(180f)
-        tapButton("సెట్టింగులు")
-        tapButton("English")
-        compose.waitUntil(5_000) {
-            compose.onAllNodes(hasText("Language")).fetchSemanticsNodes().isNotEmpty()
-        }
-        compose.onNode(hasText("English") and hasClickAction()).assertIsSelected()
-        tapButton("Back")
-        compose.onNodeWithText("South").assertIsDisplayed()
-        tapButton("Settings")
-        tapButton("తెలుగు")
-        compose.waitUntil(5_000) {
-            compose.onAllNodes(hasText("భాష")).fetchSemanticsNodes().isNotEmpty()
+        var current = language
+        // Ends with the language it started from.
+        for (next in AppLanguage.entries - language + language) {
+            tapButton(text(R.string.settings, current))
+            tapButton(text(next.nameRes))
+            waitFor(text(R.string.theme, next))
+            compose.onNode(hasText(text(next.nameRes)) and hasClickAction()).assertIsSelected()
+            tapButton(text(R.string.about, next))
+            compose.onNodeWithText(text(R.string.about_description, next)).assertExists()
+            tapButton(text(R.string.back, next))
+            tapButton(text(R.string.back, next))
+            compose.onNodeWithText(text(R.string.direction_south, next)).assertIsDisplayed()
+            tapButton(text(R.string.how_to_use, next))
+            compose.onNodeWithText(text(R.string.howto_turn_title, next)).assertExists()
+            tapButton(text(R.string.back, next))
+            tapButton(text(R.string.calibration, next))
+            compose.onNodeWithText(text(R.string.move_your_phone, next)).assertExists()
+            tapButton(text(R.string.back, next))
+            current = next
         }
     }
 
     @Test
     fun aDoubleTapOnBackDoesNotLeaveAnEmptyScreen() {
         show(0f)
-        tapButton("ఎలా ఉపయోగించాలి?")
-        compose.onNodeWithText("నెమ్మదిగా తిరగండి").assertExists()
-        val back = compose.onNodeWithText("వెనక్కి")
+        tapButton(text(R.string.how_to_use))
+        compose.onNodeWithText(text(R.string.howto_turn_title)).assertExists()
+        val back = compose.onNodeWithText(text(R.string.back))
         compose.mainClock.autoAdvance = false
         back.performClick()
         compose.mainClock.advanceTimeByFrame()
         back.performClick()
         compose.mainClock.autoAdvance = true
-        compose.onNodeWithText("మీ దిశ").assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.your_direction)).assertIsDisplayed()
     }
 
     @Test
     fun buttonsAreLargeEnoughForUnsteadyFingers() {
         show(0f)
-        for (label in listOf("సెట్టింగులు", "క్రమాంకనం", "ఎలా ఉపయోగించాలి?")) {
-            compose.onNode(hasText(label) and hasClickAction())
+        for (label in listOf(R.string.settings, R.string.calibration, R.string.how_to_use)) {
+            compose.onNode(hasText(text(label)) and hasClickAction())
                 .assertHasClickAction()
                 .assertHeightIsAtLeast(48.dp)
         }
+    }
+
+    companion object {
+        @JvmStatic
+        @Parameterized.Parameters(name = "{0}")
+        fun languages() = AppLanguage.entries.toList()
     }
 }

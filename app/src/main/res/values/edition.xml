@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The identity of this edition. Every language branch has its own version of this file; see
+    docs/MULTILINGUAL_ARCHITECTURE.md. The launcher shows edition_name whatever the phone's language.
+-->
+<resources>
+    <string name="edition_name" translatable="false">దిక్సూచి</string>
+    <string name="edition_subtitle" translatable="false">Telugu Compass</string>
+</resources>
