@@ -64,11 +64,10 @@ class TranslationsTest {
     }
 
     @Test
-    fun `the edition starts in its own language and offers all of them`() {
+    fun `each app offers its own language first, then English, and nothing else`() {
         assertNotEquals(AppLanguage.ENGLISH, Edition.defaultLanguage)
-        assertEquals(Edition.defaultLanguage, Edition.languages.first())
-        assertEquals(AppLanguage.entries.toSet(), Edition.languages.toSet())
-        assertEquals(AppLanguage.entries.size, Edition.languages.size)
+        assertEquals(listOf(Edition.defaultLanguage, AppLanguage.ENGLISH), Edition.languages)
+        assertEquals(Edition.languages.toSet(), AppLanguage.entries.toSet())
         AppLanguage.entries.forEach { assertNotEquals(it, it.companion) }
     }
 
