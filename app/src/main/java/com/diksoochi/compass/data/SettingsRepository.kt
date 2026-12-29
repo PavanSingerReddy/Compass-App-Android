@@ -1,6 +1,7 @@
 package com.diksoochi.compass.data
 
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -15,7 +16,7 @@ import java.io.IOException
 class SettingsRepository(private val dataStore: DataStore<Preferences>) {
 
     val settings: Flow<AppSettings> = dataStore.data
-        // An unreadable file must not stop the compass from opening; use the defaults instead.
+        // A failing disk must not stop the compass from opening; use the defaults instead.
         .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
         .map { preferences ->
             val defaults = AppSettings()
@@ -46,10 +47,16 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
     private inline fun <reified T : Enum<T>> String?.toEnum(default: T): T =
         enumValues<T>().firstOrNull { it.name == this } ?: default
 
-    private companion object {
-        val LANGUAGE = stringPreferencesKey("language")
-        val THEME = stringPreferencesKey("theme")
-        val HAPTICS = booleanPreferencesKey("haptics")
-        val SOUND = booleanPreferencesKey("sound")
+    companion object {
+        /**
+         * Starts again with the defaults when the file is damaged. The store has to be created with this:
+         * otherwise the app opens, but no setting can ever be saved again.
+         */
+        val replaceDamagedFile = ReplaceFileCorruptionHandler { emptyPreferences() }
+
+        private val LANGUAGE = stringPreferencesKey("language")
+        private val THEME = stringPreferencesKey("theme")
+        private val HAPTICS = booleanPreferencesKey("haptics")
+        private val SOUND = booleanPreferencesKey("sound")
     }
 }

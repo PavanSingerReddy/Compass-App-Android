@@ -22,12 +22,15 @@ class SettingsRepositoryTest {
     @get:Rule
     val folder = TemporaryFolder()
 
+    private val file get() = File(folder.root, "settings.preferences_pb")
+
     /** Opens the settings file the way a newly started app does, and closes it again afterwards. */
     private fun <T> appRun(block: suspend (DataStore<Preferences>) -> T): T = runBlocking {
         val job = Job()
-        val store = PreferenceDataStoreFactory.create(scope = CoroutineScope(Dispatchers.IO + job)) {
-            File(folder.root, "settings.preferences_pb")
-        }
+        val store = PreferenceDataStoreFactory.create(
+            corruptionHandler = SettingsRepository.replaceDamagedFile,
+            scope = CoroutineScope(Dispatchers.IO + job),
+        ) { file }
         block(store).also { job.cancelAndJoin() }
     }
 
@@ -56,6 +59,15 @@ class SettingsRepositoryTest {
             repository.setLanguage(AppLanguage.ENGLISH)
         }
         assertEquals(AppSettings(AppLanguage.ENGLISH, ThemeMode.DARK, false, true), storedSettings())
+    }
+
+    @Test
+    fun `a damaged file leads to the defaults and settings can be changed again`() {
+        file.writeText("this is not a settings file")
+        assertEquals(AppSettings(), storedSettings())
+        file.writeText("this is not a settings file")
+        appRun { SettingsRepository(it).setLanguage(AppLanguage.ENGLISH) }
+        assertEquals(AppLanguage.ENGLISH, storedSettings().language)
     }
 
     @Test

@@ -9,11 +9,11 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -42,11 +43,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.diksoochi.compass.R
+import com.diksoochi.compass.core.CompassDirection
 import com.diksoochi.compass.data.AppSettings
 import com.diksoochi.compass.ui.components.ButtonEmphasis
 import com.diksoochi.compass.ui.components.ButtonGroup
@@ -81,7 +82,7 @@ fun CompassScreen(
             onOpenHowTo = onOpenHowTo,
         )
     }
-    val readout: @Composable () -> Unit = { Readout(state) }
+    val direction: @Composable () -> Unit = { DirectionName((state as? CompassUiState.Active)?.direction) }
     val status: @Composable () -> Unit = {
         StatusCard(state, onClick = onOpenCalibration.takeIf { active != null })
     }
@@ -119,9 +120,9 @@ fun CompassScreen(
             .windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
         when {
-            state == CompassUiState.SensorMissing -> SensorMissingLayout(maxHeight, header, actions)
-            maxWidth > maxHeight -> WideLayout(header, readout, dial, status, actions)
-            else -> TallLayout(maxHeight, header, readout, dial, status, actions)
+            state == CompassUiState.SensorMissing -> SensorMissingLayout(header, actions)
+            maxWidth > maxHeight && maxWidth >= MIN_WIDTH_FOR_TWO_COLUMNS -> WideLayout(header, direction, dial, status, actions)
+            else -> TallLayout(header, direction, dial, status, actions)
         }
     }
 }
@@ -174,36 +175,37 @@ private fun Header(onOpenSettings: () -> Unit) {
 
 private val SMALLEST_NAME = 16.sp
 
+/** The small line "your direction" above the name of the direction. */
+@Composable
+private fun DirectionCaption() {
+    Text(
+        text = stringResource(R.string.your_direction),
+        modifier = Modifier.fillMaxWidth(),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+    )
+}
+
 /** The answer to "which way am I facing?", in the largest type on the screen. */
 @Composable
-private fun Readout(state: CompassUiState) {
+private fun DirectionName(direction: CompassDirection?) {
     val colors = MaterialTheme.colorScheme
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = stringResource(R.string.your_direction),
-            style = MaterialTheme.typography.titleSmall,
-            color = colors.onSurfaceVariant,
-        )
-        val direction = (state as? CompassUiState.Active)?.direction
-        Crossfade(direction, animationSpec = tween(180), label = "direction") { shown ->
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                FittedLine(
-                    text = if (shown != null) stringResource(shown.nameRes) else "…",
-                    style = MaterialTheme.typography.displayLarge.copy(color = colors.primary),
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                )
-                Text(
-                    text = if (shown != null) companionStringResource(shown.nameRes) else "",
-                    style = MaterialTheme.typography.bodyMedium.inLanguage(LocalAppLanguage.current.companion),
-                    color = colors.onSurfaceVariant,
-                )
-            }
+    Crossfade(direction, animationSpec = tween(180), label = "direction") { shown ->
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            FittedLine(
+                text = if (shown != null) stringResource(shown.nameRes) else "…",
+                style = MaterialTheme.typography.displayLarge.copy(color = colors.primary),
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            Text(
+                text = if (shown != null) companionStringResource(shown.nameRes) else "",
+                style = MaterialTheme.typography.bodyMedium.inLanguage(LocalAppLanguage.current.companion),
+                color = colors.onSurfaceVariant,
+            )
         }
     }
 }
@@ -247,25 +249,34 @@ private fun Actions(onOpenCalibration: (() -> Unit)?, onOpenHowTo: () -> Unit) {
 }
 
 /**
+ * Keeps the buttons at the bottom of the screen. Only [content] scrolls when a small phone or large text
+ * leaves too little room, so nobody has to discover that there are more buttons further down.
+ */
+@Composable
+private fun ButtonsAtBottom(actions: @Composable () -> Unit, content: @Composable (Modifier) -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        content(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()))
+        Box(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 10.dp)) { actions() }
+    }
+}
+
+/**
  * Portrait layout. Everything else is measured first and the dial takes all the height that is left,
- * up to the full width. If large text leaves too little room, the dial keeps a readable minimum size
- * and the screen scrolls instead of squeezing it.
+ * up to the full width. On a small phone the caption makes room for the dial. If there is still too
+ * little, the dial keeps a readable minimum size and the part above the buttons scrolls.
  */
 @Composable
 private fun TallLayout(
-    viewportHeight: Dp,
     header: @Composable () -> Unit,
-    readout: @Composable () -> Unit,
+    direction: @Composable () -> Unit,
     dial: @Composable () -> Unit,
     status: @Composable () -> Unit,
     actions: @Composable () -> Unit,
-) {
+) = ButtonsAtBottom(actions) { modifier ->
     Layout(
-        contents = listOf(header, readout, dial, status, actions),
-        modifier = Modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState()),
-    ) { (headerM, readoutM, dialM, statusM, actionsM), constraints ->
+        contents = listOf(header, { DirectionCaption() }, direction, dial, status),
+        modifier = modifier,
+    ) { (headerM, captionM, directionM, dialM, statusM), constraints ->
         val side = 20.dp.roundToPx()
         val dialSide = 4.dp.roundToPx()
         val edge = 10.dp.roundToPx()
@@ -274,37 +285,53 @@ private fun TallLayout(
         val textConstraints = Constraints(minWidth = width - 2 * side, maxWidth = width - 2 * side)
 
         val headerP = headerM.first().measure(textConstraints)
-        val readoutP = readoutM.first().measure(textConstraints)
+        val captionP = captionM.first().measure(textConstraints)
+        val directionP = directionM.first().measure(textConstraints)
         val statusP = statusM.first().measure(textConstraints)
-        val actionsP = actionsM.first().measure(textConstraints)
 
-        val viewport = viewportHeight.roundToPx()
-        val fixed = headerP.height + readoutP.height + statusP.height + actionsP.height + 2 * edge
+        // Inside a scrolling parent the minimum height is the height of the visible part.
+        val viewport = constraints.minHeight
+        val room = viewport - edge - headerP.height - directionP.height - statusP.height
+        val hasCaption = room - captionP.height - 4 * minGap >= DIAL_SIZE_BEFORE_CAPTION.roundToPx()
+        val roomForDial = if (hasCaption) room - captionP.height else room
+
         val widest = width - 2 * dialSide
         val smallest = min(MIN_DIAL_SIZE.roundToPx(), widest)
-        val dialSize = (viewport - fixed - 4 * minGap).coerceIn(smallest, widest)
+        val dialSize = (roomForDial - 4 * minGap).coerceIn(smallest, widest)
         val dialP = dialM.first().measure(Constraints.fixed(dialSize, dialSize))
 
-        val gap = max(minGap, (viewport - fixed - dialSize) / 4)
-        val height = max(viewport, fixed + dialSize + 4 * gap)
+        val gap = max(minGap, (roomForDial - dialSize) / 4)
+        val height = viewport - roomForDial + dialSize + 4 * gap
 
-        layout(width, height) {
+        layout(width, max(viewport, height)) {
             var y = edge
-            listOf(headerP, readoutP, dialP, statusP, actionsP).forEach { placeable ->
+            fun place(placeable: Placeable, gapBelow: Int = gap) {
                 placeable.placeRelative((width - placeable.width) / 2, y)
-                y += placeable.height + gap
+                y += placeable.height + gapBelow
             }
+            place(headerP)
+            if (hasCaption) place(captionP, gapBelow = 0)
+            place(directionP)
+            place(dialP)
+            place(statusP)
         }
     }
 }
 
-private val MIN_DIAL_SIZE = 280.dp
+/** Leaves room for everything else on a phone with a 5-inch screen, 360 × 640 dp including its button bar. */
+private val MIN_DIAL_SIZE = 200.dp
+
+/** A dial smaller than this needs the room of the caption more than the reader needs the caption. */
+private val DIAL_SIZE_BEFORE_CAPTION = 260.dp
+
+/** Half the screen of a phone can be wider than it is high, but is too narrow for two columns. */
+private val MIN_WIDTH_FOR_TWO_COLUMNS = 600.dp
 
 /** Tablets and unfolded phones held sideways: dial on one side, words and buttons on the other. */
 @Composable
 private fun WideLayout(
     header: @Composable () -> Unit,
-    readout: @Composable () -> Unit,
+    direction: @Composable () -> Unit,
     dial: @Composable () -> Unit,
     status: @Composable () -> Unit,
     actions: @Composable () -> Unit,
@@ -322,7 +349,10 @@ private fun WideLayout(
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             header()
-            readout()
+            Column {
+                DirectionCaption()
+                direction()
+            }
             status()
             actions()
         }
@@ -332,19 +362,12 @@ private fun WideLayout(
 /** Shown instead of the dial: a compass that cannot point anywhere should not look like one. */
 @Composable
 private fun SensorMissingLayout(
-    viewportHeight: Dp,
     header: @Composable () -> Unit,
     actions: @Composable () -> Unit,
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .heightIn(min = viewportHeight)
-            .padding(horizontal = 20.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.SpaceBetween,
-    ) {
+) = ButtonsAtBottom(actions) { modifier ->
+    Column(modifier.padding(start = 20.dp, end = 20.dp, top = 10.dp)) {
         header()
+        Spacer(Modifier.weight(1f))
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -369,6 +392,6 @@ private fun SensorMissingLayout(
                 textAlign = TextAlign.Center,
             )
         }
-        actions()
+        Spacer(Modifier.weight(1f))
     }
 }
