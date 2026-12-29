@@ -20,12 +20,15 @@ import com.diksoochi.compass.ui.language.localeList
  * @property text for everything that is read.
  * @property display only for large words: the direction, the app name and screen titles.
  * @property lineHeightScale for scripts that need taller or shorter lines than Telugu.
+ * @property displayAlignment where large words sit in their line. A font that reserves much more room
+ *   below the letters than above needs [LineHeightStyle.Alignment.Bottom] to look centred.
  */
 @Immutable
 class ScriptFonts(
     val text: FontFamily,
     val display: FontFamily,
     val lineHeightScale: Float = 1f,
+    val displayAlignment: LineHeightStyle.Alignment = LineHeightStyle.Alignment.Center,
 )
 
 val TeluguFonts = ScriptFonts(
@@ -54,7 +57,7 @@ internal fun typographyFor(language: AppLanguage): Typography {
             letterSpacing = 0.sp,
             localeList = language.localeList,
             lineHeightStyle = LineHeightStyle(
-                alignment = LineHeightStyle.Alignment.Center,
+                alignment = if (family === fonts.display) fonts.displayAlignment else LineHeightStyle.Alignment.Center,
                 trim = LineHeightStyle.Trim.None,
             ),
         )

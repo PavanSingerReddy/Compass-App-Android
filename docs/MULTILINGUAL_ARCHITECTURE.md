@@ -63,8 +63,8 @@ which is English, or the edition's own language when the app is in English.
 
 ### Fonts
 
-`ScriptFonts` holds the fonts of one script and a `lineHeightScale`, because some scripts need taller
-lines. Languages that share a script share the fonts: Marathi can use `DevanagariFonts` from the Hindi
+`ScriptFonts` holds the fonts of one script, a `lineHeightScale`, because some scripts need taller
+lines, and a `displayAlignment`, because some fonts place large words too high in their line. Languages that share a script share the fonts: Marathi can use `DevanagariFonts` from the Hindi
 branch as it is. The language is also passed to the text renderer, so that Marathi gets Marathi letter
 shapes.
 
@@ -172,7 +172,8 @@ Then look at every screen in light and dark, at font size 100 % and 200 %, on a 
 wide) and a tablet:
 
 - Vowel signs and conjuncts are joined correctly, and nothing is cut off above or below. If lines
-  collide, raise `lineHeightScale`.
+  collide, raise `lineHeightScale`. If the large direction name or the titles sit too high, set
+  `displayAlignment` to `Bottom`.
 - The longest direction name fits on one line, and the four names on the dial clear the needle.
 - No letter falls back to another font.
 
