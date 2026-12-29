@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ದಿಕ್ಸೂಚಿ</string>
+    <string name="app_subtitle">Kannada Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">ಉತ್ತರ</string>
+    <string name="direction_north_east">ಈಶಾನ್ಯ</string>
+    <string name="direction_east">ಪೂರ್ವ</string>
+    <string name="direction_south_east">ಆಗ್ನೇಯ</string>
+    <string name="direction_south">ದಕ್ಷಿಣ</string>
+    <string name="direction_south_west">ನೈಋತ್ಯ</string>
+    <string name="direction_west">ಪಶ್ಚಿಮ</string>
+    <string name="direction_north_west">ವಾಯುವ್ಯ</string>
+
+    <!-- Compass -->
+    <string name="your_direction">ನಿಮ್ಮ ದಿಕ್ಕು</string>
+    <string name="degrees">ಡಿಗ್ರಿ</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">ದಿಕ್ಸೂಚಿ. ನಿಮ್ಮ ದಿಕ್ಕು %1$s, %2$d ಡಿಗ್ರಿ.</item>
+        <item quantity="other">ದಿಕ್ಸೂಚಿ. ನಿಮ್ಮ ದಿಕ್ಕು %1$s, %2$d ಡಿಗ್ರಿ.</item>
+    </plurals>
+    <string name="compass_starting">ದಿಕ್ಸೂಚಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…</string>
+    <string name="compass_starting_detail">ಸ್ವಲ್ಪ ಕಾಯಿರಿ</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">ಸೆನ್ಸರ್ ಸ್ಥಿತಿ</string>
+    <string name="status_good">ಉತ್ತಮ ನಿಖರತೆ</string>
+    <string name="status_good_detail">ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ</string>
+    <string name="status_fair">ಮಧ್ಯಮ ನಿಖರತೆ</string>
+    <string name="status_fair_detail">ದಿಕ್ಕಿನಲ್ಲಿ ಸ್ವಲ್ಪ ವ್ಯತ್ಯಾಸ ಇರಬಹುದು</string>
+    <string name="status_low">ಕಡಿಮೆ ನಿಖರತೆ</string>
+    <string name="status_low_detail">ಸರಿಪಡಿಸಲು ಇಲ್ಲಿ ಒತ್ತಿರಿ</string>
+    <string name="status_needs_calibration">ಕ್ಯಾಲಿಬ್ರೇಶನ್ ಅಗತ್ಯವಿದೆ</string>
+    <string name="status_needs_calibration_detail">ಈ ದಿಕ್ಕು ತಪ್ಪಿರಬಹುದು. ಇಲ್ಲಿ ಒತ್ತಿರಿ</string>
+    <string name="status_interference">ಆಯಸ್ಕಾಂತದ ಅಡಚಣೆ ಇದೆ</string>
+    <string name="status_interference_detail">ಕಬ್ಬಿಣ, ಆಯಸ್ಕಾಂತ ಹತ್ತಿರ ಇಡಬೇಡಿ</string>
+    <string name="sensor_missing">ಅಗತ್ಯವಾದ ಸೆನ್ಸರ್ ಇಲ್ಲ</string>
+    <string name="sensor_missing_detail">ದಿಕ್ಕನ್ನು ತಿಳಿಯಲು ಬೇಕಾದ ಕಾಂತೀಯ ಸೆನ್ಸರ್ ಈ ಫೋನಿನಲ್ಲಿ ಇಲ್ಲ. ಆದ್ದರಿಂದ ಈ ಫೋನಿನಲ್ಲಿ ದಿಕ್ಸೂಚಿ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ.</string>
+    <string name="sensor_not_responding">ಸೆನ್ಸರ್ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತಿಲ್ಲ</string>
+    <string name="sensor_not_responding_detail">ಆ್ಯಪ್ ಮುಚ್ಚಿ ಮತ್ತೆ ತೆರೆಯಿರಿ</string>
+
+    <!-- Navigation -->
+    <string name="calibration">ಕ್ಯಾಲಿಬ್ರೇಶನ್</string>
+    <string name="settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="how_to_use">ಬಳಸುವ ವಿಧಾನ</string>
+    <string name="back">ಹಿಂದೆ</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">ಫೋನನ್ನು ತಿರುಗಿಸಿ</string>
+    <string name="calibration_instruction">ಫೋನನ್ನು ಗಾಳಿಯಲ್ಲಿ ಇಂಗ್ಲಿಷ್ 8 ರ ಆಕಾರದಲ್ಲಿ ನಿಧಾನವಾಗಿ ತಿರುಗಿಸಿ.</string>
+    <string name="calibration_repeat">ಹೀಗೆ ನಾಲ್ಕೈದು ಬಾರಿ ಮಾಡಿ.</string>
+    <string name="calibration_note">ದಿಕ್ಸೂಚಿಯ ಸೆನ್ಸರ್ ಅನ್ನು ಫೋನ್ ತಾನೇ ಸರಿಪಡಿಸಿಕೊಳ್ಳುತ್ತದೆ. ಹೀಗೆ ತಿರುಗಿಸುವುದು ಅದಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.</string>
+    <string name="calibration_done">ಅರ್ಥವಾಯಿತು</string>
+    <string name="calibration_animation_description">ಇಂಗ್ಲಿಷ್ 8 ರ ಆಕಾರದಲ್ಲಿ ಫೋನ್ ತಿರುಗಿಸುವ ಚಿತ್ರ</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">ಫೋನನ್ನು ಸಮತಟ್ಟಾಗಿ ಹಿಡಿಯಿರಿ</string>
+    <string name="howto_hold_body">ಪರದೆ ಮೇಲೆ ಬರುವಂತೆ ಫೋನನ್ನು ಅಂಗೈ ಮೇಲೆ ಇಡಿ.</string>
+    <string name="howto_turn_title">ನಿಧಾನವಾಗಿ ತಿರುಗಿ</string>
+    <string name="howto_turn_body">ನೀವು ಯಾವ ಕಡೆಗೆ ಮುಖ ಮಾಡುತ್ತೀರೋ, ಆ ದಿಕ್ಕಿನ ಹೆಸರು ಮೇಲೆ ದೊಡ್ಡ ಅಕ್ಷರಗಳಲ್ಲಿ ಕಾಣುತ್ತದೆ.</string>
+    <string name="howto_needle_title">ಚಿನ್ನದ ಬಣ್ಣದ ಮುಳ್ಳು ಉತ್ತರ ತೋರಿಸುತ್ತದೆ</string>
+    <string name="howto_needle_body">ನೀವು ಯಾವ ಕಡೆ ತಿರುಗಿದರೂ, ಚಿನ್ನದ ಬಣ್ಣದ ಮುಳ್ಳು ಯಾವಾಗಲೂ ಉತ್ತರ ದಿಕ್ಕನ್ನೇ ತೋರಿಸುತ್ತದೆ.</string>
+    <string name="howto_magnet_title">ಆಯಸ್ಕಾಂತ ದೂರವಿಡಿ</string>
+    <string name="howto_magnet_body">ಸ್ಪೀಕರ್, ಕಬ್ಬಿಣದ ವಸ್ತುಗಳು ಅಥವಾ ಆಯಸ್ಕಾಂತ ಇರುವ ಫೋನ್ ಕವರ್ ಹತ್ತಿರವಿದ್ದರೆ ದಿಕ್ಕು ತಪ್ಪಾಗಿ ಕಾಣಿಸಬಹುದು.</string>
+    <string name="howto_outdoors_title">ತೆರೆದ ಜಾಗದಲ್ಲಿ ಹೆಚ್ಚು ನಿಖರ</string>
+    <string name="howto_outdoors_body">ಮನೆಯ ಹೊರಗೆ ತೆರೆದ ಜಾಗದಲ್ಲಿ ದಿಕ್ಕು ಇನ್ನಷ್ಟು ಸರಿಯಾಗಿ ಕಾಣಿಸುತ್ತದೆ. ವಾಹನಗಳಲ್ಲಿ ವ್ಯತ್ಯಾಸ ಆಗಬಹುದು.</string>
+    <string name="howto_calibrate_title">ದಿಕ್ಕು ತಪ್ಪೆನಿಸಿದರೆ</string>
+    <string name="howto_calibrate_body">ಫೋನನ್ನು ಗಾಳಿಯಲ್ಲಿ ಇಂಗ್ಲಿಷ್ 8 ರ ಆಕಾರದಲ್ಲಿ ನಾಲ್ಕೈದು ಬಾರಿ ನಿಧಾನವಾಗಿ ತಿರುಗಿಸಿ. ಇದರಿಂದ ನಿಖರತೆ ಹೆಚ್ಚುತ್ತದೆ.</string>
+
+    <!-- Settings -->
+    <string name="language">ಭಾಷೆ</string>
+    <string name="theme">ಪರದೆಯ ಬಣ್ಣ</string>
+    <string name="theme_light">ತಿಳಿ ಬಣ್ಣ</string>
+    <string name="theme_dark">ಗಾಢ ಬಣ್ಣ</string>
+    <string name="theme_system">ಫೋನಿನಲ್ಲಿರುವಂತೆ</string>
+    <string name="direction_alerts">ದಿಕ್ಕು ಬದಲಾದಾಗ</string>
+    <string name="haptics">ಕಂಪನ</string>
+    <string name="haptics_detail">ಫೋನ್ ಲಘುವಾಗಿ ಕಂಪಿಸುತ್ತದೆ</string>
+    <string name="sound">ಶಬ್ದ</string>
+    <string name="sound_detail">ಮೆಲ್ಲನೆಯ ಶಬ್ದ ಕೇಳಿಸುತ್ತದೆ</string>
+    <string name="about">ಆ್ಯಪ್ ಬಗ್ಗೆ</string>
+
+    <!-- About -->
+    <string name="about_description">ಸರಿಯಾದ ದಿಕ್ಕನ್ನು ತೋರಿಸುವ ಸರಳ ದಿಕ್ಸೂಚಿ.</string>
+    <string name="about_version">ಆವೃತ್ತಿ %1$s</string>
+    <string name="about_privacy_title">ನಿಮ್ಮ ಮಾಹಿತಿ ನಿಮ್ಮ ಬಳಿಯೇ ಇರುತ್ತದೆ</string>
+    <string name="about_privacy_body">ಈ ಆ್ಯಪ್‌ಗೆ ಇಂಟರ್‌ನೆಟ್ ಬೇಕಾಗಿಲ್ಲ. ಇದರಲ್ಲಿ ಜಾಹೀರಾತುಗಳಿಲ್ಲ ಮತ್ತು ಇದು ನಿಮ್ಮ ಯಾವುದೇ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ.</string>
+    <string name="about_north_title">ಇದು ಯಾವ ಉತ್ತರ ದಿಕ್ಕನ್ನು ತೋರಿಸುತ್ತದೆ?</string>
+    <string name="about_north_body">ಈ ದಿಕ್ಸೂಚಿ ಕಾಂತೀಯ ಉತ್ತರ ದಿಕ್ಕನ್ನು ತೋರಿಸುತ್ತದೆ. ಇದು ಭೌಗೋಳಿಕ ಉತ್ತರಕ್ಕಿಂತ ಸ್ವಲ್ಪ ಬೇರೆಯಾಗಿರಬಹುದು.</string>
+    <string name="about_font">ಫಾಂಟ್: %1$s (SIL Open Font License 1.1)</string>
+</resources>
