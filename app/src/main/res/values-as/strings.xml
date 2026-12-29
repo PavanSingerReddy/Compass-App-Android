@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">কম্পাছ</string>
+    <string name="app_subtitle">Assamese Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">উত্তৰ</string>
+    <string name="direction_north_east">উত্তৰ-পূব</string>
+    <string name="direction_east">পূব</string>
+    <string name="direction_south_east">দক্ষিণ-পূব</string>
+    <string name="direction_south">দক্ষিণ</string>
+    <string name="direction_south_west">দক্ষিণ-পশ্চিম</string>
+    <string name="direction_west">পশ্চিম</string>
+    <string name="direction_north_west">উত্তৰ-পশ্চিম</string>
+
+    <!-- Compass -->
+    <string name="your_direction">আপোনাৰ দিশ</string>
+    <string name="degrees">ডিগ্ৰী</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">কম্পাছ। আপোনাৰ দিশ %1$s, %2$d ডিগ্ৰী।</item>
+        <item quantity="other">কম্পাছ। আপোনাৰ দিশ %1$s, %2$d ডিগ্ৰী।</item>
+    </plurals>
+    <string name="compass_starting">কম্পাছ আৰম্ভ হৈছে…</string>
+    <string name="compass_starting_detail">অলপ অপেক্ষা কৰক</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">ছেন্সৰৰ অৱস্থা</string>
+    <string name="status_good">ভাল সঠিকতা</string>
+    <string name="status_good_detail">ঠিকমতে কাম কৰি আছে</string>
+    <string name="status_fair">মধ্যম সঠিকতা</string>
+    <string name="status_fair_detail">দিশত অলপ পাৰ্থক্য থাকিব পাৰে</string>
+    <string name="status_low">কম সঠিকতা</string>
+    <string name="status_low_detail">ঠিক কৰিবলৈ ইয়াত টিপক</string>
+    <string name="status_needs_calibration">কেলিব্ৰেচনৰ দৰকাৰ</string>
+    <string name="status_needs_calibration_detail">এই দিশ ভুল হ’ব পাৰে। ইয়াত টিপক</string>
+    <string name="status_interference">চুম্বকীয় বাধা আছে</string>
+    <string name="status_interference_detail">লোহা আৰু চুম্বকৰ পৰা আঁতৰত ৰাখক</string>
+    <string name="sensor_missing">দৰকাৰী ছেন্সৰ নাই</string>
+    <string name="sensor_missing_detail">দিশ জানিবলৈ দৰকাৰী চুম্বকীয় ছেন্সৰ এই ফ’নত নাই। সেয়েহে এই ফ’নত কম্পাছে কাম নকৰিব।</string>
+    <string name="sensor_not_responding">ছেন্সৰে সঁহাৰি দিয়া নাই</string>
+    <string name="sensor_not_responding_detail">এপ্‌টো বন্ধ কৰি আকৌ খোলক</string>
+
+    <!-- Navigation -->
+    <string name="calibration">কেলিব্ৰেচন</string>
+    <string name="settings">ছেটিং</string>
+    <string name="how_to_use">ব্যৱহাৰৰ নিয়ম</string>
+    <string name="back">পিছলৈ</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">ফ’নটো ঘূৰাওক</string>
+    <string name="calibration_instruction">ফ’নটো শূন্যত লাহে লাহে ইংৰাজী 8ৰ আকৃতিত ঘূৰাওক।</string>
+    <string name="calibration_repeat">এনেদৰে চাৰি-পাঁচবাৰ কৰক।</string>
+    <string name="calibration_note">কম্পাছৰ ছেন্সৰটো ফ’নে নিজেই ঠিক কৰি লয়। এনেদৰে ঘূৰালে তাত সহায় হয়।</string>
+    <string name="calibration_done">বুজি পালোঁ</string>
+    <string name="calibration_animation_description">ইংৰাজী 8ৰ আকৃতিত ফ’ন ঘূৰোৱাৰ ছবি</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">ফ’নটো সমানকৈ ধৰক</string>
+    <string name="howto_hold_body">স্ক্ৰীণ ওপৰফালে ৰাখি ফ’নটো হাতৰ তলুৱাত ৰাখক।</string>
+    <string name="howto_turn_title">লাহে লাহে ঘূৰক</string>
+    <string name="howto_turn_body">আপুনি যিফালে মুখ কৰিব, সেই দিশৰ নাম ওপৰত ডাঙৰ আখৰত দেখা যাব।</string>
+    <string name="howto_needle_title">সোণালী কাঁটাই উত্তৰ দেখুৱায়</string>
+    <string name="howto_needle_body">আপুনি যিফালেই নুঘূৰক কিয়, সোণালী কাঁটাই সদায় উত্তৰ দিশেই দেখুৱায়।</string>
+    <string name="howto_magnet_title">চুম্বকৰ পৰা আঁতৰত ৰাখক</string>
+    <string name="howto_magnet_body">স্পীকাৰ, লোহাৰ বস্তু বা চুম্বক থকা ফ’নৰ কভাৰ ওচৰত থাকিলে দিশ ভুলকৈ দেখুৱাব পাৰে।</string>
+    <string name="howto_outdoors_title">মুকলি ঠাইত অধিক সঠিক</string>
+    <string name="howto_outdoors_body">ঘৰৰ বাহিৰত মুকলি ঠাইত দিশ অধিক সঠিককৈ দেখা যায়। গাড়ীত পাৰ্থক্য হ’ব পাৰে।</string>
+    <string name="howto_calibrate_title">দিশ ভুল যেন লাগিলে</string>
+    <string name="howto_calibrate_body">ফ’নটো শূন্যত লাহে লাহে ইংৰাজী 8ৰ আকৃতিত চাৰি-পাঁচবাৰ ঘূৰাওক। ইয়াৰ ফলত সঠিকতা বাঢ়ে।</string>
+
+    <!-- Settings -->
+    <string name="language">ভাষা</string>
+    <string name="theme">স্ক্ৰীণৰ ৰং</string>
+    <string name="theme_light">পাতল ৰং</string>
+    <string name="theme_dark">গাঢ় ৰং</string>
+    <string name="theme_system">ফ’ন অনুসৰি</string>
+    <string name="direction_alerts">দিশ সলনি হ’লে</string>
+    <string name="haptics">কম্পন</string>
+    <string name="haptics_detail">ফ’নটো লাহেকৈ কঁপিব</string>
+    <string name="sound">শব্দ</string>
+    <string name="sound_detail">এটা মৃদু শব্দ শুনা যাব</string>
+    <string name="about">এপ্‌টোৰ বিষয়ে</string>
+
+    <!-- About -->
+    <string name="about_description">সঠিক দিশ দেখুওৱা এটা সৰল কম্পাছ।</string>
+    <string name="about_version">সংস্কৰণ %1$s</string>
+    <string name="about_privacy_title">আপোনাৰ তথ্য আপোনাৰ ওচৰতেই থাকে</string>
+    <string name="about_privacy_body">এই এপ্‌টোক ইণ্টাৰনেট নালাগে। ইয়াত বিজ্ঞাপন নাই আৰু ই আপোনাৰ কোনো তথ্য সংগ্ৰহ নকৰে।</string>
+    <string name="about_north_title">ই কোনটো উত্তৰ দিশ দেখুৱায়?</string>
+    <string name="about_north_body">এই কম্পাছে চুম্বকীয় উত্তৰ দিশ দেখুৱায়। ই ভৌগোলিক উত্তৰতকৈ অলপ বেলেগ হ’ব পাৰে।</string>
+    <string name="about_font">ফণ্ট: %1$s (SIL Open Font License 1.1)</string>
+</resources>
