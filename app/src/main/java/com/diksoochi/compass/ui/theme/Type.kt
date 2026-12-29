@@ -46,13 +46,13 @@ internal val CompactLines = LineHeightStyle(
     mode = LineHeightStyle.Mode.Tight,
 )
 
-val TeluguFonts = ScriptFonts(
+val ArabicFonts = ScriptFonts(
     text = FontFamily(
-        Font(R.font.noto_sans_telugu_regular, FontWeight.Normal),
-        Font(R.font.noto_sans_telugu_semibold, FontWeight.SemiBold),
-        Font(R.font.noto_sans_telugu_bold, FontWeight.Bold),
+        Font(R.font.noto_sans_arabic_regular, FontWeight.Normal),
+        Font(R.font.noto_sans_arabic_semibold, FontWeight.SemiBold),
+        Font(R.font.noto_sans_arabic_bold, FontWeight.Bold),
     ),
-    display = FontFamily(Font(R.font.noto_serif_telugu_bold, FontWeight.Bold)),
+    display = FontFamily(Font(R.font.noto_naskh_arabic_bold, FontWeight.Bold)),
 )
 
 /**

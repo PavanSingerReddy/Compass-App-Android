@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">قطب نما</string>
+    <string name="app_subtitle">Sindhi Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">اتر</string>
+    <string name="direction_north_east">اتر اوڀر</string>
+    <string name="direction_east">اوڀر</string>
+    <string name="direction_south_east">ڏکڻ اوڀر</string>
+    <string name="direction_south">ڏکڻ</string>
+    <string name="direction_south_west">ڏکڻ اولهه</string>
+    <string name="direction_west">اولهه</string>
+    <string name="direction_north_west">اتر اولهه</string>
+
+    <!-- Compass -->
+    <string name="your_direction">توهان جو رخ</string>
+    <string name="degrees">درجا</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">قطب نما. توهان جو رخ %1$s، %2$d درجا.</item>
+        <item quantity="other">قطب نما. توهان جو رخ %1$s، %2$d درجا.</item>
+    </plurals>
+    <string name="compass_starting">قطب نما شروع ٿي رهيو آهي…</string>
+    <string name="compass_starting_detail">ٿورو ترسو</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">سينسر جي حالت</string>
+    <string name="status_good">سٺي درستگي</string>
+    <string name="status_good_detail">قطب نما ٺيڪ ڪم ڪري رهيو آهي</string>
+    <string name="status_fair">وچولي درستگي</string>
+    <string name="status_fair_detail">رخ ۾ ٿورو فرق ٿي سگهي ٿو</string>
+    <string name="status_low">گهٽ درستگي</string>
+    <string name="status_low_detail">بهتر ڪرڻ لاءِ هتي دٻايو</string>
+    <string name="status_needs_calibration">ڪيليبريشن جي ضرورت آهي</string>
+    <string name="status_needs_calibration_detail">هي رخ غلط ٿي سگهي ٿو. هتي دٻايو</string>
+    <string name="status_interference">مقناطيسي رڪاوٽ</string>
+    <string name="status_interference_detail">فون کي لوهه ۽ مقناطيس کان پري رکو</string>
+    <string name="sensor_missing">ضروري سينسر ناهي</string>
+    <string name="sensor_missing_detail">رخ معلوم ڪرڻ لاءِ مقناطيسي سينسر گهرجي، جيڪو هن فون ۾ ناهي. تنهن ڪري قطب نما هن فون تي ڪم نه ڪندو.</string>
+    <string name="sensor_not_responding">سينسر جواب نٿو ڏئي</string>
+    <string name="sensor_not_responding_detail">ايپ بند ڪري ٻيهر کوليو</string>
+
+    <!-- Navigation -->
+    <string name="calibration">ڪيليبريشن</string>
+    <string name="settings">سيٽنگون</string>
+    <string name="how_to_use">مدد</string>
+    <string name="back">واپس</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">فون کي گهمايو</string>
+    <string name="calibration_instruction">فون کي هوا ۾ آهستي آهستي انگريزي 8 جي شڪل ۾ گهمايو.</string>
+    <string name="calibration_repeat">ائين چار پنج ڀيرا ڪريو.</string>
+    <string name="calibration_note">فون پنهنجي قطب نما جي سينسر کي پاڻ درست ڪري ٿو. ائين گهمائڻ سان ان کي مدد ملي ٿي.</string>
+    <string name="calibration_done">سمجهي ويس</string>
+    <string name="calibration_animation_description">فون کي انگريزي 8 جي شڪل ۾ گهمائڻ جي تصوير</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">فون کي سنئون رکو</string>
+    <string name="howto_hold_body">اسڪرين مٿي ڪري فون کي هٿ جي تريءَ تي رکو.</string>
+    <string name="howto_turn_title">آهستي آهستي ڦرو</string>
+    <string name="howto_turn_body">توهان جنهن طرف منهن ڪندا، ان طرف جو نالو مٿي وڏن اکرن ۾ ڏسڻ ۾ ايندو.</string>
+    <string name="howto_needle_title">سونهري سئي اتر ڏيکاري ٿي</string>
+    <string name="howto_needle_body">توهان ڪنهن به طرف ڦرو، سونهري سئي هميشه اتر طرف رهندي آهي.</string>
+    <string name="howto_magnet_title">مقناطيس کان پري رکو</string>
+    <string name="howto_magnet_body">اسپيڪر، لوهه جي شين يا مقناطيس واري فون ڪور سبب رخ غلط ٿي سگهي ٿو.</string>
+    <string name="howto_outdoors_title">کليل جاءِ تي وڌيڪ صحيح</string>
+    <string name="howto_outdoors_body">گهر کان ٻاهر کليل جاءِ تي رخ وڌيڪ صحيح هوندو آهي. گاڏيءَ ۾ فرق ٿي سگهي ٿو.</string>
+    <string name="howto_calibrate_title">جيڪڏهن رخ غلط لڳي</string>
+    <string name="howto_calibrate_body">فون کي آهستي آهستي انگريزي 8 جي شڪل ۾ چار پنج ڀيرا گهمايو. ان سان درستگي وڌي ٿي.</string>
+
+    <!-- Settings -->
+    <string name="language">ٻولي</string>
+    <string name="theme">اسڪرين جو رنگ</string>
+    <string name="theme_light">هلڪو رنگ</string>
+    <string name="theme_dark">گهرو رنگ</string>
+    <string name="theme_system">فون جي مطابق</string>
+    <string name="direction_alerts">رخ بدلجڻ تي</string>
+    <string name="haptics">لرزش</string>
+    <string name="haptics_detail">فون آهستي لرزندو</string>
+    <string name="sound">آواز</string>
+    <string name="sound_detail">هلڪو آواز ايندو</string>
+    <string name="about">ايپ بابت</string>
+
+    <!-- About -->
+    <string name="about_description">صحيح رخ ڏيکاريندڙ سادو قطب نما.</string>
+    <string name="about_version">نسخو %1$s</string>
+    <string name="about_privacy_title">توهان جي معلومات توهان وٽ ئي رهي ٿي</string>
+    <string name="about_privacy_body">هن ايپ کي انٽرنيٽ جي ضرورت ناهي. هن ۾ ڪو اشتهار ناهي ۽ هي ايپ توهان جي ڪا به معلومات گڏ نٿي ڪري.</string>
+    <string name="about_north_title">هي ڪهڙو اتر ڏيکاري ٿو؟</string>
+    <string name="about_north_body">هي قطب نما مقناطيسي اتر ڏيکاري ٿو. اهو جاگرافيائي اتر کان ٿورو مختلف ٿي سگهي ٿو.</string>
+    <string name="about_font">فونٽ: %1$s (SIL Open Font License 1.1)</string>
+</resources>
