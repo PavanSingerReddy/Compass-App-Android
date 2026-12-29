@@ -444,6 +444,7 @@ Those need a person.
 | No `localeConfig` | Android would offer a second language setting that could contradict the one in the app |
 | One app per language instead of one app with many | The app must stay simple: its own name, its own language, English, nothing to search through |
 | Branches instead of Gradle flavours | Each app contains only its own fonts and texts and can be developed separately. The price is merging shared work |
+| The Git repository uses SHA-256, not SHA-1 | The owner of the project chose it when the repository was created on GitHub, and it cannot be changed there. Commit IDs have 64 characters, and Git can neither push to nor fetch from a SHA-1 copy of the project |
 | One Kotlin package for all editions | Renaming it would cause a conflict in every later merge |
 | No dependency injection framework | There are two objects to provide |
 | Heading and text are separate streams | Text changes rarely, the dial every frame |
