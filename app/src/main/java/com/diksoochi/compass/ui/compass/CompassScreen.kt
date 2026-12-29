@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -124,34 +125,53 @@ fun CompassScreen(
     }
 }
 
+/**
+ * The app's name and the settings button. When there is little room, because the name is long, the phone
+ * narrow or the system font large, the name shrinks, and rather than being cut off it is left out. The
+ * button always keeps its size, and the dial its height.
+ */
 @Composable
 private fun Header(onOpenSettings: () -> Unit) {
-    Row(
+    val name = stringResource(R.string.app_name)
+    val style = MaterialTheme.typography.headlineLarge
+    val textMeasurer = rememberTextMeasurer()
+    Layout(
+        contents = listOf(
+            {
+                BasicText(
+                    text = name,
+                    style = style.copy(color = MaterialTheme.colorScheme.onBackground),
+                    maxLines = 1,
+                    autoSize = TextAutoSize.StepBased(SMALLEST_NAME, style.fontSize),
+                    modifier = Modifier.semantics { heading() },
+                )
+            },
+            {
+                IconTextButton(
+                    text = stringResource(R.string.settings),
+                    icon = R.drawable.ic_settings,
+                    onClick = onOpenSettings,
+                    emphasis = ButtonEmphasis.OUTLINED,
+                    minHeight = 52.dp,
+                )
+            },
+        ),
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        BasicText(
-            text = stringResource(R.string.app_name),
-            style = MaterialTheme.typography.headlineLarge.copy(
-                color = MaterialTheme.colorScheme.onBackground,
-            ),
-            maxLines = 1,
-            autoSize = TextAutoSize.StepBased(minFontSize = 18.sp, maxFontSize = 30.sp),
-            modifier = Modifier
-                .weight(1f)
-                .padding(end = 12.dp)
-                .semantics { heading() },
-        )
-        IconTextButton(
-            text = stringResource(R.string.settings),
-            icon = R.drawable.ic_settings,
-            onClick = onOpenSettings,
-            emphasis = ButtonEmphasis.OUTLINED,
-            minHeight = 52.dp,
-        )
+    ) { (nameM, buttonM), constraints ->
+        val width = constraints.maxWidth
+        val button = buttonM.first().measure(Constraints(maxWidth = width))
+        val room = width - button.width - 12.dp.roundToPx()
+        val needed = textMeasurer.measure(name, style.copy(fontSize = SMALLEST_NAME)).size.width
+        val title = if (needed <= room) nameM.first().measure(Constraints(maxWidth = room)) else null
+        val height = max(button.height, title?.height ?: 0)
+        layout(width, height) {
+            title?.placeRelative(0, (height - title.height) / 2)
+            button.placeRelative(width - button.width, (height - button.height) / 2)
+        }
     }
 }
+
+private val SMALLEST_NAME = 16.sp
 
 /** The answer to "which way am I facing?", in the largest type on the screen. */
 @Composable

@@ -3,6 +3,12 @@ package com.diksoochi.compass
 import android.content.res.Configuration
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.FontScale
+import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
@@ -14,6 +20,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.then
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -32,16 +41,17 @@ import com.diksoochi.compass.ui.language.nameRes
 import com.diksoochi.compass.ui.settings.SettingsViewModel
 import com.diksoochi.compass.ui.theme.DiksoochiTheme
 import com.diksoochi.compass.ui.theme.isDark
+import java.io.File
+import java.util.Locale
+import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.Parameterized
-import java.io.File
-import java.util.Locale
-import java.util.UUID
 
 /**
  * Drives the whole app with scripted sensor readings, including ones an emulator cannot produce.
@@ -54,6 +64,9 @@ class CompassFlowTest(private val language: AppLanguage) {
     val compose = createComposeRule()
 
     private val reading = MutableStateFlow<CompassReading>(CompassReading.Starting)
+
+    /** The phone as it is, until a test asks for another screen or font size. */
+    private var phone by mutableStateOf(DeviceConfigurationOverride { content -> content() })
 
     @Before
     fun setUp() {
@@ -72,9 +85,11 @@ class CompassFlowTest(private val language: AppLanguage) {
         compose.setContent {
             val settings by settingsViewModel.settings.collectAsStateWithLifecycle()
             settings?.let {
-                ProvideAppLanguage(it.language) {
-                    DiksoochiTheme(it.themeMode.isDark()) {
-                        AppNavigation(compassViewModel, settingsViewModel, it)
+                DeviceConfigurationOverride(phone) {
+                    ProvideAppLanguage(it.language) {
+                        DiksoochiTheme(it.themeMode.isDark()) {
+                            AppNavigation(compassViewModel, settingsViewModel, it)
+                        }
                     }
                 }
             }
@@ -214,6 +229,23 @@ class CompassFlowTest(private val language: AppLanguage) {
             compose.onNode(hasText(text(label)) and hasClickAction())
                 .assertHasClickAction()
                 .assertHeightIsAtLeast(48.dp)
+        }
+    }
+
+    @Test
+    fun theAppNameIsNeverCutOffOnANarrowPhoneOrInLargeText() {
+        val narrow = DeviceConfigurationOverride.ForcedSize(DpSize(360.dp, 800.dp))
+        for (scale in listOf(1f, 1.15f, 1.3f, 1.5f, 2f)) {
+            phone = narrow then DeviceConfigurationOverride.FontScale(scale)
+            compose.waitForIdle()
+            compose.onNode(hasText(text(R.string.settings)) and hasClickAction()).assertIsDisplayed()
+            compose.onAllNodes(hasText(text(R.string.app_name))).fetchSemanticsNodes()
+                .filter { it.layoutInfo.isPlaced }
+                .forEach { name ->
+                    val layouts = mutableListOf<TextLayoutResult>()
+                    name.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+                    assertFalse("cut off at font size $scale", layouts.single().hasVisualOverflow)
+                }
         }
     }
 

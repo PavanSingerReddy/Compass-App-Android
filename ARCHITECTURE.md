@@ -265,6 +265,10 @@ and an optional footer.
 - `WideLayout`, for tablets and foldables held sideways: dial on one side, words and buttons on the other.
 - `SensorMissingLayout`, without a dial.
 
+All three share `Header`, with the app's name and the settings button. If a long name, a narrow phone or a large
+system font leaves too little room, the name shrinks to 16sp at the smallest. Where even that would be cut off, it
+is left out, and the button and the dial keep their size.
+
 Phones stay in portrait, set in `AndroidManifest.xml`, so that the screen does not flip while the phone lies
 flat.
 
@@ -401,7 +405,7 @@ Instrumented tests in `app/src/androidTest` need a phone or an emulator:
 
 | File | Checks |
 |---|---|
-| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size |
+| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, the app's name on a narrow phone and in large text |
 | `AndroidCompassSourceTest.kt` | On real or emulated sensors: the fallback agrees with the rotation vector within 5° |
 
 `CompassFlowTest` replaces `CompassSource` with a scripted one, so it can also show states that an emulator
@@ -423,6 +427,7 @@ Those need a person.
 | No dependency injection framework | There are two objects to provide |
 | Heading and text are separate streams | Text changes rarely, the dial every frame |
 | No needle without a reading | A compass that points somewhere looks as if it knew |
+| The app's name is left out when there is no room for it | Stacking it above the settings button would take height from the dial, and half a name looks broken |
 | The calibration button only says "OK" | The app cannot calibrate the sensor, only show the movement that helps the phone do so |
 | Compose BOM 2026.09.00 | Later versions need compile SDK 37.1. Lint reports the available update; that is expected |
 | Espresso is named explicitly | The version that Compose brings along crashes on current Android |
