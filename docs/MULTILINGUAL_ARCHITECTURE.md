@@ -1,7 +1,8 @@
 # Multilingual architecture
 
 One compass, one app for each language. Every app offers exactly two languages, its own and English, and
-has its own name and Git branch. This guide explains how that works and how to add another language.
+has its own name and Git branch. This guide explains how that works and how to add another language. For
+everything that is not about languages, see [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 - [Editions and branches](#editions-and-branches)
 - [How a language is put together](#how-a-language-is-put-together)
@@ -28,12 +29,13 @@ An **edition** is what makes a branch its own app, and it is small on purpose:
 | `app/src/main/java/com/diksoochi/compass/data/Edition.kt` | Language on first launch |
 | `app/src/main/res/values/edition.xml` | Name under the launcher icon, English subtitle |
 | `app/build.gradle.kts` | `applicationId`, so that the apps can be installed side by side, and `localeFilters` |
-| `README.md` | Title and introduction |
+| `README.md` | Title, introduction and the table "This edition" |
+| `docs/images/screens.png` | Pictures of the app for the README |
 
 Besides these, a branch differs only in its own language: texts, fonts and their registration.
 
-Everything else is shared: sensors, heading maths, view models, navigation, screens, themes and
-accessibility. The Kotlin package stays `com.diksoochi.compass` in every edition. Renaming it would
+Everything else is shared: sensors, heading maths, view models, navigation, screens, themes,
+accessibility, `ARCHITECTURE.md`, `AGENTS.md` and this guide. The Kotlin package stays `com.diksoochi.compass` in every edition. Renaming it would
 make every later merge conflict.
 
 ## How a language is put together
@@ -82,20 +84,6 @@ are usual for the language: 45 in Telugu and Hindi, ४५ in Marathi.
 Tamil is the example. The new branch starts as the Telugu app, and Tamil then takes the place of Telugu.
 
 ### 1. Create the branch
-
-This needs the shared language architecture on `feature/telugu`. It was developed on `feature/hindi`, so
-if `feature/telugu` does not have `data/AppLanguage.kt` yet, bring the shared commits over once. The
-Telugu app looks and works the same afterwards.
-
-```sh
-git switch feature/telugu
-git merge --ff-only 18464ab
-git cherry-pick 5f158b7 6b0d9d8
-git checkout feature/hindi -- docs
-git commit -m "docs: update the multilingual guide"
-```
-
-Then:
 
 ```sh
 git switch feature/telugu
@@ -159,7 +147,9 @@ val TamilFonts = ScriptFonts(
 | `edition.xml` | The Tamil app name and `Tamil Compass` |
 | `app/build.gradle.kts` | `applicationId = "com.diksoochi.compass.tamil"`, and `"ta"` instead of `"te"` in `localeFilters` |
 | `TeluguTextTest.kt` | Becomes `TamilTextTest.kt` with the agreed Tamil wording |
-| `README.md` | Title and introduction |
+| `README.md` | Title, introduction and the table "This edition" |
+| `docs/images/screens.png` | New pictures, once the app runs |
+| This guide | The branch's row in [Editions and branches](#editions-and-branches) |
 
 The app does not compile until `AppLanguage`, `LanguageAppearance` and `Edition` agree, so nothing can be
 forgotten there. Settings shows the new language without further changes.
@@ -174,12 +164,13 @@ app.
 ./gradlew connectedDebugAndroidTest   # phone or emulator, lying still
 ```
 
-These tests cover a new language as soon as it is in `AppLanguage`:
+These tests need no changes for a new language:
 
 | Test | Checks |
 |---|---|
 | `TranslationsTest` | The app offers its own language and English only; no missing, extra, empty or untranslated text; placeholders intact; no other script mixed in; no text written in Kotlin |
 | `SettingsRepositoryTest` | The choice survives a restart |
+| `DocumentationTest` | The documents name files, links, versions and values that exist |
 | `CompassFlowTest` | All directions, sensor states, calibration and language switching, once in each language |
 
 Then look at every screen in light and dark, at font size 100 % and 200 %, on a small phone (360 dp
@@ -218,7 +209,7 @@ git merge feature/telugu
   ```
 
   `TranslationsTest` and lint fail until the translation is there.
-- If an edition file conflicts, keep the branch's own values.
+- If an edition file or `docs/images/screens.png` conflicts, keep the branch's own version.
 - If shared work was done on another language branch, bring only those commits to `feature/telugu`:
   `git switch feature/telugu && git cherry-pick <commit>`. Keep shared and language changes in separate
   commits so that this is possible.

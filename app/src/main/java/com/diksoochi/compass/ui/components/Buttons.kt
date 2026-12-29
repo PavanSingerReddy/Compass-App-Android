@@ -46,7 +46,7 @@ fun Modifier.pressScale(interactionSource: InteractionSource): Modifier {
 
 enum class ButtonEmphasis { FILLED, OUTLINED }
 
-/** The app's one button shape: always an icon together with a word, and never below 56dp tall. */
+/** The app's one button shape: always an icon together with a word, and at least 52dp tall. */
 @Composable
 fun IconTextButton(
     text: String,
