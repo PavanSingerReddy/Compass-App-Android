@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ᱠᱚᱢᱯᱟᱥ</string>
+    <string name="app_subtitle">Santali Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">ᱩᱛᱟᱹᱨ</string>
+    <string name="direction_north_east">ᱩᱛᱟᱹᱨ-ᱯᱩᱨᱩᱵᱽ</string>
+    <string name="direction_east">ᱯᱩᱨᱩᱵᱽ</string>
+    <string name="direction_south_east">ᱫᱟᱹᱠᱷᱤᱱ-ᱯᱩᱨᱩᱵᱽ</string>
+    <string name="direction_south">ᱫᱟᱹᱠᱷᱤᱱ</string>
+    <string name="direction_south_west">ᱫᱟᱹᱠᱷᱤᱱ-ᱯᱟᱪᱷᱤᱢ</string>
+    <string name="direction_west">ᱯᱟᱪᱷᱤᱢ</string>
+    <string name="direction_north_west">ᱩᱛᱟᱹᱨ-ᱯᱟᱪᱷᱤᱢ</string>
+
+    <!-- Compass -->
+    <string name="your_direction">ᱟᱢᱟᱜ ᱱᱟᱠᱷᱟ</string>
+    <string name="degrees">ᱰᱤᱜᱽᱨᱤ</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">ᱠᱚᱢᱯᱟᱥ ᱾ ᱟᱢᱟᱜ ᱱᱟᱠᱷᱟ %1$s, %2$d ᱰᱤᱜᱽᱨᱤ ᱾</item>
+        <item quantity="other">ᱠᱚᱢᱯᱟᱥ ᱾ ᱟᱢᱟᱜ ᱱᱟᱠᱷᱟ %1$s, %2$d ᱰᱤᱜᱽᱨᱤ ᱾</item>
+    </plurals>
+    <string name="compass_starting">ᱠᱚᱢᱯᱟᱥ ᱮᱦᱚᱵᱚᱜ ᱠᱟᱱᱟ…</string>
+    <string name="compass_starting_detail">ᱱᱟᱥᱮ ᱛᱟᱺᱜᱤ ᱢᱮ</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">ᱥᱮᱱᱥᱚᱨ ᱨᱮᱭᱟᱜ ᱦᱟᱞᱚᱛ</string>
+    <string name="status_good">ᱵᱮᱥ ᱴᱷᱤᱠ</string>
+    <string name="status_good_detail">ᱠᱚᱢᱯᱟᱥ ᱵᱮᱥ ᱛᱮ ᱠᱟᱹᱢᱤ ᱠᱟᱱᱟ</string>
+    <string name="status_fair">ᱛᱟᱞᱟ ᱴᱷᱤᱠ</string>
+    <string name="status_fair_detail">ᱱᱟᱠᱷᱟ ᱨᱮ ᱱᱟᱥᱮ ᱯᱷᱟᱨᱟᱠ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ</string>
+    <string name="status_low">ᱠᱚᱢ ᱴᱷᱤᱠ</string>
+    <string name="status_low_detail">ᱴᱷᱤᱠ ᱞᱟᱹᱜᱤᱫ ᱱᱚᱸᱰᱮ ᱚᱛᱟᱭ ᱢᱮ</string>
+    <string name="status_needs_calibration">ᱠᱮᱞᱤᱵᱽᱨᱮᱥᱚᱱ ᱞᱟᱹᱠᱛᱤ</string>
+    <string name="status_needs_calibration_detail">ᱱᱚᱣᱟ ᱱᱟᱠᱷᱟ ᱵᱷᱩᱞ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱾ ᱱᱚᱸᱰᱮ ᱚᱛᱟᱭ ᱢᱮ</string>
+    <string name="status_interference">ᱪᱩᱢᱵᱚᱠ ᱨᱮᱭᱟᱜ ᱵᱟᱫᱷᱟ</string>
+    <string name="status_interference_detail">ᱯᱷᱚᱱ ᱫᱚ ᱢᱮᱬᱦᱮᱫ ᱟᱨ ᱪᱩᱢᱵᱚᱠ ᱠᱷᱚᱱ ᱥᱟᱺᱜᱤᱧ ᱨᱮ ᱫᱚᱦᱚᱭ ᱢᱮ</string>
+    <string name="sensor_missing">ᱞᱟᱹᱠᱛᱤᱭᱟᱱ ᱥᱮᱱᱥᱚᱨ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
+    <string name="sensor_missing_detail">ᱱᱟᱠᱷᱟ ᱵᱟᱰᱟᱭ ᱞᱟᱹᱜᱤᱫ ᱪᱩᱢᱵᱚᱠ ᱥᱮᱱᱥᱚᱨ ᱞᱟᱹᱠᱛᱤ ᱠᱟᱱᱟ ᱾ ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱨᱮ ᱚᱱᱟ ᱵᱟᱹᱱᱩᱜᱼᱟ ᱾ ᱚᱱᱟᱛᱮ ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱨᱮ ᱠᱚᱢᱯᱟᱥ ᱵᱟᱝ ᱠᱟᱹᱢᱤᱭᱟ ᱾</string>
+    <string name="sensor_not_responding">ᱥᱮᱱᱥᱚᱨ ᱵᱟᱝ ᱠᱟᱹᱢᱤ ᱠᱟᱱᱟ</string>
+    <string name="sensor_not_responding_detail">ᱮᱯ ᱵᱚᱸᱫᱚᱭ ᱢᱮ ᱟᱨ ᱫᱩᱦᱲᱟᱹ ᱡᱷᱤᱡᱽ ᱢᱮ</string>
+
+    <!-- Navigation -->
+    <string name="calibration">ᱠᱮᱞᱤᱵᱽᱨᱮᱥᱚᱱ</string>
+    <string name="settings">ᱥᱟᱡᱟᱣ</string>
+    <string name="how_to_use">ᱜᱚᱲᱚ</string>
+    <string name="back">ᱛᱟᱭᱚᱢ</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">ᱯᱷᱚᱱ ᱦᱤᱞᱟᱣ ᱢᱮ</string>
+    <string name="calibration_instruction">ᱯᱷᱚᱱ ᱫᱚ ᱦᱚᱭ ᱨᱮ ᱵᱟᱹᱭ ᱵᱟᱹᱭ ᱛᱮ ᱤᱝᱨᱟᱹᱡᱤ 8 ᱞᱮᱠᱟ ᱟᱹᱪᱩᱨ ᱢᱮ ᱾</string>
+    <string name="calibration_repeat">ᱱᱚᱝᱠᱟ ᱯᱩᱱ-ᱢᱚᱬᱮ ᱫᱷᱟᱣ ᱠᱟᱹᱢᱤ ᱢᱮ ᱾</string>
+    <string name="calibration_note">ᱯᱷᱚᱱ ᱫᱚ ᱠᱚᱢᱯᱟᱥ ᱨᱮᱭᱟᱜ ᱥᱮᱱᱥᱚᱨ ᱟᱡ ᱛᱮ ᱴᱷᱤᱠᱟ ᱾ ᱱᱚᱝᱠᱟ ᱟᱹᱪᱩᱨ ᱞᱮᱠᱷᱟᱱ ᱚᱱᱟ ᱜᱚᱲᱚ ᱧᱟᱢᱟ ᱾</string>
+    <string name="calibration_done">ᱵᱩᱡᱷᱟᱹᱣ ᱠᱮᱫᱟ</string>
+    <string name="calibration_animation_description">ᱯᱷᱚᱱ ᱤᱝᱨᱟᱹᱡᱤ 8 ᱞᱮᱠᱟ ᱟᱹᱪᱩᱨ ᱨᱮᱭᱟᱜ ᱪᱤᱛᱟᱹᱨ</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">ᱯᱷᱚᱱ ᱥᱚᱢᱟᱱ ᱥᱟᱵ ᱢᱮ</string>
+    <string name="howto_hold_body">ᱥᱠᱨᱤᱱ ᱪᱮᱛᱟᱱ ᱥᱮᱫ ᱫᱚᱦᱚ ᱠᱟᱛᱮ ᱯᱷᱚᱱ ᱛᱟᱞᱠᱟ ᱨᱮ ᱫᱚᱦᱚᱭ ᱢᱮ ᱾</string>
+    <string name="howto_turn_title">ᱵᱟᱹᱭ ᱵᱟᱹᱭ ᱛᱮ ᱟᱹᱪᱩᱨᱚᱜ ᱢᱮ</string>
+    <string name="howto_turn_body">ᱟᱢ ᱡᱟᱦᱟᱸ ᱥᱮᱫ ᱟᱹᱪᱩᱨᱚᱜᱼᱟᱢ, ᱚᱱᱟ ᱱᱟᱠᱷᱟ ᱨᱮᱭᱟᱜ ᱧᱩᱛᱩᱢ ᱪᱮᱛᱟᱱ ᱨᱮ ᱢᱟᱨᱟᱝ ᱪᱤᱠᱤ ᱛᱮ ᱧᱮᱞᱚᱜᱼᱟ ᱾</string>
+    <string name="howto_needle_title">ᱥᱚᱱᱟ ᱨᱚᱝ ᱥᱩᱭ ᱫᱚ ᱩᱛᱟᱹᱨ ᱩᱫᱩᱜᱟ</string>
+    <string name="howto_needle_body">ᱟᱢ ᱡᱟᱦᱟᱸ ᱥᱮᱫ ᱜᱮ ᱟᱹᱪᱩᱨᱚᱜ ᱢᱮ, ᱥᱚᱱᱟ ᱨᱚᱝ ᱥᱩᱭ ᱡᱟᱣᱜᱮ ᱩᱛᱟᱹᱨ ᱥᱮᱫ ᱛᱟᱦᱮᱸᱱᱟ ᱾</string>
+    <string name="howto_magnet_title">ᱪᱩᱢᱵᱚᱠ ᱠᱷᱚᱱ ᱥᱟᱺᱜᱤᱧ ᱨᱮ ᱫᱚᱦᱚᱭ ᱢᱮ</string>
+    <string name="howto_magnet_body">ᱥᱯᱤᱠᱟᱨ, ᱢᱮᱬᱦᱮᱫ ᱡᱤᱱᱤᱥ ᱟᱨ ᱪᱩᱢᱵᱚᱠ ᱯᱷᱚᱱ ᱠᱚᱵᱷᱟᱨ ᱠᱷᱟᱹᱛᱤᱨ ᱱᱟᱠᱷᱟ ᱵᱷᱩᱞ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱾</string>
+    <string name="howto_outdoors_title">ᱵᱟᱦᱨᱮ ᱨᱮ ᱵᱟᱹᱲᱛᱤ ᱴᱷᱤᱠ</string>
+    <string name="howto_outdoors_body">ᱚᱲᱟᱜ ᱵᱟᱦᱨᱮ ᱯᱷᱟᱸᱠᱟ ᱡᱟᱭᱜᱟ ᱨᱮ ᱱᱟᱠᱷᱟ ᱵᱟᱹᱲᱛᱤ ᱴᱷᱤᱠ ᱧᱮᱞᱚᱜᱼᱟ ᱾ ᱜᱟᱹᱰᱤ ᱨᱮ ᱯᱷᱟᱨᱟᱠ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱾</string>
+    <string name="howto_calibrate_title">ᱱᱟᱠᱷᱟ ᱵᱷᱩᱞ ᱧᱮᱞᱚᱜ ᱠᱷᱟᱱ</string>
+    <string name="howto_calibrate_body">ᱯᱷᱚᱱ ᱫᱚ ᱵᱟᱹᱭ ᱵᱟᱹᱭ ᱛᱮ ᱤᱝᱨᱟᱹᱡᱤ 8 ᱞᱮᱠᱟ ᱯᱩᱱ-ᱢᱚᱬᱮ ᱫᱷᱟᱣ ᱟᱹᱪᱩᱨ ᱢᱮ ᱾ ᱱᱚᱣᱟ ᱛᱮ ᱱᱟᱠᱷᱟ ᱵᱟᱹᱲᱛᱤ ᱴᱷᱤᱠᱚᱜᱼᱟ ᱾</string>
+
+    <!-- Settings -->
+    <string name="language">ᱯᱟᱹᱨᱥᱤ</string>
+    <string name="theme">ᱥᱠᱨᱤᱱ ᱨᱮᱭᱟᱜ ᱨᱚᱝ</string>
+    <string name="theme_light">ᱢᱟᱨᱥᱟᱞ</string>
+    <string name="theme_dark">ᱧᱩᱛ</string>
+    <string name="theme_system">ᱯᱷᱚᱱ ᱞᱮᱠᱟ</string>
+    <string name="direction_alerts">ᱱᱟᱠᱷᱟ ᱵᱚᱫᱚᱞᱚᱜ ᱡᱷᱚᱜ</string>
+    <string name="haptics">ᱛᱷᱟᱨᱛᱷᱟᱨᱟᱣ</string>
+    <string name="haptics_detail">ᱯᱷᱚᱱ ᱱᱟᱥᱮ ᱛᱷᱟᱨᱛᱷᱟᱨᱟᱣᱜᱼᱟ</string>
+    <string name="sound">ᱥᱟᱰᱮ</string>
+    <string name="sound_detail">ᱦᱩᱰᱤᱧ ᱥᱟᱰᱮ ᱟᱧᱡᱚᱢᱚᱜᱼᱟ</string>
+    <string name="about">ᱮᱯ ᱵᱟᱵᱚᱛ</string>
+
+    <!-- About -->
+    <string name="about_description">ᱴᱷᱤᱠ ᱱᱟᱠᱷᱟ ᱩᱫᱩᱜ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ ᱟᱞᱜᱟ ᱠᱚᱢᱯᱟᱥ ᱾</string>
+    <string name="about_version">ᱵᱷᱟᱨᱥᱚᱱ %1$s</string>
+    <string name="about_privacy_title">ᱟᱢᱟᱜ ᱰᱟᱴᱟ ᱟᱢ ᱴᱷᱮᱱ ᱜᱮ ᱛᱟᱦᱮᱸᱱᱟ</string>
+    <string name="about_privacy_body">ᱱᱚᱣᱟ ᱮᱯ ᱞᱟᱹᱜᱤᱫ ᱤᱱᱴᱟᱨᱱᱮᱴ ᱞᱟᱹᱠᱛᱤ ᱵᱟᱹᱱᱩᱜᱼᱟ ᱾ ᱱᱚᱣᱟ ᱨᱮ ᱮᱰ ᱵᱟᱹᱱᱩᱜᱼᱟ ᱟᱨ ᱱᱚᱣᱟ ᱫᱚ ᱟᱢᱟᱜ ᱪᱮᱫ ᱰᱟᱴᱟ ᱦᱚᱸ ᱵᱟᱝ ᱡᱟᱣᱨᱟᱭᱟ ᱾</string>
+    <string name="about_north_title">ᱱᱚᱣᱟ ᱫᱚ ᱚᱠᱟ ᱩᱛᱟᱹᱨ ᱩᱫᱩᱜᱟ?</string>
+    <string name="about_north_body">ᱱᱚᱣᱟ ᱠᱚᱢᱯᱟᱥ ᱫᱚ ᱪᱩᱢᱵᱚᱠ ᱩᱛᱟᱹᱨ ᱩᱫᱩᱜᱟ ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱵᱷᱩᱜᱚᱞ ᱨᱮᱭᱟᱜ ᱩᱛᱟᱹᱨ ᱠᱷᱚᱱ ᱱᱟᱥᱮ ᱵᱷᱮᱜᱟᱨ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱾</string>
+    <string name="about_font">ᱯᱷᱚᱱᱴ: %1$s (SIL Open Font License 1.1)</string>
+</resources>
