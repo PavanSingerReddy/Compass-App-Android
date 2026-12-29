@@ -47,7 +47,8 @@ It shows magnetic north. True north would need the phone's location, and with it
 
 ## Requirements
 
-To run the app: a phone or tablet with Android 8.0 or newer and a magnetic sensor, which nearly all phones have.
+To run the app: a phone or tablet with Android 8.0 or newer and a magnetic sensor. Most phones have one;
+some low-priced ones do not, and the app then says so.
 
 To build it, a recent Android Studio is enough. The project has been developed with 2026.2.3.
 
@@ -162,7 +163,7 @@ the same commit. Three things help with that:
 |---|---|
 | [AGENTS.md](AGENTS.md) tells AI assistants to do this by themselves, and which part belongs to which change | Tools that read `AGENTS.md`, such as Codex, Cursor and Gemini in Android Studio. `CLAUDE.md`, `.gemini/settings.json` and `.github/copilot-instructions.md` lead Claude Code, Gemini CLI and GitHub Copilot to it |
 | A check when the assistant finishes: if the code changed and the documents did not, it is sent back once | Claude Code (`.claude/settings.json`) |
-| `DocumentationTest` fails if a file, link, version or tuning value in the documents is out of date | Everyone who runs the unit tests |
+| `DocumentationTest` fails if a file, link, version, tuning value or app name in the documents is out of date | Everyone who runs the unit tests |
 
 ## If something does not work
 
@@ -173,7 +174,7 @@ the same commit. Three things help with that:
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The installed app was signed with another key. Uninstall it first; its settings are lost |
 | "SDK location not found" | See [Build and install](#build-and-install) |
 | Gradle asks for a missing SDK platform | Install Android SDK Platform 37 in Android Studio's SDK Manager |
-| `DocumentationTest` fails | Its message names the file, link or value to correct |
+| `DocumentationTest` fails | Its message names the file, link, value or name to correct |
 
 ## Privacy
 
