@@ -35,8 +35,11 @@ Requires Android 8.0 (API 26) or newer.
 - **Honesty:** without a real reading there is no needle. A missing or silent sensor, low accuracy and
   nearby magnets are each explained in words.
 - **North:** the dial shows magnetic north. True north would need the phone's location.
-- **Language:** Telugu is the default resource set (`res/values`), English is in `res/values-en`. The
-  choice is made inside the app and does not follow the phone's language.
+- **Language:** the choice is made inside the app and does not follow the phone's language. All texts are
+  in resources: Telugu in `res/values-te`, English, the fallback, in `res/values`.
+
+This is the Telugu edition. Other languages are developed on their own branches from the same code:
+see [docs/MULTILINGUAL_ARCHITECTURE.md](docs/MULTILINGUAL_ARCHITECTURE.md).
 
 Compose is held at BOM 2026.09.00 because newer versions need compile SDK 37.1.
 
