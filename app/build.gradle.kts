@@ -72,10 +72,14 @@ android {
     }
 }
 
-// TranslationsTest reads these files itself. Without this, Gradle would skip the tests and report
-// success after a change that touches only a text.
+// TranslationsTest and DocumentationTest read these files themselves. Without this, Gradle would skip
+// the tests and report success after a change that touches only a text or a document.
 tasks.withType<Test>().configureEach {
-    inputs.files("src/main/res", "src/main/java").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files("src/main/res", "src/main/java", "src/androidTest/java", "build.gradle.kts")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(
+        listOf("README.md", "ARCHITECTURE.md", "AGENTS.md", "docs", "gradle").map(rootProject::file),
+    ).withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 dependencies {
