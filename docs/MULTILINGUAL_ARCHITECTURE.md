@@ -1,31 +1,36 @@
 # Multilingual architecture
 
-One compass, several language editions. Each edition is the same app with its own name, first
-language and Git branch. This guide explains how the languages work and how to add another one.
+One compass, one app for each language. Every app offers exactly two languages, its own and English, and
+has its own name and Git branch. This guide explains how that works and how to add another language.
 
 - [Editions and branches](#editions-and-branches)
 - [How a language is put together](#how-a-language-is-put-together)
-- [Add a language, step by step](#add-a-language-step-by-step)
+- [Add a language app, step by step](#add-a-language-app-step-by-step)
 - [Test a language](#test-a-language)
 - [Share improvements between branches](#share-improvements-between-branches)
 - [Rules that keep every edition working](#rules-that-keep-every-edition-working)
 
 ## Editions and branches
 
-| Branch | App | First language | Status |
+| Branch | App | Languages in the app | Status |
 |---|---|---|---|
-| `main` | దిక్సూచి | Telugu | Exists |
-| `feature/hindi` | दिशासूचक | Hindi | Exists |
-| `feature/tamil`, `feature/kannada`, `feature/malayalam`, `feature/marathi` | – | – | Create when work starts |
+| `feature/telugu` (default branch) | దిక్సూచి | Telugu, English | Exists |
+| `feature/hindi` | दिशासूचक | Hindi, English | Exists |
+| `feature/tamil`, `feature/kannada`, `feature/malayalam`, `feature/marathi` | – | Its own, English | Create when work starts |
 
-An **edition** is what differs between branches, and it is small on purpose:
+There is no `main` branch. `feature/telugu` takes its place: new languages start from it, and shared
+improvements go there first.
 
-| File | What the edition decides |
+An **edition** is what makes a branch its own app, and it is small on purpose:
+
+| File | What it decides |
 |---|---|
 | `app/src/main/java/com/diksoochi/compass/data/Edition.kt` | Language on first launch |
 | `app/src/main/res/values/edition.xml` | Name under the launcher icon, English subtitle |
-| `app/build.gradle.kts` | `applicationId`, so that editions can be installed side by side |
+| `app/build.gradle.kts` | `applicationId`, so that the apps can be installed side by side, and `localeFilters` |
 | `README.md` | Title and introduction |
+
+Besides these, a branch differs only in its own language: texts, fonts and their registration.
 
 Everything else is shared: sensors, heading maths, view models, navigation, screens, themes and
 accessibility. The Kotlin package stays `com.diksoochi.compass` in every edition. Renaming it would
@@ -35,16 +40,15 @@ make every later merge conflict.
 
 | Part | Where |
 |---|---|
-| Translated texts | `res/values-te/strings.xml`, `res/values-hi/strings.xml`, … |
+| Texts in the app's own language | `res/values-te/strings.xml` or `res/values-hi/strings.xml`, … |
 | English texts, and the list of every text there is | `res/values/strings.xml` |
 | Each language's name for itself, credited typefaces | `res/values/languages.xml` |
-| List of languages | `data/AppLanguage.kt` |
+| The app's two languages | `data/AppLanguage.kt` |
 | Name and fonts of each language | `ui/language/LanguageAppearance.kt` |
-| Font files, one set per script | `res/font/`, licences in `assets/licenses/` |
+| Font files for the app's script | `res/font/`, licence in `assets/licenses/` |
 | Font families and the type scale | `ui/theme/Type.kt` |
 
-English is in the default folder because Android falls back to it. A text that is missing in one
-language can then never appear in another Indian language.
+English is in the default folder because Android falls back to it when a translation is missing.
 
 ### Switching language
 
@@ -64,48 +68,44 @@ which is English, or the edition's own language when the app is in English.
 ### Fonts
 
 `ScriptFonts` holds the fonts of one script, a `lineHeightScale`, because some scripts need taller
-lines, and a `displayLineStyle`, because some fonts reserve too much empty space below large words. Languages that share a script share the fonts: Marathi can use `DevanagariFonts` from the Hindi
-branch as it is. The language is also passed to the text renderer, so that Marathi gets Marathi letter
-shapes.
+lines, and a `displayLineStyle`, because some fonts reserve too much empty space below large words.
+Languages that share a script share the fonts: Marathi can use `DevanagariFonts` from the Hindi branch as
+it is. The language is also passed to the text renderer, so that Marathi gets Marathi letter shapes.
 
 ### Numbers
 
 Use `AppLanguage.formatNumber()` or a `%d` placeholder, never `toString()`. Both write the digits that
 are usual for the language: 45 in Telugu and Hindi, ४५ in Marathi.
 
-## Add a language, step by step
+## Add a language app, step by step
 
-Tamil is the example.
+Tamil is the example. The new branch starts as the Telugu app, and Tamil then takes the place of Telugu.
 
 ### 1. Create the branch
 
+This needs the shared language architecture on `feature/telugu`. It was developed on `feature/hindi`, so
+if `feature/telugu` does not have `data/AppLanguage.kt` yet, bring the shared commits over once. The
+Telugu app looks and works the same afterwards.
+
 ```sh
-git switch main
+git switch feature/telugu
+git merge --ff-only 18464ab
+git cherry-pick 5f158b7 6b0d9d8
+git checkout feature/hindi -- docs
+git commit -m "docs: update the multilingual guide"
+```
+
+Then:
+
+```sh
+git switch feature/telugu
 git switch -c feature/tamil
 ```
 
-This needs the shared language architecture on `main`. It was developed on `feature/hindi`, so if `main`
-does not have `data/AppLanguage.kt` yet, bring the shared commits over once. The Telugu app looks and
-works the same afterwards.
+### 2. Replace the texts
 
 ```sh
-git switch main
-git merge --ff-only 18464ab
-git cherry-pick 5f158b7
-```
-
-Start from `main`, so that the branch contains only shared code and its own language. If the language
-uses Devanagari, take the fonts from the Hindi branch:
-
-```sh
-git switch -c feature/marathi main
-git checkout feature/hindi -- 'app/src/main/res/font/noto_*_devanagari_*.ttf' \
-    app/src/main/assets/licenses/noto_devanagari_ofl.txt
-```
-
-### 2. Translate the texts
-
-```sh
+git rm -r app/src/main/res/values-te
 mkdir app/src/main/res/values-ta
 cp app/src/main/res/values/strings.xml app/src/main/res/values-ta/strings.xml
 ```
@@ -118,14 +118,24 @@ Translate every text in the copy. Also:
   all screens.
 - `compass_description` is read aloud by TalkBack, so it must be a natural spoken sentence.
 
-### 3. Add the fonts
+### 3. Replace the fonts
+
+```sh
+git rm app/src/main/res/font/noto_*_telugu_*.ttf app/src/main/assets/licenses/noto_telugu_ofl.txt
+```
 
 Use static `.ttf` files from [Noto](https://fonts.google.com/noto) that also contain Latin letters and
 the ° sign: a sans in Regular, SemiBold and Bold, and a serif in Bold. Name them
-`noto_sans_tamil_regular.ttf` and so on. Add the licence to `assets/licenses/` and the font names to
-`bundled_typefaces` in `languages.xml`.
+`noto_sans_tamil_regular.ttf` and so on, and add their licence to `assets/licenses/`.
 
-In `Type.kt`:
+A language in Devanagari, such as Marathi, can take the files from the Hindi branch instead:
+
+```sh
+git checkout feature/hindi -- 'app/src/main/res/font/noto_*_devanagari_*.ttf' \
+    app/src/main/assets/licenses/noto_devanagari_ofl.txt
+```
+
+In `Type.kt`, replace `TeluguFonts`. For Devanagari, copy `DevanagariFonts` from the Hindi branch.
 
 ```kotlin
 val TamilFonts = ScriptFonts(
@@ -138,28 +148,24 @@ val TamilFonts = ScriptFonts(
 )
 ```
 
-### 4. Register the language
-
-| File | Add |
-|---|---|
-| `AppLanguage.kt` | `TAMIL("ta-IN"),` |
-| `languages.xml` | `<string name="language_tamil" translatable="false">தமிழ்</string>` |
-| `LanguageAppearance.kt` | A line for `AppLanguage.TAMIL` in `nameRes` and in `fonts`. The app does not compile until both are there. |
-| `app/build.gradle.kts` | `"ta"` in `localeFilters` |
-
-Settings shows the new language without further changes.
-
-### 5. Make it an edition
+### 4. Register the language and name the app
 
 | File | Change |
 |---|---|
+| `AppLanguage.kt` | `TELUGU("te-IN")` becomes `TAMIL("ta-IN")` |
+| `LanguageAppearance.kt` | The Telugu line in `nameRes` and in `fonts` becomes Tamil |
+| `languages.xml` | `language_telugu` becomes `<string name="language_tamil" translatable="false">தமிழ்</string>`; name the new fonts in `bundled_typefaces` |
 | `Edition.kt` | `defaultLanguage = AppLanguage.TAMIL` |
 | `edition.xml` | The Tamil app name and `Tamil Compass` |
-| `app/build.gradle.kts` | `applicationId = "com.diksoochi.compass.tamil"` |
+| `app/build.gradle.kts` | `applicationId = "com.diksoochi.compass.tamil"`, and `"ta"` instead of `"te"` in `localeFilters` |
+| `TeluguTextTest.kt` | Becomes `TamilTextTest.kt` with the agreed Tamil wording |
 | `README.md` | Title and introduction |
 
-Do not change the `applicationId` after an edition has been published: phones would treat it as a
-different app.
+The app does not compile until `AppLanguage`, `LanguageAppearance` and `Edition` agree, so nothing can be
+forgotten there. Settings shows the new language without further changes.
+
+Do not change the `applicationId` after an app has been published: phones would treat it as a different
+app.
 
 ## Test a language
 
@@ -172,18 +178,16 @@ These tests cover a new language as soon as it is in `AppLanguage`:
 
 | Test | Checks |
 |---|---|
-| `TranslationsTest` | No missing, extra, empty or untranslated text; placeholders intact; no other script mixed in; no text written in Kotlin |
+| `TranslationsTest` | The app offers its own language and English only; no missing, extra, empty or untranslated text; placeholders intact; no other script mixed in; no text written in Kotlin |
 | `SettingsRepositoryTest` | The choice survives a restart |
 | `CompassFlowTest` | All directions, sensor states, calibration and language switching, once in each language |
-
-Add a `TamilTextTest` with the agreed wording, like `TeluguTextTest`.
 
 Then look at every screen in light and dark, at font size 100 % and 200 %, on a small phone (360 dp
 wide) and a tablet:
 
 - Vowel signs and conjuncts are joined correctly, and nothing is cut off above or below. If lines
-  collide, raise `lineHeightScale`. If the large direction name or the titles sit too high
-  with a gap below, set `displayLineStyle` to `CompactLines`.
+  collide, raise `lineHeightScale`. If the large direction name or the titles sit too high with a gap
+  below, set `displayLineStyle` to `CompactLines`.
 - The longest direction name fits on one line, and the four names on the dial clear the needle.
 - No letter falls back to another font.
 
@@ -192,32 +196,43 @@ show how accurate the sensors are.
 
 ## Share improvements between branches
 
-Shared work goes to `main` first and flows from there into every language branch:
+Shared work goes to `feature/telugu` first and flows from there into every other language branch:
 
 ```sh
-git switch main
+git switch feature/telugu
 # fix, test, commit
 git switch feature/hindi
-git merge main
+git merge feature/telugu
 ./gradlew testDebugUnitTest lintDebug
 ```
 
-- New text needs English and Telugu on `main`. After the merge, `TranslationsTest` and lint fail on each
-  branch until its own translation is added. That is the reminder.
-- If a merge conflicts in an edition file, keep the branch's own values.
-- If shared work was done on a language branch, bring only those commits to `main`, never the edition:
-  `git switch main && git cherry-pick <commit>`. Keep shared and edition changes in separate commits so
-  that this is possible.
-- Do not merge a language branch into `main`: it would turn the Telugu app into another edition.
+- New text needs English and Telugu on `feature/telugu`. When it is merged, Git reports that
+  `values-te/strings.xml` was deleted on one side and modified on the other. That is expected: the other
+  apps have no Telugu. Remove it, add the text in the branch's own language, and finish the merge:
+
+  ```sh
+  git rm app/src/main/res/values-te/strings.xml
+  # add the new text to values-hi/strings.xml
+  git add app/src/main/res/values-hi/strings.xml
+  git commit
+  ```
+
+  `TranslationsTest` and lint fail until the translation is there.
+- If an edition file conflicts, keep the branch's own values.
+- If shared work was done on another language branch, bring only those commits to `feature/telugu`:
+  `git switch feature/telugu && git cherry-pick <commit>`. Keep shared and language changes in separate
+  commits so that this is possible.
+- Never merge another language branch into `feature/telugu`: it would turn the Telugu app into that one.
 
 ## Rules that keep every edition working
 
 1. No text in Kotlin. Use `stringResource()`, or `companionStringResource()` for the second line.
-2. `core/` and `sensor/` know nothing about languages. They deal in degrees and `CompassDirection`, and
+2. An app has its own language and English, never a third.
+3. `core/` and `sensor/` know nothing about languages. They deal in degrees and `CompassDirection`, and
    only the screens turn those into words.
-3. Never test which language is active inside a screen. Put the difference into strings,
+4. Never test which language is active inside a screen. Put the difference into strings,
    `LanguageAppearance.kt` or `ScriptFonts`.
-4. Never rename an `AppLanguage` entry, because its name is what is stored on people's phones.
-5. Change a language's agreed wording only on purpose: `TeluguTextTest` and its siblings protect it.
-6. Leave room for text to grow. Use `ButtonGroup`, wrapping rows and auto-sized lines instead of fixed
+5. Never rename an `AppLanguage` entry, because its name is what is stored on people's phones.
+6. Change the agreed wording only on purpose: `TeluguTextTest` or `HindiTextTest` protects it.
+7. Leave room for text to grow. Use `ButtonGroup`, wrapping rows and auto-sized lines instead of fixed
    widths.
