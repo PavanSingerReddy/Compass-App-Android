@@ -84,6 +84,16 @@ git switch main
 git switch -c feature/tamil
 ```
 
+This needs the shared language architecture on `main`. It was developed on `feature/hindi`, so if `main`
+does not have `data/AppLanguage.kt` yet, bring the shared commits over once. The Telugu app looks and
+works the same afterwards.
+
+```sh
+git switch main
+git merge --ff-only 18464ab
+git cherry-pick 5f158b7
+```
+
 Start from `main`, so that the branch contains only shared code and its own language. If the language
 uses Devanagari, take the fonts from the Hindi branch:
 
