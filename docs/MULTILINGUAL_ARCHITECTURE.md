@@ -88,10 +88,10 @@ do Bengali and Assamese. The language is also passed to the text renderer, so th
 
 ### Numbers
 
-Use `AppLanguage.formatNumber()` or a `%d` placeholder, never `toString()`. Both write the digits that
-are usual for the language. Bengali, Assamese, Marathi, Nepali and Santali have their own digits, such as ४५ in
+Use `AppLanguage.formatNumber()`, or `pluralNumberResource()` for a text with a `%d` placeholder, never `toString()`.
+Both write the digits that are usual for the language. Bengali, Assamese, Marathi, Nepali and Santali have their own digits, such as ४५ in
 Marathi; the other apps show 45. Android decides which ones, and an old version that does not know a language
-writes 45. If Android would choose the digits of another script, name the right ones in the language's tag, see
+writes 45. A language whose tag names a script always gets the digits 0 to 9, see
 [A language with several scripts](#a-language-with-several-scripts).
 
 The figure of 8 in the calibration texts is a shape, not a number. Always write the Latin 8, because ८ and ৮ look
@@ -206,13 +206,14 @@ as is usual in India, so it names the script in three places. Without it, Androi
 
 | Place | Sindhi |
 |---|---|
-| Tag in `AppLanguage.kt` | `sd-Deva-IN-u-nu-latn` |
+| Tag in `AppLanguage.kt` | `sd-Deva-IN` |
 | Folder of the texts | `values-b+sd+Deva` |
 | `localeFilters` in `app/build.gradle.kts` | `"b+sd+Deva"` |
 
-The end of the tag, `u-nu-latn`, asks for the digits 0 to 9. Without it, a version of Android that does not know Sindhi
-in Devanagari, such as Android 11, writes the Arabic digits ٠ to ٩. Only a test on such a phone shows it:
-run `CompassFlowTest` on Android 11 too.
+Some versions of Android, such as 11, do not know Sindhi in Devanagari and would write its numbers in the Arabic digits
+٠ to ٩. `ProvideAppLanguage.kt` therefore asks for the digits 0 to 9 whenever a tag names a script. Do not add that wish
+to the tag itself (`-u-nu-latn`): Android 8 then shows the English texts. Run `CompassFlowTest` on Android 8, on 11 and
+on the newest version, because only a phone shows such differences.
 
 ## Test a language
 
