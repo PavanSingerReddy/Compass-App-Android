@@ -3,8 +3,8 @@
 How the compass works inside, written for a developer who has never seen this code. For what the app does and
 how to build it, start with [README.md](README.md).
 
-This document is the same on every language branch. Where languages differ, it says "the app's own language",
-which is Telugu on `feature/telugu` and Hindi on `feature/hindi`.
+This document is the same on every language branch. Where languages differ, it says "the app's own language":
+Telugu on `feature/telugu`, Hindi on `feature/hindi`, Tamil on `feature/tamil`.
 
 - [The idea in one minute](#the-idea-in-one-minute)
 - [Layers](#layers)
@@ -265,6 +265,10 @@ and an optional footer.
 - `WideLayout`, for tablets and foldables held sideways: dial on one side, words and buttons on the other.
 - `SensorMissingLayout`, without a dial.
 
+All three share `Header`, with the app's name and the settings button. If a long name, a narrow phone or a large
+system font leaves too little room, the name shrinks to 16sp at the smallest. Where even that would be cut off, it
+is left out, and the button and the dial keep their size.
+
 Phones stay in portrait, set in `AndroidManifest.xml`, so that the screen does not flip while the phone lies
 flat.
 
@@ -392,7 +396,7 @@ Unit tests in `app/src/test` run on the computer in seconds:
 | `CompassViewModelTest.kt` | Number and name agree, no false headings, sensors shared and switched off |
 | `SettingsRepositoryTest.kt` | Choices survive a restart, unknown values are harmless |
 | `TranslationsTest.kt` | Every text in both languages, placeholders intact, no text in Kotlin, no third language |
-| `TeluguTextTest` or `HindiTextTest` | The agreed wording in the app's own language |
+| `TeluguTextTest`, `HindiTextTest` or `TamilTextTest` | The agreed wording in the app's own language |
 | `DocumentationTest.kt` | This document and the README name the right files, links, versions and values |
 
 `StringFiles.kt` helps `TranslationsTest` read the string files.
@@ -401,7 +405,7 @@ Instrumented tests in `app/src/androidTest` need a phone or an emulator:
 
 | File | Checks |
 |---|---|
-| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size |
+| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, the app's name on a narrow phone and in large text |
 | `AndroidCompassSourceTest.kt` | On real or emulated sensors: the fallback agrees with the rotation vector within 5° |
 
 `CompassFlowTest` replaces `CompassSource` with a scripted one, so it can also show states that an emulator
@@ -423,6 +427,7 @@ Those need a person.
 | No dependency injection framework | There are two objects to provide |
 | Heading and text are separate streams | Text changes rarely, the dial every frame |
 | No needle without a reading | A compass that points somewhere looks as if it knew |
+| The app's name is left out when there is no room for it | Stacking it above the settings button would take height from the dial, and half a name looks broken |
 | The calibration button only says "OK" | The app cannot calibrate the sensor, only show the movement that helps the phone do so |
 | Compose BOM 2026.09.00 | Later versions need compile SDK 37.1. Lint reports the available update; that is expected |
 | Espresso is named explicitly | The version that Compose brings along crashes on current Android |

@@ -17,7 +17,8 @@ everything that is not about languages, see [ARCHITECTURE.md](../ARCHITECTURE.md
 |---|---|---|---|
 | `feature/telugu` (default branch) | దిక్సూచి | Telugu, English | Exists |
 | `feature/hindi` | दिशासूचक | Hindi, English | Exists |
-| `feature/tamil`, `feature/kannada`, `feature/malayalam`, `feature/marathi` | – | Its own, English | Create when work starts |
+| `feature/tamil` | திசைகாட்டி | Tamil, English | Exists |
+| `feature/kannada`, `feature/malayalam`, `feature/marathi` | – | Its own, English | Create when work starts |
 
 There is no `main` branch. `feature/telugu` takes its place: new languages start from it, and shared
 improvements go there first.
@@ -77,11 +78,14 @@ it is. The language is also passed to the text renderer, so that Marathi gets Ma
 ### Numbers
 
 Use `AppLanguage.formatNumber()` or a `%d` placeholder, never `toString()`. Both write the digits that
-are usual for the language: 45 in Telugu and Hindi, ४५ in Marathi.
+are usual for the language: 45 in Telugu, Hindi and Tamil, ४५ in Marathi.
 
 ## Add a language app, step by step
 
-Tamil is the example. The new branch starts as the Telugu app, and Tamil then takes the place of Telugu.
+Tamil is the example, because the Tamil app was made this way. `git diff feature/telugu feature/tamil` shows the
+result. For another language, use its name and its code instead of `tamil` and `ta`.
+
+The new branch starts as the Telugu app, and the new language then takes the place of Telugu.
 
 ### 1. Create the branch
 
@@ -104,6 +108,9 @@ Translate every text in the copy. Also:
 - Keep every `name`, and keep placeholders such as `%1$s` and `%2$d`.
 - Write what an older person would say, not a word-for-word translation. Have a native speaker read
   all screens.
+- Keep the words on the main screen short. `calibration` and `how_to_use` stand side by side only if both fit, and
+  otherwise take height from the dial. The Tamil app says "Help" for `how_to_use`, because the literal
+  translation is too long.
 - `compass_description` is read aloud by TalkBack, so it must be a natural spoken sentence.
 
 ### 3. Replace the fonts
@@ -179,6 +186,7 @@ wide) and a tablet:
 - Vowel signs and conjuncts are joined correctly, and nothing is cut off above or below. If lines
   collide, raise `lineHeightScale`. If the large direction name or the titles sit too high with a gap
   below, set `displayLineStyle` to `CompactLines`.
+- The app's name is shown in full beside the settings button at 100 %. It may be left out at larger sizes.
 - The longest direction name fits on one line, and the four names on the dial clear the needle.
 - No letter falls back to another font.
 
@@ -187,7 +195,8 @@ show how accurate the sensors are.
 
 ## Share improvements between branches
 
-Shared work goes to `feature/telugu` first and flows from there into every other language branch:
+Shared work goes to `feature/telugu` first and flows from there into every other language branch, here into
+`feature/hindi`:
 
 ```sh
 git switch feature/telugu
@@ -224,6 +233,6 @@ git merge feature/telugu
 4. Never test which language is active inside a screen. Put the difference into strings,
    `LanguageAppearance.kt` or `ScriptFonts`.
 5. Never rename an `AppLanguage` entry, because its name is what is stored on people's phones.
-6. Change the agreed wording only on purpose: `TeluguTextTest` or `HindiTextTest` protects it.
+6. Change the agreed wording only on purpose: `TeluguTextTest`, `HindiTextTest` or `TamilTextTest` protects it.
 7. Leave room for text to grow. Use `ButtonGroup`, wrapping rows and auto-sized lines instead of fixed
    widths.
