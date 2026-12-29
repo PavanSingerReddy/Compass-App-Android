@@ -54,14 +54,19 @@ class AndroidCompassSource(
 
         val session = SensorSession { trySend(it) }
 
-        // The magnetometer is always on: it reports calibration quality and nearby magnets, and it
-        // is half of the fallback.
         fun register(sensor: Sensor) =
             sensorManager.registerListener(session, sensor, SAMPLING_PERIOD_MICROS)
 
-        register(magnetometer)
-        session.useRotationVector = rotationVector != null && register(rotationVector)
-        if (!session.useRotationVector && accelerometer != null) register(accelerometer)
+        // The magnetometer is always on: it reports calibration quality and nearby magnets, and it
+        // is half of the fallback.
+        fun listen(preferRotationVector: Boolean) {
+            sensorManager.unregisterListener(session)
+            register(magnetometer)
+            session.useRotationVector = preferRotationVector && rotationVector != null && register(rotationVector)
+            if (!session.useRotationVector && accelerometer != null) register(accelerometer)
+            session.restartSilenceTimer()
+        }
+        listen(preferRotationVector = true)
 
         // Coming back from another screen, the first reading normally arrives within a blink. Saying
         // "getting ready" at once would only make the screen flash, so wait a moment first.
@@ -71,18 +76,15 @@ class AndroidCompassSource(
         }
 
         // Some phones list a sensor that never delivers. Try the fallback first, then say so
-        // instead of leaving an old direction on screen.
+        // instead of leaving an old direction on screen. Keep trying both in turn: the direction
+        // returns by itself as soon as either delivers again.
         launch {
             while (isActive) {
                 delay(SILENCE_CHECK_MILLIS)
                 if (session.millisSinceLastHeading() < SILENCE_LIMIT_MILLIS) continue
-                if (session.useRotationVector && accelerometer != null) {
-                    session.useRotationVector = false
-                    register(accelerometer)
-                    session.restartSilenceTimer()
-                } else {
-                    send(CompassReading.NotResponding)
-                }
+                val canFallBack = session.useRotationVector && accelerometer != null
+                if (!canFallBack) send(CompassReading.NotResponding)
+                listen(preferRotationVector = !canFallBack)
             }
         }
 
