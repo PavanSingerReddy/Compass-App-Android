@@ -1,6 +1,6 @@
-# దిక్సూచి (Diksoochi) – Telugu Compass
+# ದಿಕ್ಸೂಚಿ – Kannada Compass
 
-A Telugu-first Android compass designed for older people: one large dial, the direction in big Telugu
+A Kannada-first Android compass designed for older people: one large dial, the direction in big Kannada
 letters, and nothing else in the way. It works offline, asks for no permissions, and has no ads or
 tracking.
 
@@ -10,11 +10,11 @@ tracking.
 
 | | |
 |---|---|
-| Languages in the app | Telugu (first launch) and English |
-| Git branch | `feature/telugu`, the default branch |
-| Application id | `com.diksoochi.compass` |
-| Texts | `app/src/main/res/values-te/strings.xml`, English in `app/src/main/res/values/strings.xml` |
-| Fonts | Noto Sans Telugu, Noto Serif Telugu |
+| Languages in the app | Kannada (first launch) and English |
+| Git branch | `feature/kannada` |
+| Application id | `com.diksoochi.compass.kannada` |
+| Texts | `app/src/main/res/values-kn/strings.xml`, English in `app/src/main/res/values/strings.xml` |
+| Fonts | Noto Sans Kannada, Noto Serif Kannada |
 
 Every language is an app of its own, built from the same code on its own branch. The apps can be installed side
 by side. All editions are listed in [docs/MULTILINGUAL_ARCHITECTURE.md](docs/MULTILINGUAL_ARCHITECTURE.md),
