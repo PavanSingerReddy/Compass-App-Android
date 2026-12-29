@@ -31,8 +31,8 @@ everything that is not about languages, see [ARCHITECTURE.md](../ARCHITECTURE.md
 | `feature/santali` | ᱠᱚᱢᱯᱟᱥ | Santali, English | `values-sat` | Ol Chiki |
 | `feature/sindhi` | क़ुतुबनुमा | Sindhi, English | `values-b+sd+Deva` | Devanagari |
 
-No two apps have the same name, because people would confuse them on their phone and in a shop such as Google Play. Nepali
-and Maithili both say कम्पास, so these two put the name of the language first.
+No two apps have the same name, because people would confuse them on their phone and in a shop such as Google
+Play. Nepali and Maithili both say कम्पास, so these two put the name of the language first.
 
 There is no `main` branch. `feature/telugu` takes its place: new languages start from it, and shared
 improvements go there first.
@@ -47,11 +47,12 @@ An **edition** is what makes a branch its own app, and it is small on purpose:
 | `README.md` | Title, introduction and the table "This edition" |
 | `docs/images/screens.png` | Pictures of the app for the README |
 
-Besides these, a branch differs only in its own language: texts, fonts and their registration.
+Besides these, a branch differs only in its own language: texts, fonts, their registration and the test of the
+agreed wording.
 
-Everything else is shared: sensors, heading maths, view models, navigation, screens, themes,
-accessibility, `ARCHITECTURE.md`, `AGENTS.md` and this guide. The Kotlin package stays `com.diksoochi.compass` in every edition. Renaming it would
-make every later merge conflict.
+Everything else is shared: sensors, heading maths, view models, navigation, screens, themes, accessibility,
+`ARCHITECTURE.md`, `AGENTS.md` and this guide. The Kotlin package stays `com.diksoochi.compass` in every edition.
+Renaming it would make every later merge conflict.
 
 ## How a language is put together
 
@@ -84,8 +85,10 @@ which is English, or the edition's own language when the app is in English.
 
 ### Fonts
 
-`ScriptFonts` holds the fonts of one script, a `lineHeightScale`, because some scripts need taller
-lines, and a `displayLineStyle`, because some fonts reserve too much empty space below large words.
+`ScriptFonts` holds the fonts of one script and two optional settings. `lineHeightScale` is for a script that needs
+taller lines than the others; none of the apps sets it. `displayLineStyle` is for a font that reserves too much empty
+space below large words, as Noto Serif Devanagari does.
+
 Languages that share a script share the fonts: Hindi, Marathi, Nepali, Maithili and Sindhi use the same files, and so
 do Bengali and Assamese. The language is also passed to the text renderer, so that Marathi gets Marathi letter shapes.
 
@@ -98,8 +101,8 @@ know a language writes 45. A language whose tag names a script always gets the d
 [A language with several scripts](#a-language-with-several-scripts).
 
 The figure of 8 in the calibration texts is a shape, not a number. Always write the Latin 8, because ८ and ৮ look
-different. If the language has its own digits, say "the English 8". Attach a case ending directly to it, as in the Nepali 8को,
-or a line may break between the two.
+different. If the language has its own digits, say "the English 8". Attach a case ending directly to it, as in the
+Nepali 8को, or a line may break between the two.
 
 ### Reading direction
 
@@ -229,14 +232,15 @@ These tests need no changes for a new language:
 
 | Test | Checks |
 |---|---|
-| `TranslationsTest` | The app offers its own language and English only; no missing, extra, empty or untranslated text; placeholders intact; no other script mixed in; no text written in Kotlin |
+| `TranslationsTest` | The app offers its own language and English only; no missing, extra, empty or untranslated text; placeholders intact; no other script mixed in; eight different direction names; the same app name on the launcher and inside; no Indian text written in Kotlin |
 | `FontCoverageTest` | The bundled fonts have every letter and digit that is shown |
-| `SettingsRepositoryTest` | The choice survives a restart |
+| `SettingsRepositoryTest` | The first launch uses the app's own language; the choice survives a restart |
 | `DocumentationTest` | The documents name files, links, versions and values that exist; every app has a name of its own |
 | `CompassFlowTest` | All directions, sensor states, calibration and language switching, once in each language |
 
 Then look at every screen in light and dark, at font size 100 % and 200 %, on a small phone (360 dp
-wide) and a tablet:
+wide) and a tablet with Android 16 or later, turned sideways. Use a real tablet or a tablet emulator: a phone emulator
+with a larger screen size set by `wm size` stays in portrait and never shows the wide layout.
 
 - Vowel signs and conjuncts are joined correctly, and nothing is cut off above or below. If lines
   collide, raise `lineHeightScale`. If the large direction name or the titles sit too high with a gap
@@ -272,7 +276,8 @@ git merge feature/telugu
   ```
 
   `TranslationsTest` and lint fail until the translation is there.
-- If an edition file or `docs/images/screens.png` conflicts, keep the branch's own version.
+- If an edition file or `docs/images/screens.png` conflicts, keep the branch's own version. When the look of the app
+  changes, every branch needs new pictures of its own app. Commit them on the branch first and merge afterwards.
 - If shared work was done on another language branch, bring only those commits to `feature/telugu`:
   `git switch feature/telugu && git cherry-pick <commit>`. Keep shared and language changes in separate
   commits so that this is possible.
