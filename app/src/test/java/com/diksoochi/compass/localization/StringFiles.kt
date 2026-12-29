@@ -10,9 +10,15 @@ import javax.xml.parsers.DocumentBuilderFactory
 internal object StringFiles {
     val resources = File("src/main/res")
 
-    /** `values/` holds English, the fallback. */
-    fun folderOf(language: AppLanguage): String =
-        if (language == AppLanguage.ENGLISH) "values" else "values-${Locale.forLanguageTag(language.tag).language}"
+    /** `values/` holds English, the fallback. A language tag that names a script has it in the folder name too. */
+    fun folderOf(language: AppLanguage): String {
+        val locale = Locale.forLanguageTag(language.tag)
+        return when {
+            language == AppLanguage.ENGLISH -> "values"
+            locale.script.isEmpty() -> "values-${locale.language}"
+            else -> "values-b+${locale.language}+${locale.script}"
+        }
+    }
 
     /** Text by name. A plural contributes one entry for each quantity, named `name#quantity`. */
     fun read(language: AppLanguage): Map<String, String> = read(File(resources, "${folderOf(language)}/strings.xml"))
