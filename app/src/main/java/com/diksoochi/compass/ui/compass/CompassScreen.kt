@@ -52,6 +52,7 @@ import com.diksoochi.compass.ui.components.ButtonEmphasis
 import com.diksoochi.compass.ui.components.ButtonGroup
 import com.diksoochi.compass.ui.components.IconTextButton
 import com.diksoochi.compass.ui.components.StatusCard
+import com.diksoochi.compass.ui.components.WholeWordsText
 import com.diksoochi.compass.ui.language.LocalAppLanguage
 import com.diksoochi.compass.ui.language.companionStringResource
 import com.diksoochi.compass.ui.language.formatNumber
@@ -354,7 +355,7 @@ private fun SensorMissingLayout(
                 tint = MaterialTheme.colorScheme.error,
                 modifier = Modifier.size(88.dp),
             )
-            Text(
+            WholeWordsText(
                 text = stringResource(R.string.sensor_missing),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onBackground,
