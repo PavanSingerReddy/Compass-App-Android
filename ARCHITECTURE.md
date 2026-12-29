@@ -338,6 +338,9 @@ English. The full guide, including how to add a language, is
 - `ProvideAppLanguage.kt` wraps all screens in a context with the chosen locale, so `stringResource()` follows the
   choice made inside the app. The phone's language is neither read nor changed. The screen reads from right to left
   if the chosen language does, whatever the phone uses. The dial is drawn, not laid out, so it is never mirrored.
+- Numbers are written with `formatNumber()` or `pluralNumberResource()`, in the digits of the chosen language. A
+  language whose tag names a script always gets 0 to 9, because some versions of Android would use those of another
+  script.
 - The second line under the direction shows the same word in the other language (`AppLanguage.companion`).
 
 ## Theme and text
@@ -528,7 +531,7 @@ Paths are relative to `app/src/main/java/com/diksoochi/compass/`.
 | `WholeWordsText.kt` | Headings and messages that shrink rather than break a word |
 | `Illustrations.kt` | Drawings for the tips, and the calibration animation |
 | **`ui/language/`** | |
-| `ProvideAppLanguage.kt` | Shows everything in the chosen language; second-language texts; number format |
+| `ProvideAppLanguage.kt` | Shows everything in the chosen language; second-language texts; the digits of numbers |
 | `LanguageAppearance.kt` | Name and fonts of each language |
 | **`ui/theme/`** | |
 | `Color.kt` | Palette, colour schemes, dial colours |
