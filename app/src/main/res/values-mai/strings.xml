@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">कम्पास</string>
+    <string name="app_subtitle">Maithili Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">उत्तर</string>
+    <string name="direction_north_east">उत्तर-पूर्व</string>
+    <string name="direction_east">पूर्व</string>
+    <string name="direction_south_east">दक्षिण-पूर्व</string>
+    <string name="direction_south">दक्षिण</string>
+    <string name="direction_south_west">दक्षिण-पश्चिम</string>
+    <string name="direction_west">पश्चिम</string>
+    <string name="direction_north_west">उत्तर-पश्चिम</string>
+
+    <!-- Compass -->
+    <string name="your_direction">अहाँक दिशा</string>
+    <string name="degrees">डिग्री</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">कम्पास। अहाँक दिशा %1$s, %2$d डिग्री।</item>
+        <item quantity="other">कम्पास। अहाँक दिशा %1$s, %2$d डिग्री।</item>
+    </plurals>
+    <string name="compass_starting">कम्पास शुरू भऽ रहल अछि…</string>
+    <string name="compass_starting_detail">कनेक काल रुकू</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">सेन्सरक स्थिति</string>
+    <string name="status_good">नीक सटीकता</string>
+    <string name="status_good_detail">ठीकसँ काज कऽ रहल अछि</string>
+    <string name="status_fair">मध्यम सटीकता</string>
+    <string name="status_fair_detail">दिशामे कनेक अन्तर भऽ सकैत अछि</string>
+    <string name="status_low">कम सटीकता</string>
+    <string name="status_low_detail">ठीक करबाक लेल एतय दबाउ</string>
+    <string name="status_needs_calibration">कैलिब्रेशनक जरूरत अछि</string>
+    <string name="status_needs_calibration_detail">ई दिशा गलत भऽ सकैत अछि। एतय दबाउ</string>
+    <string name="status_interference">चुम्बकीय बाधा अछि</string>
+    <string name="status_interference_detail">फोनकेँ लोहा आ चुम्बकसँ दूर राखू</string>
+    <string name="sensor_missing">जरूरी सेन्सर नहि अछि</string>
+    <string name="sensor_missing_detail">दिशा जनबाक लेल जरूरी चुम्बकीय सेन्सर एहि फोनमे नहि अछि। तेँ एहि फोनमे कम्पास काज नहि करत।</string>
+    <string name="sensor_not_responding">सेन्सर जवाब नहि दऽ रहल अछि</string>
+    <string name="sensor_not_responding_detail">ऐप बन्द कऽ फेरसँ खोलू</string>
+
+    <!-- Navigation -->
+    <string name="calibration">कैलिब्रेशन</string>
+    <string name="settings">सेटिंग</string>
+    <string name="how_to_use">उपयोगक तरीका</string>
+    <string name="back">पाछाँ</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">फोनकेँ घुमाउ</string>
+    <string name="calibration_instruction">फोनकेँ हवामे धीरे-धीरे अंग्रेजी 8क आकारमे घुमाउ।</string>
+    <string name="calibration_repeat">एहिना चारि-पाँच बेर करू।</string>
+    <string name="calibration_note">कम्पासक सेन्सरकेँ फोन अपने ठीक करैत अछि। एना घुमेलासँ ओकरा मदति भेटैत छैक।</string>
+    <string name="calibration_done">बुझि गेलहुँ</string>
+    <string name="calibration_animation_description">फोनकेँ अंग्रेजी 8क आकारमे घुमेबाक चित्र</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">फोनकेँ समतल पकड़ू</string>
+    <string name="howto_hold_body">स्क्रीन ऊपर दिस राखि फोनकेँ तरहत्थी पर राखू।</string>
+    <string name="howto_turn_title">धीरे-धीरे घुमू</string>
+    <string name="howto_turn_body">अहाँ जाहि दिस मुँह करब, ओहि दिशाक नाम ऊपर पैघ अक्षरमे देखायत।</string>
+    <string name="howto_needle_title">सोनहुला सुइया उत्तर देखबैत अछि</string>
+    <string name="howto_needle_body">अहाँ कोनो दिस घुमू, सोनहुला सुइया सदिखन उत्तरे दिस रहैत अछि।</string>
+    <string name="howto_magnet_title">चुम्बकसँ दूर राखू</string>
+    <string name="howto_magnet_body">स्पीकर, लोहाक चीज अथवा चुम्बक बला फोन कवर लग रहला पर दिशा गलत देखा सकैत अछि।</string>
+    <string name="howto_outdoors_title">खुलल जगह पर बेसी सही</string>
+    <string name="howto_outdoors_body">घरसँ बाहर खुलल जगह पर दिशा बेसी सही देखाइत अछि। गाड़ीमे अन्तर भऽ सकैत अछि।</string>
+    <string name="howto_calibrate_title">दिशा गलत लागय तँ</string>
+    <string name="howto_calibrate_body">फोनकेँ हवामे धीरे-धीरे अंग्रेजी 8क आकारमे चारि-पाँच बेर घुमाउ। एहिसँ सटीकता बढ़ैत अछि।</string>
+
+    <!-- Settings -->
+    <string name="language">भाषा</string>
+    <string name="theme">स्क्रीनक रंग</string>
+    <string name="theme_light">हल्लुक रंग</string>
+    <string name="theme_dark">गाढ़ रंग</string>
+    <string name="theme_system">फोनक अनुसार</string>
+    <string name="direction_alerts">दिशा बदलला पर</string>
+    <string name="haptics">कम्पन</string>
+    <string name="haptics_detail">फोन हल्लुक काँपत</string>
+    <string name="sound">आवाज</string>
+    <string name="sound_detail">हल्लुक आवाज सुनाइ देत</string>
+    <string name="about">ऐपक बारेमे</string>
+
+    <!-- About -->
+    <string name="about_description">सही दिशा देखाबय बला सरल कम्पास।</string>
+    <string name="about_version">संस्करण %1$s</string>
+    <string name="about_privacy_title">अहाँक जानकारी अहीँ लग रहैत अछि</string>
+    <string name="about_privacy_body">एहि ऐपकेँ इंटरनेटक जरूरत नहि अछि। एहिमे विज्ञापन नहि अछि आ ई अहाँक कोनो जानकारी जमा नहि करैत अछि।</string>
+    <string name="about_north_title">ई कोन उत्तर देखबैत अछि?</string>
+    <string name="about_north_body">ई कम्पास चुम्बकीय उत्तर देखबैत अछि। ई भौगोलिक उत्तरसँ कनेक अलग भऽ सकैत अछि।</string>
+    <string name="about_font">फॉन्ट: %1$s (SIL Open Font License 1.1)</string>
+</resources>
