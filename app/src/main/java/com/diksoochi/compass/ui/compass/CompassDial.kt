@@ -35,6 +35,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.diksoochi.compass.ui.theme.DialColors
@@ -338,8 +339,8 @@ private fun DrawScope.drawHub(colors: DialColors, number: TextLayoutResult, unit
     drawCircle(colors.hub, hubRadius)
     drawCircle(colors.ring, hubRadius, style = Stroke(radius * 0.014f))
 
-    // The degree sign is ignored when centring, otherwise the digits look pushed to the left.
-    val opticalShift = radius * 0.022f
+    // The degree sign is ignored when centring, otherwise the digits look pushed away from it.
+    val opticalShift = radius * if (layoutDirection == LayoutDirection.Rtl) -0.022f else 0.022f
     drawText(
         number,
         topLeft = Offset(

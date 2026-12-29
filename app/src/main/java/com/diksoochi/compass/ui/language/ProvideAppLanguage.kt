@@ -3,6 +3,7 @@ package com.diksoochi.compass.ui.language
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.view.ContextThemeWrapper
+import android.view.View
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -11,6 +12,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import com.diksoochi.compass.data.AppLanguage
 import com.diksoochi.compass.data.Edition
 import java.util.Locale
@@ -27,7 +30,8 @@ private val LocalCompanionResources = staticCompositionLocalOf<Resources> {
  *
  * Many people keep their phone in English although they read their own language more easily, so
  * following the phone would hide that language from exactly the people the app is for. The phone's
- * own setting is never touched. The wrapper keeps the activity as its base context, which back
+ * own setting is never touched. The screen also reads from right to left if this language does,
+ * and only then. The wrapper keeps the activity as its base context, which back
  * handling and other lookups through LocalContext rely on.
  */
 @Composable
@@ -47,6 +51,7 @@ fun ProvideAppLanguage(language: AppLanguage, content: @Composable () -> Unit) {
         LocalAppLanguage provides language,
         LocalContext provides localizedContext,
         LocalConfiguration provides localizedConfiguration,
+        LocalLayoutDirection provides localizedConfiguration.readingDirection,
         LocalCompanionResources provides companionResources,
         content = content,
     )
@@ -57,8 +62,12 @@ fun ProvideAppLanguage(language: AppLanguage, content: @Composable () -> Unit) {
 @ReadOnlyComposable
 fun companionStringResource(@StringRes id: Int): String = LocalCompanionResources.current.getString(id)
 
-/** [value] in the digits its readers expect: 45 in Telugu and Hindi, ४५ in Marathi. */
+/** [value] in the digits its readers expect: 45 in Telugu, ४५ in Marathi. */
 fun AppLanguage.formatNumber(value: Int): String = String.format(Locale.forLanguageTag(tag), "%d", value)
 
+private val Configuration.readingDirection: LayoutDirection
+    get() = if (layoutDirection == View.LAYOUT_DIRECTION_RTL) LayoutDirection.Rtl else LayoutDirection.Ltr
+
+/** Setting the locale also sets the direction it is read in. */
 private fun Configuration.inLanguage(language: AppLanguage) =
     Configuration(this).apply { setLocale(Locale.forLanguageTag(language.tag)) }

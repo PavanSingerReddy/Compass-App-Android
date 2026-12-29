@@ -4,7 +4,7 @@ How the compass works inside, written for a developer who has never seen this co
 how to build it, start with [README.md](README.md).
 
 This document is the same on every language branch. Where languages differ, it says "the app's own language":
-Telugu on `feature/telugu`, Hindi on `feature/hindi`, Tamil on `feature/tamil`.
+Telugu on `feature/telugu`, Hindi on `feature/hindi`, and so on.
 
 - [The idea in one minute](#the-idea-in-one-minute)
 - [Layers](#layers)
@@ -327,7 +327,8 @@ English. The full guide, including how to add a language, is
 - English texts are in `res/values/`, because Android falls back to that folder. The app's own language is in
   `res/values-xx/`.
 - `ProvideAppLanguage.kt` wraps all screens in a context with the chosen locale, so `stringResource()` follows the
-  choice made inside the app. The phone's language is neither read nor changed.
+  choice made inside the app. The phone's language is neither read nor changed. The screen reads from right to left
+  if the chosen language does, whatever the phone uses. The dial is drawn, not laid out, so it is never mirrored.
 - The second line under the direction shows the same word in the other language (`AppLanguage.companion`).
 
 ## Theme and text
@@ -396,16 +397,17 @@ Unit tests in `app/src/test` run on the computer in seconds:
 | `CompassViewModelTest.kt` | Number and name agree, no false headings, sensors shared and switched off |
 | `SettingsRepositoryTest.kt` | Choices survive a restart, unknown values are harmless |
 | `TranslationsTest.kt` | Every text in both languages, placeholders intact, no text in Kotlin, no third language |
-| `TeluguTextTest`, `HindiTextTest` or `TamilTextTest` | The agreed wording in the app's own language |
+| `FontCoverageTest.kt` | Every bundled font has every letter and digit that the app shows |
+| `TeluguTextTest`, or its counterpart for the app's language | The agreed wording in the app's own language |
 | `DocumentationTest.kt` | This document and the README name the right files, links, versions and values |
 
-`StringFiles.kt` helps `TranslationsTest` read the string files.
+`StringFiles.kt` helps the tests in `localization/` read the string files.
 
 Instrumented tests in `app/src/androidTest` need a phone or an emulator:
 
 | File | Checks |
 |---|---|
-| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, the app's name on a narrow phone and in large text |
+| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, reading direction, the app's name on a narrow phone and in large text |
 | `AndroidCompassSourceTest.kt` | On real or emulated sensors: the fallback agrees with the rotation vector within 5° |
 
 `CompassFlowTest` replaces `CompassSource` with a scripted one, so it can also show states that an emulator

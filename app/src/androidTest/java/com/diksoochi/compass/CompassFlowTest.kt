@@ -1,6 +1,8 @@
 package com.diksoochi.compass
 
 import android.content.res.Configuration
+import android.text.TextUtils
+import android.view.View
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -9,10 +11,12 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.LayoutDirection
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -23,6 +27,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.then
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,6 +51,7 @@ import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Rule
@@ -246,6 +252,19 @@ class CompassFlowTest(private val language: AppLanguage) {
                     name.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
                     assertFalse("cut off at font size $scale", layouts.single().hasVisualOverflow)
                 }
+        }
+    }
+
+    @Test
+    fun theScreenReadsInTheDirectionOfTheLanguageWhateverThePhoneUses() {
+        val locale = Locale.forLanguageTag(language.tag)
+        val rightToLeft = TextUtils.getLayoutDirectionFromLocale(locale) == View.LAYOUT_DIRECTION_RTL
+        for (direction in LayoutDirection.entries) {
+            phone = DeviceConfigurationOverride.LayoutDirection(direction)
+            compose.waitForIdle()
+            val name = compose.onNodeWithText(text(R.string.app_name)).getBoundsInRoot()
+            val button = compose.onNode(hasText(text(R.string.settings)) and hasClickAction()).getBoundsInRoot()
+            assertEquals("phone set to $direction", rightToLeft, button.left < name.left)
         }
     }
 

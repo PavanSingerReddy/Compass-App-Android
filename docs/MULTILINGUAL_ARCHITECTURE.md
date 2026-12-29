@@ -78,7 +78,18 @@ it is. The language is also passed to the text renderer, so that Marathi gets Ma
 ### Numbers
 
 Use `AppLanguage.formatNumber()` or a `%d` placeholder, never `toString()`. Both write the digits that
-are usual for the language: 45 in Telugu, Hindi and Tamil, ४५ in Marathi.
+are usual for the language: 45 in Telugu, Hindi and Tamil, ४५ in Marathi. Android decides which ones, and an
+old version that does not know a language writes 45.
+
+The figure of 8 in the calibration texts is a shape, not a number. Always write the Latin 8, because ८ and ৮ look
+different. If the language has its own digits, say "the English 8".
+
+### Reading direction
+
+A language written from right to left needs no extra code. `ProvideAppLanguage` sets the direction from the
+language, rows and back arrows follow, and the dial stays as it is. In new screens use `start` and `end`, never
+`left` and `right`, `placeRelative` instead of `place`, and `android:autoMirrored="true"` for icons that point
+along the text.
 
 ## Add a language app, step by step
 
@@ -176,6 +187,7 @@ These tests need no changes for a new language:
 | Test | Checks |
 |---|---|
 | `TranslationsTest` | The app offers its own language and English only; no missing, extra, empty or untranslated text; placeholders intact; no other script mixed in; no text written in Kotlin |
+| `FontCoverageTest` | The bundled fonts have every letter and digit that is shown |
 | `SettingsRepositoryTest` | The choice survives a restart |
 | `DocumentationTest` | The documents name files, links, versions and values that exist |
 | `CompassFlowTest` | All directions, sensor states, calibration and language switching, once in each language |
@@ -188,7 +200,6 @@ wide) and a tablet:
   below, set `displayLineStyle` to `CompactLines`.
 - The app's name is shown in full beside the settings button at 100 %. It may be left out at larger sizes.
 - The longest direction name fits on one line, and the four names on the dial clear the needle.
-- No letter falls back to another font.
 
 Finally, let TalkBack read the main screen, and try the compass on a real phone. An emulator cannot
 show how accurate the sensors are.
@@ -233,6 +244,6 @@ git merge feature/telugu
 4. Never test which language is active inside a screen. Put the difference into strings,
    `LanguageAppearance.kt` or `ScriptFonts`.
 5. Never rename an `AppLanguage` entry, because its name is what is stored on people's phones.
-6. Change the agreed wording only on purpose: `TeluguTextTest`, `HindiTextTest` or `TamilTextTest` protects it.
+6. Change the agreed wording only on purpose: the test of each app, such as `TeluguTextTest`, protects it.
 7. Leave room for text to grow. Use `ButtonGroup`, wrapping rows and auto-sized lines instead of fixed
    widths.
