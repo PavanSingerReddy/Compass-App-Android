@@ -314,7 +314,7 @@ It consists of layers, so that a moving frame does as little work as possible:
 | Setting | Key | Default |
 |---|---|---|
 | Language | `language` | The app's own language |
-| Theme: light, dark, same as phone | `theme` | Light |
+| Theme: light, dark, same as phone | `theme` | Dark |
 | Vibration on a new direction | `haptics` | On |
 | Sound on a new direction | `sound` | Off |
 
@@ -347,7 +347,7 @@ English. The full guide, including how to add a language, is
 
 - `Color.kt` holds the palette, forest green, ivory and antique gold, as Material 3 colour schemes for light and
   dark, plus `DialColors` for the instrument. The dial is deep green in both.
-- `Theme.kt` applies colours and typography. Light is the default.
+- `Theme.kt` applies colours and typography. Dark is the default.
 - `Type.kt` defines the type scale. Nothing outside the dial is smaller than 16sp. Lines are taller than usual for Latin text,
   because Indian scripts stack signs above and below the letters.
 - Fonts are bundled, because the built-in Indian fonts differ between phone makers. A sans is used for reading and
@@ -410,7 +410,7 @@ Unit tests in `app/src/test` run on the computer in seconds:
 | `HeadingStabilizersTest.kt` | A calm number and calm vibration |
 | `SensorQualityTest.kt` | Accuracy levels and magnet detection |
 | `CompassViewModelTest.kt` | Number and name agree, no false headings, sensors shared and switched off |
-| `SettingsRepositoryTest.kt` | Choices survive a restart, unknown values and a damaged file are harmless |
+| `SettingsRepositoryTest.kt` | The first launch uses the app's own language and the dark theme, choices survive a restart, unknown values and a damaged file are harmless |
 | `TranslationsTest.kt` | Every text in both languages, placeholders intact, no text in Kotlin, no third language |
 | `FontCoverageTest.kt` | Every bundled font has every letter and digit that the app shows |
 | `TeluguTextTest`, or its counterpart for the app's language | The agreed wording in the app's own language |
@@ -438,6 +438,7 @@ Those need a person.
 |---|---|
 | Magnetic north, not true north | True north needs the phone's location, and with it a permission. The difference is small in India, and the About screen explains it |
 | The app's own language on first launch, whatever the phone uses | Many people keep their phone in English although they read their own language more easily |
+| The dark theme on first launch, whatever the phone uses | The owner of the project chose it for every edition. The settings offer light and "same as phone" |
 | No `localeConfig` | Android would offer a second language setting that could contradict the one in the app |
 | One app per language instead of one app with many | The app must stay simple: its own name, its own language, English, nothing to search through |
 | Branches instead of Gradle flavours | Each app contains only its own fonts and texts and can be developed separately. The price is merging shared work |
