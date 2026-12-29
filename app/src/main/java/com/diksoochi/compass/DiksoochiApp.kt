@@ -7,7 +7,10 @@ import com.diksoochi.compass.data.SettingsRepository
 import com.diksoochi.compass.sensor.AndroidCompassSource
 import com.diksoochi.compass.sensor.CompassSource
 
-private val Context.settingsDataStore by preferencesDataStore(name = "settings")
+private val Context.settingsDataStore by preferencesDataStore(
+    name = "settings",
+    corruptionHandler = SettingsRepository.replaceDamagedFile,
+)
 
 class DiksoochiApp : Application() {
     val compassSource: CompassSource by lazy { AndroidCompassSource(this) }
