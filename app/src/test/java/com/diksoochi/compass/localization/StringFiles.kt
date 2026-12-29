@@ -20,6 +20,9 @@ internal object StringFiles {
         }
     }
 
+    /** The app's name on the launcher. */
+    val editionName: String get() = read(File(resources, "values/edition.xml")).getValue("edition_name")
+
     /** Text by name. A plural contributes one entry for each quantity, named `name#quantity`. */
     fun read(language: AppLanguage): Map<String, String> = read(File(resources, "${folderOf(language)}/strings.xml"))
 
