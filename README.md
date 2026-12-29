@@ -1,6 +1,6 @@
-# దిక్సూచి (Diksoochi) – Telugu Compass
+# قطب نما – Sindhi Compass
 
-A Telugu-first Android compass designed for older people: one large dial, the direction in big Telugu
+A Sindhi-first Android compass designed for older people: one large dial, the direction in big Sindhi
 letters, and nothing else in the way. It works offline, asks for no permissions, and has no ads or
 tracking.
 
@@ -10,11 +10,15 @@ tracking.
 
 | | |
 |---|---|
-| Languages in the app | Telugu (first launch) and English |
-| Git branch | `feature/telugu`, the default branch |
-| Application id | `com.diksoochi.compass` |
-| Texts | `app/src/main/res/values-te/strings.xml`, English in `app/src/main/res/values/strings.xml` |
-| Fonts | Noto Sans Telugu, Noto Serif Telugu |
+| Languages in the app | Sindhi (first launch) and English |
+| Git branch | `feature/sindhi` |
+| Application id | `com.diksoochi.compass.sindhi` |
+| Texts | `app/src/main/res/values-sd/strings.xml`, English in `app/src/main/res/values/strings.xml` |
+| Fonts | Noto Sans Arabic, Noto Naskh Arabic |
+
+The app is written in the Perso-Arabic script and reads from right to left. Sindhi is also written in Devanagari;
+that would be an app of its own. Buttons, rows and arrows are mirrored, but the dial never is: east stays on the
+right of north.
 
 Every language is an app of its own, built from the same code on its own branch. The apps can be installed side
 by side. All editions are listed in [docs/MULTILINGUAL_ARCHITECTURE.md](docs/MULTILINGUAL_ARCHITECTURE.md),
