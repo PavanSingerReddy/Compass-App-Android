@@ -22,10 +22,13 @@
         android:theme="@style/Theme.Diksoochi.Starting">
 
         <!-- Phones stay in portrait so the dial never flips while the phone is laid flat.
-             Android ignores this on tablets, where the app shows a side-by-side layout. -->
+             Android ignores this on tablets, where the app shows a side-by-side layout.
+             singleTop: old versions of Android would otherwise open a second compass on top when the
+             app was opened from the installer first and is then opened with its icon. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:screenOrientation="portrait"
             tools:ignore="DiscouragedApi,LockedOrientationActivity">
             <intent-filter>
