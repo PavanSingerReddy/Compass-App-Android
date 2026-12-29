@@ -1,6 +1,6 @@
-# దిక్సూచి (Diksoochi) – Telugu Compass
+# दिशासूचक – Hindi Compass
 
-A Telugu-first Android compass designed for older users: one large dial, the direction in big Telugu
+A Hindi-first Android compass designed for older users: one large dial, the direction in big Hindi
 letters, and nothing else in the way. It works offline, asks for no permissions, and has no ads or
 tracking.
 
@@ -36,14 +36,16 @@ Requires Android 8.0 (API 26) or newer.
   nearby magnets are each explained in words.
 - **North:** the dial shows magnetic north. True north would need the phone's location.
 - **Language:** the choice is made inside the app and does not follow the phone's language. All texts are
-  in resources: Telugu in `res/values-te`, English, the fallback, in `res/values`.
+  in resources: Hindi in `res/values-hi`, Telugu in `res/values-te`, English, the fallback, in
+  `res/values`.
 
-This is the Telugu edition. Other languages are developed on their own branches from the same code:
-see [docs/MULTILINGUAL_ARCHITECTURE.md](docs/MULTILINGUAL_ARCHITECTURE.md).
+This is the Hindi edition of దిక్సూచి (Diksoochi), the Telugu compass on the `main` branch. It has its own
+application id, so both can be installed on one phone. Other languages are developed on their own
+branches from the same code: see [docs/MULTILINGUAL_ARCHITECTURE.md](docs/MULTILINGUAL_ARCHITECTURE.md).
 
 Compose is held at BOM 2026.09.00 because newer versions need compile SDK 37.1.
 
 ## Licences
 
-Noto Sans Telugu and Noto Serif Telugu: SIL Open Font License 1.1 (`app/src/main/assets/licenses`).
+Noto Sans and Noto Serif for Devanagari and Telugu: SIL Open Font License 1.1 (`app/src/main/assets/licenses`).
 Icons: Material Symbols, Apache License 2.0.

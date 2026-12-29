@@ -7,6 +7,7 @@ package com.diksoochi.compass.data
  */
 enum class AppLanguage(val tag: String) {
     TELUGU("te-IN"),
+    HINDI("hi-IN"),
     ENGLISH("en-IN");
 
     /** Language of the small second line under the direction: English, or the edition's own. */

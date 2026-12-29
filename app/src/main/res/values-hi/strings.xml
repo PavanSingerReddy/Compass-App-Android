@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">दिशासूचक</string>
+    <string name="app_subtitle">Hindi Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">उत्तर</string>
+    <string name="direction_north_east">उत्तर-पूर्व</string>
+    <string name="direction_east">पूर्व</string>
+    <string name="direction_south_east">दक्षिण-पूर्व</string>
+    <string name="direction_south">दक्षिण</string>
+    <string name="direction_south_west">दक्षिण-पश्चिम</string>
+    <string name="direction_west">पश्चिम</string>
+    <string name="direction_north_west">उत्तर-पश्चिम</string>
+
+    <!-- Compass -->
+    <string name="your_direction">आपकी दिशा</string>
+    <string name="degrees">डिग्री</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">दिशासूचक। आपकी दिशा %1$s है, %2$d डिग्री।</item>
+        <item quantity="other">दिशासूचक। आपकी दिशा %1$s है, %2$d डिग्री।</item>
+    </plurals>
+    <string name="compass_starting">दिशासूचक तैयार हो रहा है…</string>
+    <string name="compass_starting_detail">कृपया एक पल रुकें</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">सेंसर की स्थिति</string>
+    <string name="status_good">अच्छी सटीकता</string>
+    <string name="status_good_detail">दिशासूचक ठीक काम कर रहा है</string>
+    <string name="status_fair">मध्यम सटीकता</string>
+    <string name="status_fair_detail">दिशा में थोड़ा अंतर हो सकता है</string>
+    <string name="status_low">कम सटीकता</string>
+    <string name="status_low_detail">ठीक करने के लिए यहाँ दबाएँ</string>
+    <string name="status_needs_calibration">कैलिब्रेशन ज़रूरी है</string>
+    <string name="status_needs_calibration_detail">यह दिशा गलत हो सकती है। यहाँ दबाएँ</string>
+    <string name="status_interference">चुंबकीय बाधा का पता चला</string>
+    <string name="status_interference_detail">फ़ोन को लोहे और चुंबक से दूर रखें</string>
+    <string name="sensor_missing">सेंसर उपलब्ध नहीं है</string>
+    <string name="sensor_missing_detail">दिशा जानने के लिए ज़रूरी चुंबकीय सेंसर इस फ़ोन में नहीं है। इसलिए इस फ़ोन पर दिशासूचक काम नहीं कर सकता।</string>
+    <string name="sensor_not_responding">सेंसर जवाब नहीं दे रहा</string>
+    <string name="sensor_not_responding_detail">ऐप को बंद करके दोबारा खोलें</string>
+
+    <!-- Navigation -->
+    <string name="calibration">कैलिब्रेशन</string>
+    <string name="settings">सेटिंग्स</string>
+    <string name="how_to_use">इस्तेमाल कैसे करें?</string>
+    <string name="back">वापस</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">फ़ोन को हिलाएँ</string>
+    <string name="calibration_instruction">अपने फ़ोन को हवा में धीरे-धीरे 8 के आकार में घुमाएँ।</string>
+    <string name="calibration_repeat">ऐसा चार-पाँच बार करें।</string>
+    <string name="calibration_note">फ़ोन को इस तरह घुमाने से सटीकता बेहतर हो सकती है। कैलिब्रेशन का असली काम फ़ोन खुद ही करता है।</string>
+    <string name="calibration_done">समझ गया</string>
+    <string name="calibration_animation_description">फ़ोन को 8 के आकार में घुमाना दिखाने वाला चित्र</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">फ़ोन को समतल पकड़ें</string>
+    <string name="howto_hold_body">फ़ोन को हथेली पर ऐसे रखें कि स्क्रीन ऊपर की ओर रहे।</string>
+    <string name="howto_turn_title">धीरे-धीरे घूमें</string>
+    <string name="howto_turn_body">आप जिस ओर मुड़ेंगे, उस दिशा का नाम ऊपर बड़े अक्षरों में दिखेगा।</string>
+    <string name="howto_needle_title">सुनहरी सुई उत्तर की ओर</string>
+    <string name="howto_needle_body">आप किसी भी ओर मुड़ें, सुनहरी सुई हमेशा उत्तर दिशा ही दिखाती है।</string>
+    <string name="howto_magnet_title">चुंबक से दूर रखें</string>
+    <string name="howto_magnet_body">दिशासूचक धरती के चुंबकीय असर से दिशा पहचानता है। स्पीकर, लोहे की चीज़ें या चुंबक वाले फ़ोन कवर पास हों, तो दिशा गलत दिख सकती है।</string>
+    <string name="howto_outdoors_title">खुली जगह में ज़्यादा सटीक</string>
+    <string name="howto_outdoors_body">घर की दीवारों का लोहा और बिजली का सामान दिशा पर असर डालते हैं। बाहर खुली जगह में दिशा ज़्यादा सही दिखती है। गाड़ी में अंतर आ सकता है।</string>
+    <string name="howto_calibrate_title">अगर दिशा गलत लगे</string>
+    <string name="howto_calibrate_body">फ़ोन को हवा में धीरे-धीरे 8 के आकार में चार-पाँच बार घुमाएँ। इससे सटीकता बेहतर हो सकती है।</string>
+
+    <!-- Settings -->
+    <string name="language">भाषा</string>
+    <string name="theme">स्क्रीन का रंग</string>
+    <string name="theme_light">हल्का रंग</string>
+    <string name="theme_dark">गहरा रंग</string>
+    <string name="theme_system">फ़ोन की सेटिंग जैसा</string>
+    <string name="direction_alerts">दिशा बदलने पर</string>
+    <string name="haptics">वाइब्रेशन</string>
+    <string name="haptics_detail">फ़ोन में हल्का-सा कंपन होता है</string>
+    <string name="sound">आवाज़</string>
+    <string name="sound_detail">हल्की-सी आवाज़ सुनाई देती है</string>
+    <string name="about">ऐप के बारे में</string>
+
+    <!-- About -->
+    <string name="about_description">आपको सही दिशा दिखाने वाला एक सरल और उपयोगी दिशासूचक।</string>
+    <string name="about_version">वर्शन %1$s</string>
+    <string name="about_privacy_title">आपकी जानकारी आपके पास ही रहती है</string>
+    <string name="about_privacy_body">इस ऐप को इंटरनेट की ज़रूरत नहीं है। इसमें विज्ञापन नहीं हैं और यह आपकी कोई जानकारी इकट्ठा नहीं करता।</string>
+    <string name="about_north_title">यह कौन-सा उत्तर दिखाता है?</string>
+    <string name="about_north_body">यह दिशासूचक चुंबकीय उत्तर दिखाता है। भौगोलिक उत्तर से इसमें थोड़ा अंतर हो सकता है।</string>
+    <!-- %1$s is the list of typefaces from languages.xml -->
+    <string name="about_font">फ़ॉन्ट: %1$s (SIL Open Font License 1.1)</string>
+</resources>

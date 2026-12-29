@@ -55,6 +55,17 @@ val TeluguFonts = ScriptFonts(
     display = FontFamily(Font(R.font.noto_serif_telugu_bold, FontWeight.Bold)),
 )
 
+/** Hindi, and any other language written in Devanagari. */
+val DevanagariFonts = ScriptFonts(
+    text = FontFamily(
+        Font(R.font.noto_sans_devanagari_regular, FontWeight.Normal),
+        Font(R.font.noto_sans_devanagari_semibold, FontWeight.SemiBold),
+        Font(R.font.noto_sans_devanagari_bold, FontWeight.Bold),
+    ),
+    display = FontFamily(Font(R.font.noto_serif_devanagari_bold, FontWeight.Bold)),
+    displayLineStyle = CompactLines,
+)
+
 /**
  * The type scale, the same in every language. Indian scripts stack vowel signs above and conjunct
  * consonants below the letter, so they need taller lines than Latin text. Nothing in this app is set
