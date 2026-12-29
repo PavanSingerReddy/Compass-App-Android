@@ -49,11 +49,11 @@
 
     <!-- Calibration -->
     <string name="move_your_phone">ફોનને ફેરવો</string>
-    <string name="calibration_instruction">ફોનને હવામાં ધીમે ધીમે અંગ્રેજી 8 ના આકારમાં ફેરવો.</string>
+    <string name="calibration_instruction">ફોનને હવામાં ધીમે ધીમે અંગ્રેજી 8ના આકારમાં ફેરવો.</string>
     <string name="calibration_repeat">આવું ચાર-પાંચ વખત કરો.</string>
     <string name="calibration_note">હોકાયંત્રનું સેન્સર ફોન પોતે જ સુધારી લે છે. આ રીતે ફેરવવાથી તેમાં મદદ મળે છે.</string>
     <string name="calibration_done">સમજાઈ ગયું</string>
-    <string name="calibration_animation_description">અંગ્રેજી 8 ના આકારમાં ફોન ફેરવવાનું ચિત્ર</string>
+    <string name="calibration_animation_description">અંગ્રેજી 8ના આકારમાં ફોન ફેરવવાનું ચિત્ર</string>
 
     <!-- How to use -->
     <string name="howto_hold_title">ફોનને સપાટ પકડો</string>
@@ -67,7 +67,7 @@
     <string name="howto_outdoors_title">ખુલ્લી જગ્યામાં વધુ સચોટ</string>
     <string name="howto_outdoors_body">ઘરની બહાર ખુલ્લી જગ્યામાં દિશા વધુ સાચી દેખાય છે. વાહનમાં ફરક પડી શકે.</string>
     <string name="howto_calibrate_title">દિશા ખોટી લાગે તો</string>
-    <string name="howto_calibrate_body">ફોનને હવામાં ધીમે ધીમે અંગ્રેજી 8 ના આકારમાં ચાર-પાંચ વખત ફેરવો. તેનાથી ચોકસાઈ વધે છે.</string>
+    <string name="howto_calibrate_body">ફોનને હવામાં ધીમે ધીમે અંગ્રેજી 8ના આકારમાં ચાર-પાંચ વખત ફેરવો. તેનાથી ચોકસાઈ વધે છે.</string>
 
     <!-- Settings -->
     <string name="language">ભાષા</string>
