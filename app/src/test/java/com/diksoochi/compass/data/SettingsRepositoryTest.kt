@@ -42,6 +42,19 @@ class SettingsRepositoryTest {
     }
 
     @Test
+    fun `a new installation starts in the dark theme`() {
+        assertEquals(ThemeMode.DARK, storedSettings().themeMode)
+    }
+
+    @Test
+    fun `every theme survives a restart`() {
+        for (theme in ThemeMode.entries) {
+            appRun { SettingsRepository(it).setThemeMode(theme) }
+            assertEquals(theme, storedSettings().themeMode)
+        }
+    }
+
+    @Test
     fun `every language survives a restart`() {
         for (language in AppLanguage.entries) {
             appRun { SettingsRepository(it).setLanguage(language) }
@@ -53,12 +66,12 @@ class SettingsRepositoryTest {
     fun `changing the language leaves the other settings alone`() {
         appRun {
             val repository = SettingsRepository(it)
-            repository.setThemeMode(ThemeMode.DARK)
+            repository.setThemeMode(ThemeMode.LIGHT)
             repository.setHapticsEnabled(false)
             repository.setSoundEnabled(true)
             repository.setLanguage(AppLanguage.ENGLISH)
         }
-        assertEquals(AppSettings(AppLanguage.ENGLISH, ThemeMode.DARK, false, true), storedSettings())
+        assertEquals(AppSettings(AppLanguage.ENGLISH, ThemeMode.LIGHT, false, true), storedSettings())
     }
 
     @Test
