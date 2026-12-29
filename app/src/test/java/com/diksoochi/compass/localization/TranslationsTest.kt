@@ -24,6 +24,11 @@ class TranslationsTest {
     }
 
     @Test
+    fun `the app has the same name on the launcher and inside`() {
+        assertEquals(StringFiles.editionName, translations.getValue(Edition.defaultLanguage)["app_name"])
+    }
+
+    @Test
     fun `placeholders survive translation`() {
         translations.forEach { (language, texts) ->
             texts.forEach { (name, text) ->
