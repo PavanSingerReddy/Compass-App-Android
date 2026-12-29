@@ -3,8 +3,8 @@
 How the compass works inside, written for a developer who has never seen this code. For what the app does and
 how to build it, start with [README.md](README.md).
 
-This document is the same on every language branch. Where languages differ, it says "the app's own language",
-which is Telugu on `feature/telugu` and Hindi on `feature/hindi`.
+This document is the same on every language branch. Where languages differ, it says "the app's own language":
+Telugu on `feature/telugu`, Hindi on `feature/hindi`, Tamil on `feature/tamil`.
 
 - [The idea in one minute](#the-idea-in-one-minute)
 - [Layers](#layers)
@@ -396,7 +396,7 @@ Unit tests in `app/src/test` run on the computer in seconds:
 | `CompassViewModelTest.kt` | Number and name agree, no false headings, sensors shared and switched off |
 | `SettingsRepositoryTest.kt` | Choices survive a restart, unknown values are harmless |
 | `TranslationsTest.kt` | Every text in both languages, placeholders intact, no text in Kotlin, no third language |
-| `TeluguTextTest` or `HindiTextTest` | The agreed wording in the app's own language |
+| `TeluguTextTest`, `HindiTextTest` or `TamilTextTest` | The agreed wording in the app's own language |
 | `DocumentationTest.kt` | This document and the README name the right files, links, versions and values |
 
 `StringFiles.kt` helps `TranslationsTest` read the string files.
