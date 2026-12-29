@@ -1,4 +1,4 @@
-# قطب نما – Sindhi Compass
+# क़ुतुबनुमा – Sindhi Compass
 
 A Sindhi-first Android compass designed for older people: one large dial, the direction in big Sindhi
 letters, and nothing else in the way. It works offline, asks for no permissions, and has no ads or
@@ -13,12 +13,12 @@ tracking.
 | Languages in the app | Sindhi (first launch) and English |
 | Git branch | `feature/sindhi` |
 | Application id | `com.diksoochi.compass.sindhi` |
-| Texts | `app/src/main/res/values-sd/strings.xml`, English in `app/src/main/res/values/strings.xml` |
-| Fonts | Noto Sans Arabic, Noto Naskh Arabic |
+| Texts | `app/src/main/res/values-b+sd+Deva/strings.xml`, English in `app/src/main/res/values/strings.xml` |
+| Fonts | Noto Sans Devanagari, Noto Serif Devanagari |
 
-The app is written in the Perso-Arabic script and reads from right to left. Sindhi is also written in Devanagari;
-that would be an app of its own. Buttons, rows and arrows are mirrored, but the dial never is: east stays on the
-right of north.
+The app is written in Devanagari, with the letters ॻ, ॼ, ॾ and ॿ that only Sindhi has, and with the short vowels at
+the end of words, as in the Sindhi school books of Maharashtra. Sindhi is also written in the Perso-Arabic script; that
+would be an app of its own.
 
 Every language is an app of its own, built from the same code on its own branch. The apps can be installed side
 by side. All editions are listed in [docs/MULTILINGUAL_ARCHITECTURE.md](docs/MULTILINGUAL_ARCHITECTURE.md),
