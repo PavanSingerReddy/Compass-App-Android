@@ -10,10 +10,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.LayoutDirection
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
@@ -44,6 +46,7 @@ import com.diksoochi.compass.ui.AppNavigation
 import com.diksoochi.compass.ui.compass.CompassViewModel
 import com.diksoochi.compass.ui.compass.nameRes
 import com.diksoochi.compass.ui.language.ProvideAppLanguage
+import com.diksoochi.compass.ui.language.formatNumber
 import com.diksoochi.compass.ui.language.nameRes
 import com.diksoochi.compass.ui.settings.SettingsViewModel
 import com.diksoochi.compass.ui.theme.DiksoochiTheme
@@ -142,9 +145,9 @@ class CompassFlowTest(private val language: AppLanguage) {
             val name = text(direction.nameRes)
             compose.onNodeWithText(name).assertIsDisplayed()
             compose.onNodeWithText(text(direction.nameRes, language.companion)).assertIsDisplayed()
-            compose.onNodeWithContentDescription(
-                resources(language).getQuantityString(R.plurals.compass_description, degrees, name, degrees),
-            ).assertIsDisplayed()
+            val readAloud = resources(language).getQuantityString(R.plurals.compass_description, degrees)
+                .replace("%1\$s", name).replace("%2\$d", language.formatNumber(degrees))
+            compose.onNodeWithContentDescription(readAloud).assertIsDisplayed()
         }
     }
 
@@ -357,6 +360,19 @@ class CompassFlowTest(private val language: AppLanguage) {
             val button = compose.onNode(hasText(text(R.string.settings)) and hasClickAction()).getBoundsInRoot()
             assertEquals("phone set to $direction", rightToLeft, button.left < name.left)
         }
+    }
+
+    /** Android chooses the digits, and its versions differ. A test on the computer would not notice. */
+    @Test
+    fun theDigitsBelongToTheScriptOfTheTextsOrAreLatin() {
+        fun readAloud() = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription))
+            .fetchSemanticsNodes().flatMap { it.config[SemanticsProperties.ContentDescription] }.joinToString()
+        show(45f)
+        compose.waitUntil(5_000) { readAloud().any(Char::isDigit) }
+        val script = Character.UnicodeBlock.of(text(R.string.app_name).first())
+        val foreign = (language.formatNumber(1234567890) + readAloud())
+            .filter { it.isDigit() && it !in '0'..'9' && Character.UnicodeBlock.of(it) != script }
+        assertEquals("digits of another script", "", foreign)
     }
 
     companion object {
