@@ -54,6 +54,7 @@ To build it, a recent Android Studio is enough. The project has been developed w
 
 | Tool | Version |
 |---|---|
+| Git | 2.30 or newer, because the repository uses SHA-256 |
 | JDK | 17 or newer; Android Studio brings one |
 | Gradle | 9.9.4, downloaded by the wrapper |
 | Android Gradle Plugin | 9.5.3 |
@@ -65,6 +66,16 @@ To build it, a recent Android Studio is enough. The project has been developed w
 All other versions are in [gradle/libs.versions.toml](gradle/libs.versions.toml).
 
 ## Build and install
+
+**Get the code:**
+
+```sh
+git clone https://github.com/PavanSingerReddy/Compass-App-Android.git
+cd Compass-App-Android
+git switch feature/hindi    # only for another language; without this you have the Telugu app
+```
+
+[All languages and their branches](docs/MULTILINGUAL_ARCHITECTURE.md#editions-and-branches)
 
 **In Android Studio:** open the project folder, wait for the Gradle sync, choose a phone and press Run.
 
