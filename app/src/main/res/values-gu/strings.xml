@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">હોકાયંત્ર</string>
+    <string name="app_subtitle">Gujarati Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">ઉત્તર</string>
+    <string name="direction_north_east">ઈશાન</string>
+    <string name="direction_east">પૂર્વ</string>
+    <string name="direction_south_east">અગ્નિ</string>
+    <string name="direction_south">દક્ષિણ</string>
+    <string name="direction_south_west">નૈઋત્ય</string>
+    <string name="direction_west">પશ્ચિમ</string>
+    <string name="direction_north_west">વાયવ્ય</string>
+
+    <!-- Compass -->
+    <string name="your_direction">તમારી દિશા</string>
+    <string name="degrees">ડિગ્રી</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">હોકાયંત્ર. તમારી દિશા %1$s, %2$d ડિગ્રી.</item>
+        <item quantity="other">હોકાયંત્ર. તમારી દિશા %1$s, %2$d ડિગ્રી.</item>
+    </plurals>
+    <string name="compass_starting">હોકાયંત્ર શરૂ થઈ રહ્યું છે…</string>
+    <string name="compass_starting_detail">થોડી રાહ જુઓ</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">સેન્સરની સ્થિતિ</string>
+    <string name="status_good">સારી ચોકસાઈ</string>
+    <string name="status_good_detail">બરાબર કામ કરે છે</string>
+    <string name="status_fair">મધ્યમ ચોકસાઈ</string>
+    <string name="status_fair_detail">દિશામાં થોડો ફરક હોઈ શકે</string>
+    <string name="status_low">ઓછી ચોકસાઈ</string>
+    <string name="status_low_detail">સુધારવા માટે અહીં દબાવો</string>
+    <string name="status_needs_calibration">કેલિબ્રેશન જરૂરી છે</string>
+    <string name="status_needs_calibration_detail">આ દિશા ખોટી હોઈ શકે. અહીં દબાવો</string>
+    <string name="status_interference">ચુંબકીય અવરોધ છે</string>
+    <string name="status_interference_detail">ફોનને લોખંડ અને ચુંબકથી દૂર રાખો</string>
+    <string name="sensor_missing">જરૂરી સેન્સર નથી</string>
+    <string name="sensor_missing_detail">દિશા જાણવા માટે જરૂરી ચુંબકીય સેન્સર આ ફોનમાં નથી. તેથી આ ફોનમાં હોકાયંત્ર કામ કરશે નહીં.</string>
+    <string name="sensor_not_responding">સેન્સર જવાબ આપતું નથી</string>
+    <string name="sensor_not_responding_detail">ઍપ બંધ કરીને ફરી ખોલો</string>
+
+    <!-- Navigation -->
+    <string name="calibration">કેલિબ્રેશન</string>
+    <string name="settings">સેટિંગ</string>
+    <string name="how_to_use">ઉપયોગની રીત</string>
+    <string name="back">પાછળ</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">ફોનને ફેરવો</string>
+    <string name="calibration_instruction">ફોનને હવામાં ધીમે ધીમે અંગ્રેજી 8 ના આકારમાં ફેરવો.</string>
+    <string name="calibration_repeat">આવું ચાર-પાંચ વખત કરો.</string>
+    <string name="calibration_note">હોકાયંત્રનું સેન્સર ફોન પોતે જ સુધારી લે છે. આ રીતે ફેરવવાથી તેમાં મદદ મળે છે.</string>
+    <string name="calibration_done">સમજાઈ ગયું</string>
+    <string name="calibration_animation_description">અંગ્રેજી 8 ના આકારમાં ફોન ફેરવવાનું ચિત્ર</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">ફોનને સપાટ પકડો</string>
+    <string name="howto_hold_body">સ્ક્રીન ઉપરની તરફ રહે તેમ ફોનને હથેળી પર રાખો.</string>
+    <string name="howto_turn_title">ધીમે ધીમે ફરો</string>
+    <string name="howto_turn_body">તમે જે દિશા તરફ મોં રાખશો, તેનું નામ ઉપર મોટા અક્ષરોમાં દેખાશે.</string>
+    <string name="howto_needle_title">સોનેરી સોય ઉત્તર બતાવે છે</string>
+    <string name="howto_needle_body">તમે ગમે તે બાજુ ફરો, સોનેરી સોય હંમેશા ઉત્તર દિશા જ બતાવે છે.</string>
+    <string name="howto_magnet_title">ચુંબકથી દૂર રાખો</string>
+    <string name="howto_magnet_body">સ્પીકર, લોખંડની વસ્તુઓ કે ચુંબકવાળું ફોનનું કવર નજીક હોય, તો દિશા ખોટી દેખાઈ શકે.</string>
+    <string name="howto_outdoors_title">ખુલ્લી જગ્યામાં વધુ સચોટ</string>
+    <string name="howto_outdoors_body">ઘરની બહાર ખુલ્લી જગ્યામાં દિશા વધુ સાચી દેખાય છે. વાહનમાં ફરક પડી શકે.</string>
+    <string name="howto_calibrate_title">દિશા ખોટી લાગે તો</string>
+    <string name="howto_calibrate_body">ફોનને હવામાં ધીમે ધીમે અંગ્રેજી 8 ના આકારમાં ચાર-પાંચ વખત ફેરવો. તેનાથી ચોકસાઈ વધે છે.</string>
+
+    <!-- Settings -->
+    <string name="language">ભાષા</string>
+    <string name="theme">સ્ક્રીનનો રંગ</string>
+    <string name="theme_light">આછો રંગ</string>
+    <string name="theme_dark">ઘેરો રંગ</string>
+    <string name="theme_system">ફોન પ્રમાણે</string>
+    <string name="direction_alerts">દિશા બદલાય ત્યારે</string>
+    <string name="haptics">વાઇબ્રેશન</string>
+    <string name="haptics_detail">ફોન હળવેથી ધ્રૂજશે</string>
+    <string name="sound">અવાજ</string>
+    <string name="sound_detail">હળવો અવાજ સંભળાશે</string>
+    <string name="about">ઍપ વિશે</string>
+
+    <!-- About -->
+    <string name="about_description">સાચી દિશા બતાવતું એક સરળ હોકાયંત્ર.</string>
+    <string name="about_version">વર્ઝન %1$s</string>
+    <string name="about_privacy_title">તમારી માહિતી તમારી પાસે જ રહે છે</string>
+    <string name="about_privacy_body">આ ઍપને ઇન્ટરનેટની જરૂર નથી. તેમાં જાહેરાતો નથી અને તે તમારી કોઈ માહિતી ભેગી કરતી નથી.</string>
+    <string name="about_north_title">આ કઈ ઉત્તર દિશા બતાવે છે?</string>
+    <string name="about_north_body">આ હોકાયંત્ર ચુંબકીય ઉત્તર દિશા બતાવે છે. તે ભૌગોલિક ઉત્તર દિશાથી થોડી અલગ હોઈ શકે.</string>
+    <string name="about_font">ફોન્ટ: %1$s (SIL Open Font License 1.1)</string>
+</resources>
