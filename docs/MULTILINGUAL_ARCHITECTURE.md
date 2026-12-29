@@ -91,7 +91,8 @@ do Bengali and Assamese. The language is also passed to the text renderer, so th
 Use `AppLanguage.formatNumber()` or a `%d` placeholder, never `toString()`. Both write the digits that
 are usual for the language. Bengali, Assamese, Marathi, Nepali and Santali have their own digits, such as ४५ in
 Marathi; the other apps show 45. Android decides which ones, and an old version that does not know a language
-writes 45.
+writes 45. If Android would choose the digits of another script, name the right ones in the language's tag, see
+[A language with several scripts](#a-language-with-several-scripts).
 
 The figure of 8 in the calibration texts is a shape, not a number. Always write the Latin 8, because ८ and ৮ look
 different. If the language has its own digits, say "the English 8". Attach a case ending directly to it, as in the Nepali 8को,
@@ -205,9 +206,13 @@ as is usual in India, so it names the script in three places. Without it, Androi
 
 | Place | Sindhi |
 |---|---|
-| Tag in `AppLanguage.kt` | `sd-Deva-IN` |
+| Tag in `AppLanguage.kt` | `sd-Deva-IN-u-nu-latn` |
 | Folder of the texts | `values-b+sd+Deva` |
 | `localeFilters` in `app/build.gradle.kts` | `"b+sd+Deva"` |
+
+The end of the tag, `u-nu-latn`, asks for the digits 0 to 9. Without it, a version of Android that does not know Sindhi
+in Devanagari, such as Android 11, writes the Arabic digits ٠ to ٩. Only a test on such a phone shows it:
+run `CompassFlowTest` on Android 11 too.
 
 ## Test a language
 

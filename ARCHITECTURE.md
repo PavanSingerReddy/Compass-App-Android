@@ -419,7 +419,7 @@ Instrumented tests in `app/src/androidTest` need a phone or an emulator:
 
 | File | Checks |
 |---|---|
-| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, reading direction, everything visible on a 5-inch phone, the buttons at the bottom visible at every text size, the app's name on a narrow phone and in large text, whole words in headings and messages at 200 % |
+| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, reading direction, digits of the right script, everything visible on a 5-inch phone, the buttons at the bottom visible at every text size, the app's name on a narrow phone and in large text, whole words in headings and messages at 200 % |
 | `AndroidCompassSourceTest.kt` | On real or emulated sensors: the fallback agrees with the rotation vector within 5° |
 
 `CompassFlowTest` replaces `CompassSource` with a scripted one, so it can also show states that an emulator
