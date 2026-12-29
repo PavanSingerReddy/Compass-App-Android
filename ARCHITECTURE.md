@@ -414,7 +414,7 @@ Unit tests in `app/src/test` run on the computer in seconds:
 | `TranslationsTest.kt` | Every text in both languages, placeholders intact, no text in Kotlin, no third language |
 | `FontCoverageTest.kt` | Every bundled font has every letter and digit that the app shows |
 | `TeluguTextTest`, or its counterpart for the app's language | The agreed wording in the app's own language |
-| `DocumentationTest.kt` | This document and the README name the right files, links, versions and values |
+| `DocumentationTest.kt` | This document and the README name the right files, links, versions and values; no two apps have the same name |
 
 `StringFiles.kt` helps the tests in `localization/` read the string files.
 

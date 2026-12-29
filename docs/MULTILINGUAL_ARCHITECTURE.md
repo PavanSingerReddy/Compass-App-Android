@@ -26,10 +26,13 @@ everything that is not about languages, see [ARCHITECTURE.md](../ARCHITECTURE.md
 | `feature/malayalam` | വടക്കുനോക്കി | Malayalam, English | `values-ml` | Malayalam |
 | `feature/punjabi` | ਦਿਸ਼ਾ ਸੂਚਕ | Punjabi, English | `values-pa` | Gurmukhi |
 | `feature/assamese` | কম্পাছ | Assamese, English | `values-as` | Bengali |
-| `feature/nepali` | कम्पास | Nepali, English | `values-ne` | Devanagari |
-| `feature/maithili` | कम्पास | Maithili, English | `values-mai` | Devanagari |
+| `feature/nepali` | नेपाली कम्पास | Nepali, English | `values-ne` | Devanagari |
+| `feature/maithili` | मैथिली कम्पास | Maithili, English | `values-mai` | Devanagari |
 | `feature/santali` | ᱠᱚᱢᱯᱟᱥ | Santali, English | `values-sat` | Ol Chiki |
 | `feature/sindhi` | क़ुतुबनुमा | Sindhi, English | `values-b+sd+Deva` | Devanagari |
+
+No two apps have the same name, because people would confuse them on their phone and in a shop such as Google Play. Nepali
+and Maithili both say कम्पास, so these two put the name of the language first.
 
 There is no `main` branch. `feature/telugu` takes its place: new languages start from it, and shared
 improvements go there first.
@@ -186,7 +189,7 @@ val TamilFonts = ScriptFonts(
 | `LanguageAppearance.kt` | The Telugu line in `nameRes` and in `fonts` becomes Tamil |
 | `languages.xml` | `language_telugu` becomes `<string name="language_tamil" translatable="false">தமிழ்</string>`; name the new fonts in `bundled_typefaces` |
 | `Edition.kt` | `defaultLanguage = AppLanguage.TAMIL` |
-| `edition.xml` | The Tamil app name and `Tamil Compass` |
+| `edition.xml` | The Tamil app name and `Tamil Compass`. The name must differ from every other in [the table](#editions-and-branches) and have at most 30 characters, the limit of Google Play |
 | `app/build.gradle.kts` | `applicationId = "com.diksoochi.compass.tamil"`, and `"ta"` instead of `"te"` in `localeFilters` |
 | `TeluguTextTest.kt` | Becomes `TamilTextTest.kt` with the agreed Tamil wording |
 | `README.md` | Title, introduction and the table "This edition" |
@@ -229,7 +232,7 @@ These tests need no changes for a new language:
 | `TranslationsTest` | The app offers its own language and English only; no missing, extra, empty or untranslated text; placeholders intact; no other script mixed in; no text written in Kotlin |
 | `FontCoverageTest` | The bundled fonts have every letter and digit that is shown |
 | `SettingsRepositoryTest` | The choice survives a restart |
-| `DocumentationTest` | The documents name files, links, versions and values that exist |
+| `DocumentationTest` | The documents name files, links, versions and values that exist; every app has a name of its own |
 | `CompassFlowTest` | All directions, sensor states, calibration and language switching, once in each language |
 
 Then look at every screen in light and dark, at font size 100 % and 200 %, on a small phone (360 dp
