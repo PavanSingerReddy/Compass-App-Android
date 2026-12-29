@@ -52,23 +52,23 @@
     <string name="move_your_phone">ஃபோனை நகர்த்துங்கள்</string>
     <string name="calibration_instruction">உங்கள் ஃபோனைக் காற்றில் 8 வடிவில் மெதுவாக நகர்த்துங்கள்.</string>
     <string name="calibration_repeat">இப்படி நான்கைந்து முறை செய்யுங்கள்.</string>
-    <string name="calibration_note">திசைகாட்டியின் சென்சாரை ஃபோன் தானாகவே சரிசெய்துகொள்ளும். இப்படி நகர்த்துவது அதற்கு உதவும்.</string>
+    <string name="calibration_note">திசைகாட்டியின் சென்சாரை ஃபோன் தானாகவே சரிசெய்யும். இப்படி நகர்த்துவது அதற்கு உதவும்.</string>
     <string name="calibration_done">சரி, புரிந்தது</string>
     <string name="calibration_animation_description">ஃபோனை 8 வடிவில் நகர்த்துவதைக் காட்டும் படம்</string>
 
     <!-- How to use -->
     <string name="howto_hold_title">ஃபோனைச் சமமாகப் பிடியுங்கள்</string>
-    <string name="howto_hold_body">திரை மேலே பார்த்தபடி இருக்க, ஃபோனை உள்ளங்கையில் வையுங்கள்.</string>
+    <string name="howto_hold_body">திரை மேலே பார்த்தபடி இருக்க, ஃபோனை உள்ளங்கை மேல் வையுங்கள்.</string>
     <string name="howto_turn_title">மெதுவாகத் திரும்புங்கள்</string>
-    <string name="howto_turn_body">நீங்கள் எந்தப் பக்கம் திரும்புகிறீர்களோ, அந்தத் திசையின் பெயர் மேலே பெரிய எழுத்துகளில் தெரியும்.</string>
+    <string name="howto_turn_body">நீங்கள் பார்க்கும் திசையின் பெயர் மேலே பெரிய எழுத்தில் தெரியும்.</string>
     <string name="howto_needle_title">தங்க நிற முள் வடக்கைக் காட்டும்</string>
-    <string name="howto_needle_body">நீங்கள் எந்தப் பக்கம் திரும்பினாலும், தங்க நிற முள் எப்போதும் வடக்கையே காட்டும்.</string>
+    <string name="howto_needle_body">நீங்கள் எப்படி நின்றாலும், தங்க நிற முள் எப்போதும் வடக்கையே காட்டும்.</string>
     <string name="howto_magnet_title">காந்தங்களிலிருந்து தள்ளி வையுங்கள்</string>
     <string name="howto_magnet_body">ஸ்பீக்கர், இரும்புப் பொருட்கள், காந்தம் உள்ள ஃபோன் கவர் ஆகியவை அருகில் இருந்தால் திசை தவறாகத் தெரியலாம்.</string>
     <string name="howto_outdoors_title">திறந்த வெளியில் நன்றாக வேலை செய்யும்</string>
-    <string name="howto_outdoors_body">வீட்டுக்கு வெளியே, திறந்த இடத்தில் திசை இன்னும் சரியாகத் தெரியும். வாகனங்களில் வித்தியாசம் வரலாம்.</string>
+    <string name="howto_outdoors_body">வீட்டுக்கு வெளியே, திறந்த இடத்தில் திசை இன்னும் சரியாகத் தெரியும். வண்டியில் வித்தியாசம் வரலாம்.</string>
     <string name="howto_calibrate_title">திசை தவறாகத் தோன்றினால்</string>
-    <string name="howto_calibrate_body">ஃபோனைக் காற்றில் 8 வடிவில் நான்கைந்து முறை மெதுவாக நகர்த்துங்கள். துல்லியம் மேம்படும்.</string>
+    <string name="howto_calibrate_body">ஃபோனைக் காற்றில் 8 வடிவில் நான்கைந்து முறை மெதுவாக நகர்த்தவும். துல்லியம் மேம்படும்.</string>
 
     <!-- Settings -->
     <string name="language">மொழி</string>
