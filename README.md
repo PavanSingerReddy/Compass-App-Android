@@ -1,4 +1,4 @@
-# कम्पास – Nepali Compass
+# नेपाली कम्पास – Nepali Compass
 
 A Nepali-first Android compass designed for older people: one large dial, the direction in big Nepali
 letters, and nothing else in the way. It works offline, asks for no permissions, and has no ads or

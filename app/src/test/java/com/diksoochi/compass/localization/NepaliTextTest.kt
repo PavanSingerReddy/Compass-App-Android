@@ -23,7 +23,7 @@ class NepaliTextTest {
 
     @Test
     fun mainWords() = assertTexts(
-        "app_name" to "कम्पास",
+        "app_name" to "नेपाली कम्पास",
         "your_direction" to "तपाईँको दिशा",
         "degrees" to "डिग्री",
         "calibration" to "क्यालिब्रेसन",
