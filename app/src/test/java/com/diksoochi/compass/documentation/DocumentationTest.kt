@@ -1,5 +1,6 @@
 package com.diksoochi.compass.documentation
 
+import com.diksoochi.compass.localization.StringFiles
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -83,6 +84,23 @@ class DocumentationTest {
             val definition = Regex("""\b${name.trim('`')}\b[^=\n]*= *${Regex.escape(value.trim('`'))}(?![\w.])""")
             assertTrue("ARCHITECTURE.md: $name is no longer $value in $file", definition.containsMatchIn(code))
         }
+    }
+
+    /** The other apps are on other branches, so this relies on the table that all branches share. */
+    @Test
+    fun `every app has a name of its own`() {
+        // Some rows add a remark, such as "the default branch".
+        fun branchIn(cell: String) = cell.trim('`').takeWhile { it.isLetter() || it == '/' }
+        val apps = tableRows(File(root, "docs/MULTILINGUAL_ARCHITECTURE.md").readText())
+            .filter { it[0].startsWith("`feature/") }
+            .associate { branchIn(it[0]) to it[1] }
+        assertTrue("The table of apps was not found", apps.size > 10)
+        val shared = apps.entries.groupBy({ it.value }, { it.key }).filterValues { it.size > 1 }
+        assertEquals("Apps with the same name", emptyMap<String, List<String>>(), shared)
+
+        val branch = branchIn(tableRows(readme).first { it[0] == "Git branch" }[1])
+        assertEquals("Name of $branch in the guide", StringFiles.editionName, apps[branch])
+        assertTrue("Google Play allows 30 characters", StringFiles.editionName.length <= 30)
     }
 
     private fun tableRows(markdown: String): List<List<String>> =
