@@ -40,16 +40,22 @@ private data class WholeWords(private val size: TextUnit) : TextAutoSize {
 
     override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit {
         if (!constraints.hasBoundedWidth) return size
-        // For text, the minimum intrinsic width is the width of its longest word.
-        val longestWord = performLayout(constraints, text, size).multiParagraph.minIntrinsicWidth
-        if (longestWord <= constraints.maxWidth) return size
-        // One pixel is kept back for rounding.
-        val fitting = size.toPx() * (constraints.maxWidth - 1) / longestWord
-        return maxOf(fitting, SMALLEST.toPx()).toSp()
+        var fitting = size
+        // More than one round may be needed: letters are placed on whole pixels, so the width of a word
+        // does not follow the font size exactly.
+        while (true) {
+            // For text, the minimum intrinsic width is the width of its longest word.
+            val longestWord = performLayout(constraints, text, fitting).multiParagraph.minIntrinsicWidth
+            if (longestWord <= constraints.maxWidth) return fitting
+            val smaller = fitting.toPx() * minOf(constraints.maxWidth / longestWord, SMALLEST_STEP)
+            if (smaller <= SMALLEST.toPx()) return SMALLEST.toSp()
+            fitting = smaller.toSp()
+        }
     }
 
     private companion object {
         /** No text outside the dial is smaller than this. */
         val SMALLEST = 16.dp
+        const val SMALLEST_STEP = 0.98f
     }
 }
