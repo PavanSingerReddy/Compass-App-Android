@@ -2,6 +2,7 @@ package com.diksoochi.compass.ui.about
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,7 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import com.diksoochi.compass.BuildConfig
 import com.diksoochi.compass.R
 import com.diksoochi.compass.ui.components.SubScreen
+import com.diksoochi.compass.ui.components.WholeWordsText
 import com.diksoochi.compass.ui.theme.ForestGreen
 
 @Composable
@@ -51,14 +52,14 @@ fun AboutScreen(onBack: () -> Unit) {
                 )
             }
             Spacer(Modifier.height(16.dp))
-            Text(stringResource(R.string.app_name), style = typography.displayMedium, color = colors.primary)
+            WholeWordsText(stringResource(R.string.app_name), typography.displayMedium, color = colors.primary)
             Text(
                 stringResource(R.string.app_subtitle),
                 style = typography.bodyMedium,
                 color = colors.onSurfaceVariant,
             )
             Spacer(Modifier.height(16.dp))
-            Text(
+            WholeWordsText(
                 stringResource(R.string.about_description),
                 style = typography.titleMedium,
                 color = colors.onBackground,
@@ -87,7 +88,7 @@ fun AboutScreen(onBack: () -> Unit) {
 private fun Section(title: String, body: String) {
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     Column(Modifier.padding(vertical = 16.dp)) {
-        Text(
+        WholeWordsText(
             title,
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,

@@ -13,12 +13,23 @@ everything that is not about languages, see [ARCHITECTURE.md](../ARCHITECTURE.md
 
 ## Editions and branches
 
-| Branch | App | Languages in the app | Status |
-|---|---|---|---|
-| `feature/telugu` (default branch) | దిక్సూచి | Telugu, English | Exists |
-| `feature/hindi` | दिशासूचक | Hindi, English | Exists |
-| `feature/tamil` | திசைகாட்டி | Tamil, English | Exists |
-| `feature/kannada`, `feature/malayalam`, `feature/marathi` | – | Its own, English | Create when work starts |
+| Branch | App | Languages in the app | Texts | Script |
+|---|---|---|---|---|
+| `feature/telugu` (default branch) | దిక్సూచి | Telugu, English | `values-te` | Telugu |
+| `feature/hindi` | दिशासूचक | Hindi, English | `values-hi` | Devanagari |
+| `feature/tamil` | திசைகாட்டி | Tamil, English | `values-ta` | Tamil |
+| `feature/bengali` | কম্পাস | Bengali, English | `values-bn` | Bengali |
+| `feature/marathi` | होकायंत्र | Marathi, English | `values-mr` | Devanagari |
+| `feature/gujarati` | હોકાયંત્ર | Gujarati, English | `values-gu` | Gujarati |
+| `feature/kannada` | ದಿಕ್ಸೂಚಿ | Kannada, English | `values-kn` | Kannada |
+| `feature/odia` | କମ୍ପାସ | Odia, English | `values-or` | Oriya |
+| `feature/malayalam` | വടക്കുനോക്കി | Malayalam, English | `values-ml` | Malayalam |
+| `feature/punjabi` | ਦਿਸ਼ਾ ਸੂਚਕ | Punjabi, English | `values-pa` | Gurmukhi |
+| `feature/assamese` | কম্পাছ | Assamese, English | `values-as` | Bengali |
+| `feature/nepali` | कम्पास | Nepali, English | `values-ne` | Devanagari |
+| `feature/maithili` | कम्पास | Maithili, English | `values-mai` | Devanagari |
+| `feature/santali` | ᱠᱚᱢᱯᱟᱥ | Santali, English | `values-sat` | Ol Chiki |
+| `feature/sindhi` | قطب نما | Sindhi, English | `values-sd` | Arabic, right to left |
 
 There is no `main` branch. `feature/telugu` takes its place: new languages start from it, and shared
 improvements go there first.
@@ -43,7 +54,7 @@ make every later merge conflict.
 
 | Part | Where |
 |---|---|
-| Texts in the app's own language | `res/values-te/strings.xml` or `res/values-hi/strings.xml`, … |
+| Texts in the app's own language | `res/values-te/strings.xml`, in the Hindi app `res/values-hi/strings.xml`, … |
 | English texts, and the list of every text there is | `res/values/strings.xml` |
 | Each language's name for itself, credited typefaces | `res/values/languages.xml` |
 | The app's two languages | `data/AppLanguage.kt` |
@@ -72,13 +83,26 @@ which is English, or the edition's own language when the app is in English.
 
 `ScriptFonts` holds the fonts of one script, a `lineHeightScale`, because some scripts need taller
 lines, and a `displayLineStyle`, because some fonts reserve too much empty space below large words.
-Languages that share a script share the fonts: Marathi can use `DevanagariFonts` from the Hindi branch as
-it is. The language is also passed to the text renderer, so that Marathi gets Marathi letter shapes.
+Languages that share a script share the fonts: Hindi, Marathi, Nepali and Maithili use the same files, and so do
+Bengali and Assamese. The language is also passed to the text renderer, so that Marathi gets Marathi letter shapes.
 
 ### Numbers
 
 Use `AppLanguage.formatNumber()` or a `%d` placeholder, never `toString()`. Both write the digits that
-are usual for the language: 45 in Telugu, Hindi and Tamil, ४५ in Marathi.
+are usual for the language. Bengali, Assamese, Marathi, Nepali, Santali and Sindhi have their own digits, such as ४५ in
+Marathi; the other apps show 45. Android decides which ones, and an old version that does not know a language
+writes 45.
+
+The figure of 8 in the calibration texts is a shape, not a number. Always write the Latin 8, because ८ and ৮ look
+different. If the language has its own digits, say "the English 8". Attach a case ending directly to it, as in the Nepali 8को,
+or a line may break between the two.
+
+### Reading direction
+
+A language written from right to left needs no extra code. `ProvideAppLanguage` sets the direction from the
+language, rows and back arrows follow, and the dial stays as it is. In new screens use `start` and `end`, never
+`left` and `right`, `placeRelative` instead of `place`, and `android:autoMirrored="true"` for icons that point
+along the text. The Sindhi app is the one to try such changes on.
 
 ## Add a language app, step by step
 
@@ -108,6 +132,8 @@ Translate every text in the copy. Also:
 - Keep every `name`, and keep placeholders such as `%1$s` and `%2$d`.
 - Write what an older person would say, not a word-for-word translation. Have a native speaker read
   all screens.
+- Look up the four directions in a dictionary, even if they seem obvious. In Santali, two common words for
+  north and south also mean left and right, and sources disagree about which is which.
 - Keep the words on the main screen short. `calibration` and `how_to_use` stand side by side only if both fit, and
   otherwise take height from the dial. The Tamil app says "Help" for `how_to_use`, because the literal
   translation is too long.
@@ -122,6 +148,15 @@ git rm app/src/main/res/font/noto_*_telugu_*.ttf app/src/main/assets/licenses/no
 Use static `.ttf` files from [Noto](https://fonts.google.com/noto) that also contain Latin letters and
 the ° sign: a sans in Regular, SemiBold and Bold, and a serif in Bold. Name them
 `noto_sans_tamil_regular.ttf` and so on, and add their licence to `assets/licenses/`.
+
+Check three things, because the Noto families differ:
+
+- The Latin letters really get bolder in SemiBold and Bold. If they do not, as in Noto Sans Kannada, copy them from
+  Noto Sans and Noto Serif.
+- Letters sit in the middle of their line, so that a word on a button is level with its icon. If they do not, set
+  the ascent and descent in the font file, as was done for Kannada, Odia and Sindhi.
+- There is a serif. Ol Chiki has none, so the Santali app uses the bold sans for large words, and Sindhi uses Noto
+  Naskh Arabic.
 
 A language in Devanagari, such as Marathi, can take the files from the Hindi branch instead:
 
@@ -147,7 +182,7 @@ val TamilFonts = ScriptFonts(
 
 | File | Change |
 |---|---|
-| `AppLanguage.kt` | `TELUGU("te-IN")` becomes `TAMIL("ta-IN")` |
+| `AppLanguage.kt` | `TELUGU("te-IN")` becomes `TAMIL("ta-IN")`. Name the script in the tag if the language has several: `sd-IN` alone would mean Sindhi in Devanagari, so the Sindhi app uses `sd-Arab-IN` |
 | `LanguageAppearance.kt` | The Telugu line in `nameRes` and in `fonts` becomes Tamil |
 | `languages.xml` | `language_telugu` becomes `<string name="language_tamil" translatable="false">தமிழ்</string>`; name the new fonts in `bundled_typefaces` |
 | `Edition.kt` | `defaultLanguage = AppLanguage.TAMIL` |
@@ -176,6 +211,7 @@ These tests need no changes for a new language:
 | Test | Checks |
 |---|---|
 | `TranslationsTest` | The app offers its own language and English only; no missing, extra, empty or untranslated text; placeholders intact; no other script mixed in; no text written in Kotlin |
+| `FontCoverageTest` | The bundled fonts have every letter and digit that is shown |
 | `SettingsRepositoryTest` | The choice survives a restart |
 | `DocumentationTest` | The documents name files, links, versions and values that exist |
 | `CompassFlowTest` | All directions, sensor states, calibration and language switching, once in each language |
@@ -188,7 +224,6 @@ wide) and a tablet:
   below, set `displayLineStyle` to `CompactLines`.
 - The app's name is shown in full beside the settings button at 100 %. It may be left out at larger sizes.
 - The longest direction name fits on one line, and the four names on the dial clear the needle.
-- No letter falls back to another font.
 
 Finally, let TalkBack read the main screen, and try the compass on a real phone. An emulator cannot
 show how accurate the sensors are.
@@ -233,6 +268,6 @@ git merge feature/telugu
 4. Never test which language is active inside a screen. Put the difference into strings,
    `LanguageAppearance.kt` or `ScriptFonts`.
 5. Never rename an `AppLanguage` entry, because its name is what is stored on people's phones.
-6. Change the agreed wording only on purpose: `TeluguTextTest`, `HindiTextTest` or `TamilTextTest` protects it.
+6. Change the agreed wording only on purpose: the test of each app, such as `TeluguTextTest`, protects it.
 7. Leave room for text to grow. Use `ButtonGroup`, wrapping rows and auto-sized lines instead of fixed
    widths.

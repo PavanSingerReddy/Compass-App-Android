@@ -52,6 +52,7 @@ import com.diksoochi.compass.ui.components.ButtonEmphasis
 import com.diksoochi.compass.ui.components.ButtonGroup
 import com.diksoochi.compass.ui.components.IconTextButton
 import com.diksoochi.compass.ui.components.StatusCard
+import com.diksoochi.compass.ui.components.WholeWordsText
 import com.diksoochi.compass.ui.language.LocalAppLanguage
 import com.diksoochi.compass.ui.language.companionStringResource
 import com.diksoochi.compass.ui.language.formatNumber
@@ -222,7 +223,8 @@ private fun FittedLine(text: String, style: TextStyle, modifier: Modifier = Modi
 @Composable
 private fun Actions(onOpenCalibration: (() -> Unit)?, onOpenHowTo: () -> Unit) {
     val textStyle = MaterialTheme.typography.labelLarge.copy(fontSize = 17.sp)
-    val padding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+    // Narrow, so that both buttons fit side by side on more phones; spare room is shared out anyway.
+    val padding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
     ButtonGroup {
         if (onOpenCalibration != null) {
             IconTextButton(
@@ -354,7 +356,7 @@ private fun SensorMissingLayout(
                 tint = MaterialTheme.colorScheme.error,
                 modifier = Modifier.size(88.dp),
             )
-            Text(
+            WholeWordsText(
                 text = stringResource(R.string.sensor_missing),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onBackground,
