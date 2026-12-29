@@ -56,8 +56,8 @@ import com.diksoochi.compass.ui.components.WholeWordsText
 import com.diksoochi.compass.ui.language.LocalAppLanguage
 import com.diksoochi.compass.ui.language.companionStringResource
 import com.diksoochi.compass.ui.language.formatNumber
-import com.diksoochi.compass.ui.language.pluralNumberResource
 import com.diksoochi.compass.ui.language.inLanguage
+import com.diksoochi.compass.ui.language.pluralNumberResource
 import kotlin.math.max
 import kotlin.math.min
 
