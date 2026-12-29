@@ -11,32 +11,32 @@ class SindhiTextTest {
 
     @Test
     fun directions() = assertTexts(
-        "direction_north" to "اتر",
-        "direction_north_east" to "اتر اوڀر",
-        "direction_east" to "اوڀر",
-        "direction_south_east" to "ڏکڻ اوڀر",
-        "direction_south" to "ڏکڻ",
-        "direction_south_west" to "ڏکڻ اولهه",
-        "direction_west" to "اولهه",
-        "direction_north_west" to "اتر اولهه",
+        "direction_north" to "उतरु",
+        "direction_north_east" to "उतर ओभरु",
+        "direction_east" to "ओभरु",
+        "direction_south_east" to "ॾखण ओभरु",
+        "direction_south" to "ॾखणु",
+        "direction_south_west" to "ॾखण ओलहु",
+        "direction_west" to "ओलहु",
+        "direction_north_west" to "उतर ओलहु",
     )
 
     @Test
     fun mainWords() = assertTexts(
-        "app_name" to "قطب نما",
-        "your_direction" to "توهان جو رخ",
-        "degrees" to "درجا",
-        "calibration" to "ڪيليبريشن",
-        "settings" to "سيٽنگون",
-        "how_to_use" to "مدد",
-        "move_your_phone" to "فون کي گهمايو",
-        "status_good" to "سٺي درستگي",
-        "status_fair" to "وچولي درستگي",
-        "status_low" to "گهٽ درستگي",
-        "status_needs_calibration" to "ڪيليبريشن جي ضرورت آهي",
-        "status_interference" to "مقناطيسي رڪاوٽ",
-        "sensor_missing" to "ضروري سينسر ناهي",
-        "calibration_done" to "سمجهي ويس",
+        "app_name" to "क़ुतुबनुमा",
+        "your_direction" to "तव्हां जो रुख़ु",
+        "degrees" to "डिग्रियूं",
+        "calibration" to "कैलिब्रेशन",
+        "settings" to "सेटिंगूं",
+        "how_to_use" to "मदद",
+        "move_your_phone" to "फ़ोन खे घुमायो",
+        "status_good" to "रुख़ु सही आहे",
+        "status_fair" to "रुख़ु लॻ भॻ सही आहे",
+        "status_low" to "रुख़ु पूरो सही नाहे",
+        "status_needs_calibration" to "कैलिब्रेशन जी ज़रूरत आहे",
+        "status_interference" to "चक़मक़ जी रुकावट",
+        "sensor_missing" to "ज़रूरी सेन्सर नाहे",
+        "calibration_done" to "समझ में आयो",
     )
 
     private fun assertTexts(vararg expected: Pair<String, String>) =

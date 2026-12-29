@@ -27,7 +27,7 @@ android {
 
     androidResources {
         // Every language in AppLanguage. Texts that libraries bring in other languages are left out.
-        localeFilters += listOf("sd", "en")
+        localeFilters += listOf("b+sd+Deva", "en")
     }
 
     signingConfigs {

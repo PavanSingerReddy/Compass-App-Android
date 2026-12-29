@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">क़ुतुबनुमा</string>
+    <string name="app_subtitle">Sindhi Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">उतरु</string>
+    <string name="direction_north_east">उतर ओभरु</string>
+    <string name="direction_east">ओभरु</string>
+    <string name="direction_south_east">ॾखण ओभरु</string>
+    <string name="direction_south">ॾखणु</string>
+    <string name="direction_south_west">ॾखण ओलहु</string>
+    <string name="direction_west">ओलहु</string>
+    <string name="direction_north_west">उतर ओलहु</string>
+
+    <!-- Compass -->
+    <string name="your_direction">तव्हां जो रुख़ु</string>
+    <string name="degrees">डिग्रियूं</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">क़ुतुबनुमा. तव्हां जो रुख़ु %1$s, %2$d डिग्रियूं.</item>
+        <item quantity="other">क़ुतुबनुमा. तव्हां जो रुख़ु %1$s, %2$d डिग्रियूं.</item>
+    </plurals>
+    <string name="compass_starting">क़ुतुबनुमा शुरू थी रहियो आहे…</string>
+    <string name="compass_starting_detail">थोरो तरसो</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">सेन्सर जी हालत</string>
+    <string name="status_good">रुख़ु सही आहे</string>
+    <string name="status_good_detail">क़ुतुबनुमा ठीक कमु करे रहियो आहे</string>
+    <string name="status_fair">रुख़ु लॻ भॻ सही आहे</string>
+    <string name="status_fair_detail">थोरो फ़र्क़ु थी सघे थो</string>
+    <string name="status_low">रुख़ु पूरो सही नाहे</string>
+    <string name="status_low_detail">बहितर करण लाइ हिते दॿायो</string>
+    <string name="status_needs_calibration">कैलिब्रेशन जी ज़रूरत आहे</string>
+    <string name="status_needs_calibration_detail">हीउ रुख़ु ग़लत थी सघे थो. हिते दॿायो</string>
+    <string name="status_interference">चक़मक़ जी रुकावट</string>
+    <string name="status_interference_detail">फ़ोन खे लोह ऐं चक़मक़ खां परे रखो</string>
+    <string name="sensor_missing">ज़रूरी सेन्सर नाहे</string>
+    <string name="sensor_missing_detail">रुख़ु मालूम करण लाइ चक़मक़ी सेन्सर घुरिजे, जेको हिन फ़ोन में नाहे. इन करे क़ुतुबनुमा हिन फ़ोन ते कमु न कंदो.</string>
+    <string name="sensor_not_responding">सेन्सर जवाबु नथो ॾिए</string>
+    <string name="sensor_not_responding_detail">ऐप बंद करे वरी खोलियो</string>
+
+    <!-- Navigation -->
+    <string name="calibration">कैलिब्रेशन</string>
+    <string name="settings">सेटिंगूं</string>
+    <string name="how_to_use">मदद</string>
+    <string name="back">वापसि</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">फ़ोन खे घुमायो</string>
+    <string name="calibration_instruction">फ़ोन खे हवा में आहिस्ते आहिस्ते अंग्रेज़ी 8 जी शिकिलि में घुमायो.</string>
+    <string name="calibration_repeat">इएं चारि पंज भेरा करियो.</string>
+    <string name="calibration_note">फ़ोन पंहिंजे क़ुतुबनुमा जे सेन्सर खे पाण दुरुस्त करे थो. इएं घुमाइण सां उन खे मदद मिले थी.</string>
+    <string name="calibration_done">समझ में आयो</string>
+    <string name="calibration_animation_description">फ़ोन खे अंग्रेज़ी 8 जी शिकिलि में घुमाइण जी तस्वीर</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">फ़ोन खे सिधो रखो</string>
+    <string name="howto_hold_body">स्क्रीन मथे करे फ़ोन खे हथ जी तिरीअ ते रखो.</string>
+    <string name="howto_turn_title">आहिस्ते आहिस्ते फिरो</string>
+    <string name="howto_turn_body">तव्हां जंहिं तरफ़ि मुंहुं कंदा, उन तरफ़ जो नालो मथे वॾनि अखरनि में नज़र ईंदो.</string>
+    <string name="howto_needle_title">सोनहरी सुई उतरु ॾेखारे थी</string>
+    <string name="howto_needle_body">तव्हां कंहिं बि तरफ़ि फिरो, सोनहरी सुई हमेशह उतर तरफ़ि रहंदी आहे.</string>
+    <string name="howto_magnet_title">चक़मक़ खां परे रखो</string>
+    <string name="howto_magnet_body">स्पीकर, लोह जे शयुनि या चक़मक़ वारे फ़ोन कवर सबबि रुख़ु ग़लत थी सघे थो.</string>
+    <string name="howto_outdoors_title">खुलियल जॻह ते वधीक सही</string>
+    <string name="howto_outdoors_body">घर खां ॿाहिर खुलियल जॻह ते रुख़ु वधीक सही हूंदो आहे. गाॾीअ में फ़र्क़ु थी सघे थो.</string>
+    <string name="howto_calibrate_title">जेकॾहिं रुख़ु ग़लत लॻे</string>
+    <string name="howto_calibrate_body">फ़ोन खे आहिस्ते आहिस्ते अंग्रेज़ी 8 जी शिकिलि में चारि पंज भेरा घुमायो. इन सां रुख़ु वधीक सही ईंदो.</string>
+
+    <!-- Settings -->
+    <string name="language">ॿोली</string>
+    <string name="theme">स्क्रीन जो रंगु</string>
+    <string name="theme_light">हलको रंगु</string>
+    <string name="theme_dark">गहरो रंगु</string>
+    <string name="theme_system">फ़ोन जे मुताबिक़</string>
+    <string name="direction_alerts">रुख़ु बदिलिजण ते</string>
+    <string name="haptics">वाइब्रेशन</string>
+    <string name="haptics_detail">फ़ोन आहिस्ते कंबंदो</string>
+    <string name="sound">आवाज़ु</string>
+    <string name="sound_detail">हलको आवाज़ु ईंदो</string>
+    <string name="about">ऐप बाबति</string>
+
+    <!-- About -->
+    <string name="about_description">सही रुख़ु ॾेखारींदड़ सादो क़ुतुबनुमा.</string>
+    <string name="about_version">वर्शन %1$s</string>
+    <string name="about_privacy_title">तव्हां जी ॼाण तव्हां वटि ई रहे थी</string>
+    <string name="about_privacy_body">हिन ऐप खे इन्टरनेट जी ज़रूरत नाहे. हिन में को बि इश्तिहारु नाहे ऐं हीअ ऐप तव्हां जी का बि ॼाण गॾु नथी करे.</string>
+    <string name="about_north_title">हीउ कहिड़ो उतरु ॾेखारे थो?</string>
+    <string name="about_north_body">हीउ क़ुतुबनुमा चक़मक़ी उतरु ॾेखारे थो. उहो नक़्शे वारे उतर खां थोरो अलॻि थी सघे थो.</string>
+    <string name="about_font">फ़ॉन्ट: %1$s (SIL Open Font License 1.1)</string>
+</resources>
