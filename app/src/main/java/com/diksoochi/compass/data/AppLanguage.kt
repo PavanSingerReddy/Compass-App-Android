@@ -6,7 +6,6 @@ package com.diksoochi.compass.data
  * @property tag selects the `res/values-xx` folder and how numbers are written.
  */
 enum class AppLanguage(val tag: String) {
-    TELUGU("te-IN"),
     HINDI("hi-IN"),
     ENGLISH("en-IN");
 

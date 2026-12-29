@@ -27,7 +27,7 @@ android {
 
     androidResources {
         // Every language in AppLanguage. Texts that libraries bring in other languages are left out.
-        localeFilters += listOf("te", "hi", "en")
+        localeFilters += listOf("hi", "en")
     }
 
     signingConfigs {

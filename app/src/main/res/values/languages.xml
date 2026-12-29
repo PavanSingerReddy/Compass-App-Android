@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Never translated: a reader looks for their language by its own name, in its own letters. -->
 <resources>
-    <string name="language_telugu" translatable="false">తెలుగు</string>
     <string name="language_hindi" translatable="false">हिन्दी</string>
     <string name="language_english" translatable="false">English</string>
 
     <!-- Typefaces bundled in res/font, credited on the About screen -->
-    <string name="bundled_typefaces" translatable="false">Noto Sans Devanagari, Noto Serif Devanagari, Noto Sans Telugu, Noto Serif Telugu</string>
+    <string name="bundled_typefaces" translatable="false">Noto Sans Devanagari, Noto Serif Devanagari</string>
 </resources>
