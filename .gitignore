@@ -14,6 +14,9 @@ build/
 .externalNativeBuild/
 .cxx/
 
+# Personal settings of an AI assistant. The shared ones in .claude/settings.json are committed.
+.claude/settings.local.json
+
 # Built packages. Copy a release somewhere else, or attach it to a tag, to keep it.
 *.apk
 *.aab
