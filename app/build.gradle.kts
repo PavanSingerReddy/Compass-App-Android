@@ -72,6 +72,12 @@ android {
     }
 }
 
+// TranslationsTest reads these files itself. Without this, Gradle would skip the tests and report
+// success after a change that touches only a text.
+tasks.withType<Test>().configureEach {
+    inputs.files("src/main/res", "src/main/java").withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
