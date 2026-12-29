@@ -17,7 +17,7 @@ android {
 
     defaultConfig {
         // Each language edition has its own id, so that they can be installed side by side.
-        applicationId = "com.diksoochi.compass"
+        applicationId = "com.diksoochi.compass.odia"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
@@ -27,7 +27,7 @@ android {
 
     androidResources {
         // Every language in AppLanguage. Texts that libraries bring in other languages are left out.
-        localeFilters += listOf("te", "en")
+        localeFilters += listOf("or", "en")
     }
 
     signingConfigs {

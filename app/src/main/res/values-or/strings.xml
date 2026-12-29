@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">କମ୍ପାସ</string>
+    <string name="app_subtitle">Odia Compass</string>
+
+    <!-- Directions -->
+    <string name="direction_north">ଉତ୍ତର</string>
+    <string name="direction_north_east">ଉତ୍ତର-ପୂର୍ବ</string>
+    <string name="direction_east">ପୂର୍ବ</string>
+    <string name="direction_south_east">ଦକ୍ଷିଣ-ପୂର୍ବ</string>
+    <string name="direction_south">ଦକ୍ଷିଣ</string>
+    <string name="direction_south_west">ଦକ୍ଷିଣ-ପଶ୍ଚିମ</string>
+    <string name="direction_west">ପଶ୍ଚିମ</string>
+    <string name="direction_north_west">ଉତ୍ତର-ପଶ୍ଚିମ</string>
+
+    <!-- Compass -->
+    <string name="your_direction">ଆପଣଙ୍କ ଦିଗ</string>
+    <string name="degrees">ଡିଗ୍ରୀ</string>
+    <!-- Read aloud by TalkBack. %1$s is the direction, %2$d the heading -->
+    <plurals name="compass_description">
+        <item quantity="one">କମ୍ପାସ। ଆପଣଙ୍କ ଦିଗ %1$s, %2$d ଡିଗ୍ରୀ।</item>
+        <item quantity="other">କମ୍ପାସ। ଆପଣଙ୍କ ଦିଗ %1$s, %2$d ଡିଗ୍ରୀ।</item>
+    </plurals>
+    <string name="compass_starting">କମ୍ପାସ ଆରମ୍ଭ ହେଉଛି…</string>
+    <string name="compass_starting_detail">ଟିକେ ଅପେକ୍ଷା କରନ୍ତୁ</string>
+
+    <!-- Accuracy and sensor status -->
+    <string name="sensor_status">ସେନ୍ସରର ସ୍ଥିତି</string>
+    <string name="status_good">ଭଲ ସଠିକତା</string>
+    <string name="status_good_detail">ଠିକ୍ ଭାବେ କାମ କରୁଛି</string>
+    <string name="status_fair">ମଧ୍ୟମ ସଠିକତା</string>
+    <string name="status_fair_detail">ଦିଗରେ ଟିକେ ଫରକ ଥାଇପାରେ</string>
+    <string name="status_low">କମ୍ ସଠିକତା</string>
+    <string name="status_low_detail">ଠିକ୍ କରିବାକୁ ଏଠାରେ ଦବାନ୍ତୁ</string>
+    <string name="status_needs_calibration">କ୍ୟାଲିବ୍ରେସନ୍ ଦରକାର</string>
+    <string name="status_needs_calibration_detail">ଏହି ଦିଗ ଭୁଲ ହୋଇପାରେ। ଏଠାରେ ଦବାନ୍ତୁ</string>
+    <string name="status_interference">ଚୁମ୍ବକୀୟ ବାଧା ଅଛି</string>
+    <string name="status_interference_detail">ଫୋନକୁ ଲୁହା ଓ ଚୁମ୍ବକଠାରୁ ଦୂରରେ ରଖନ୍ତୁ</string>
+    <string name="sensor_missing">ଆବଶ୍ୟକ ସେନ୍ସର ନାହିଁ</string>
+    <string name="sensor_missing_detail">ଦିଗ ଜାଣିବା ପାଇଁ ଦରକାର ଥିବା ଚୁମ୍ବକୀୟ ସେନ୍ସର ଏହି ଫୋନରେ ନାହିଁ। ତେଣୁ ଏହି ଫୋନରେ କମ୍ପାସ କାମ କରିବ ନାହିଁ।</string>
+    <string name="sensor_not_responding">ସେନ୍ସର ସାଡ଼ା ଦେଉନାହିଁ</string>
+    <string name="sensor_not_responding_detail">ଆପଟି ବନ୍ଦ କରି ପୁଣି ଖୋଲନ୍ତୁ</string>
+
+    <!-- Navigation -->
+    <string name="calibration">କ୍ୟାଲିବ୍ରେସନ୍</string>
+    <string name="settings">ସେଟିଂସ୍</string>
+    <string name="how_to_use">ବ୍ୟବହାର ବିଧି</string>
+    <string name="back">ପଛକୁ</string>
+
+    <!-- Calibration -->
+    <string name="move_your_phone">ଫୋନକୁ ଘୁରାନ୍ତୁ</string>
+    <string name="calibration_instruction">ଫୋନକୁ ହାତରେ ଧରି ଶୂନ୍ୟରେ ଧୀରେ ଧୀରେ ଇଂରାଜୀ 8 ଆକାରରେ ଘୁରାନ୍ତୁ।</string>
+    <string name="calibration_repeat">ଏହିପରି ଚାରି-ପାଞ୍ଚ ଥର କରନ୍ତୁ।</string>
+    <string name="calibration_note">କମ୍ପାସର ସେନ୍ସରକୁ ଫୋନ ନିଜେ ଠିକ୍ କରିନିଏ। ଏହିପରି ଘୁରାଇବା ସେଥିରେ ସାହାଯ୍ୟ କରେ।</string>
+    <string name="calibration_done">ବୁଝିଗଲି</string>
+    <string name="calibration_animation_description">ଇଂରାଜୀ 8 ଆକାରରେ ଫୋନ ଘୁରାଇବାର ଚିତ୍ର</string>
+
+    <!-- How to use -->
+    <string name="howto_hold_title">ଫୋନକୁ ସମତଳ ଭାବେ ଧରନ୍ତୁ</string>
+    <string name="howto_hold_body">ସ୍କ୍ରିନ୍ ଉପରକୁ ରଖି ଫୋନକୁ ହାତ ପାପୁଲିରେ ରଖନ୍ତୁ।</string>
+    <string name="howto_turn_title">ଧୀରେ ଧୀରେ ବୁଲନ୍ତୁ</string>
+    <string name="howto_turn_body">ଆପଣ ଯେଉଁ ଆଡ଼କୁ ମୁହଁ କରିବେ, ସେହି ଦିଗର ନାମ ଉପରେ ବଡ଼ ଅକ୍ଷରରେ ଦେଖାଯିବ।</string>
+    <string name="howto_needle_title">ସୁନେଲି କଣ୍ଟା ଉତ୍ତର ଦେଖାଏ</string>
+    <string name="howto_needle_body">ଆପଣ ଯେଉଁ ଆଡ଼କୁ ବୁଲିଲେ ମଧ୍ୟ ସୁନେଲି କଣ୍ଟା ସବୁବେଳେ ଉତ୍ତର ଦିଗ ହିଁ ଦେଖାଏ।</string>
+    <string name="howto_magnet_title">ଚୁମ୍ବକଠାରୁ ଦୂରରେ ରଖନ୍ତୁ</string>
+    <string name="howto_magnet_body">ସ୍ପିକର, ଲୁହା ଜିନିଷ କିମ୍ବା ଚୁମ୍ବକ ଥିବା ଫୋନ କଭର ପାଖରେ ଥିଲେ ଦିଗ ଭୁଲ ଦେଖାଯାଇପାରେ।</string>
+    <string name="howto_outdoors_title">ଖୋଲା ଜାଗାରେ ଅଧିକ ସଠିକ</string>
+    <string name="howto_outdoors_body">ଘର ବାହାରେ ଖୋଲା ଜାଗାରେ ଦିଗ ଅଧିକ ସଠିକ ଦେଖାଯାଏ। ଗାଡ଼ିରେ ଫରକ ହୋଇପାରେ।</string>
+    <string name="howto_calibrate_title">ଦିଗ ଭୁଲ ଲାଗିଲେ</string>
+    <string name="howto_calibrate_body">ଫୋନକୁ ଶୂନ୍ୟରେ ଧୀରେ ଧୀରେ ଇଂରାଜୀ 8 ଆକାରରେ ଚାରି-ପାଞ୍ଚ ଥର ଘୁରାନ୍ତୁ। ଏହାଦ୍ୱାରା ସଠିକତା ବଢ଼େ।</string>
+
+    <!-- Settings -->
+    <string name="language">ଭାଷା</string>
+    <string name="theme">ସ୍କ୍ରିନର ରଙ୍ଗ</string>
+    <string name="theme_light">ହାଲୁକା ରଙ୍ଗ</string>
+    <string name="theme_dark">ଗାଢ଼ ରଙ୍ଗ</string>
+    <string name="theme_system">ଫୋନ ଅନୁସାରେ</string>
+    <string name="direction_alerts">ଦିଗ ବଦଳିଲେ</string>
+    <string name="haptics">କମ୍ପନ</string>
+    <string name="haptics_detail">ଫୋନ ହାଲୁକା କମ୍ପିବ</string>
+    <string name="sound">ଶବ୍ଦ</string>
+    <string name="sound_detail">ଧୀର ଶବ୍ଦ ଶୁଣାଯିବ</string>
+    <string name="about">ଆପ ବିଷୟରେ</string>
+
+    <!-- About -->
+    <string name="about_description">ସଠିକ ଦିଗ ଦେଖାଉଥିବା ଏକ ସରଳ କମ୍ପାସ।</string>
+    <string name="about_version">ସଂସ୍କରଣ %1$s</string>
+    <string name="about_privacy_title">ଆପଣଙ୍କ ତଥ୍ୟ ଆପଣଙ୍କ ପାଖରେ ହିଁ ରହେ</string>
+    <string name="about_privacy_body">ଏହି ଆପ ପାଇଁ ଇଣ୍ଟରନେଟ୍ ଦରକାର ନାହିଁ। ଏଥିରେ ବିଜ୍ଞାପନ ନାହିଁ ଏବଂ ଏହା ଆପଣଙ୍କର କୌଣସି ତଥ୍ୟ ସଂଗ୍ରହ କରେ ନାହିଁ।</string>
+    <string name="about_north_title">ଏହା କେଉଁ ଉତ୍ତର ଦିଗ ଦେଖାଏ?</string>
+    <string name="about_north_body">ଏହି କମ୍ପାସ ଚୁମ୍ବକୀୟ ଉତ୍ତର ଦିଗ ଦେଖାଏ। ଏହା ଭୌଗୋଳିକ ଉତ୍ତରଠାରୁ ଟିକେ ଅଲଗା ହୋଇପାରେ।</string>
+    <string name="about_font">ଫଣ୍ଟ: %1$s (SIL Open Font License 1.1)</string>
+</resources>
