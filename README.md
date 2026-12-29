@@ -4,7 +4,7 @@ A Kannada-first Android compass designed for older people: one large dial, the d
 letters, and nothing else in the way. It works offline, asks for no permissions, and has no ads or
 tracking.
 
-![Five screens of the app: the compass in light and dark, calibration, how to use, and settings](docs/images/screens.png)
+![Five screens of the app: the compass in dark and light, calibration, how to use, and settings](docs/images/screens.png)
 
 ## This edition
 
@@ -40,7 +40,8 @@ which also explains how to add one.
 - **Never invents a direction.** Without a reading there is no needle, and a message says why.
 - **Helps with calibration** by showing the figure-of-8 movement together with the live sensor status.
 - **Explains itself** in six short tips with pictures.
-- **Settings:** language, light or dark, a gentle vibration and an optional sound when the direction changes.
+- **Settings:** language, screen colour (dark at first; light or the same as the phone on request), a gentle
+  vibration and an optional sound when the direction changes.
 
 It shows magnetic north. True north would need the phone's location, and with it a permission.
 
