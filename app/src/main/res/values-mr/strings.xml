@@ -49,11 +49,11 @@
 
     <!-- Calibration -->
     <string name="move_your_phone">फोन हलवा</string>
-    <string name="calibration_instruction">फोन हवेत इंग्रजी 8 च्या आकारात हळूहळू फिरवा.</string>
+    <string name="calibration_instruction">फोन हवेत इंग्रजी 8च्या आकारात हळूहळू फिरवा.</string>
     <string name="calibration_repeat">असे चार-पाच वेळा करा.</string>
     <string name="calibration_note">होकायंत्राचा सेन्सर फोन स्वतःच दुरुस्त करतो. असे फिरवल्याने त्याला मदत होते.</string>
     <string name="calibration_done">समजले</string>
-    <string name="calibration_animation_description">इंग्रजी 8 च्या आकारात फोन फिरवण्याचे चित्र</string>
+    <string name="calibration_animation_description">इंग्रजी 8च्या आकारात फोन फिरवण्याचे चित्र</string>
 
     <!-- How to use -->
     <string name="howto_hold_title">फोन सपाट धरा</string>
@@ -67,7 +67,7 @@
     <string name="howto_outdoors_title">मोकळ्या जागेत अधिक अचूक</string>
     <string name="howto_outdoors_body">घराबाहेर मोकळ्या जागेत दिशा अधिक अचूक दिसते. वाहनात फरक पडू शकतो.</string>
     <string name="howto_calibrate_title">दिशा चुकीची वाटल्यास</string>
-    <string name="howto_calibrate_body">फोन हवेत इंग्रजी 8 च्या आकारात चार-पाच वेळा हळूहळू फिरवा. त्यामुळे अचूकता वाढते.</string>
+    <string name="howto_calibrate_body">फोन हवेत इंग्रजी 8च्या आकारात चार-पाच वेळा हळूहळू फिरवा. त्यामुळे अचूकता वाढते.</string>
 
     <!-- Settings -->
     <string name="language">भाषा</string>
