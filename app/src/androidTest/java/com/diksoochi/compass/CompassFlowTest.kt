@@ -145,9 +145,9 @@ class CompassFlowTest(private val language: AppLanguage) {
             val name = text(direction.nameRes)
             compose.onNodeWithText(name).assertIsDisplayed()
             compose.onNodeWithText(text(direction.nameRes, language.companion)).assertIsDisplayed()
-            compose.onNodeWithContentDescription(
-                resources(language).getQuantityString(R.plurals.compass_description, degrees, name, degrees),
-            ).assertIsDisplayed()
+            val readAloud = resources(language).getQuantityString(R.plurals.compass_description, degrees)
+                .replace("%1\$s", name).replace("%2\$d", language.formatNumber(degrees))
+            compose.onNodeWithContentDescription(readAloud).assertIsDisplayed()
         }
     }
 
