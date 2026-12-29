@@ -4,7 +4,7 @@ How the compass works inside, written for a developer who has never seen this co
 how to build it, start with [README.md](README.md).
 
 This document is the same on every language branch. Where languages differ, it says "the app's own language":
-Telugu on `feature/telugu`, Hindi on `feature/hindi`, Tamil on `feature/tamil`.
+Telugu on `feature/telugu`, Hindi on `feature/hindi`, and so on.
 
 - [The idea in one minute](#the-idea-in-one-minute)
 - [Layers](#layers)
@@ -296,7 +296,9 @@ It consists of layers, so that a moving frame does as little work as possible:
 - All sizes are fractions of the dial's radius, so it looks the same on every screen.
 - Text on the dial ignores the system font size, because it would no longer fit. The large words above the dial
   follow it.
-- The four names are measured in every language and shrink together if the longest would touch the needle.
+- The four names always have the same size. They are measured in every language and shrink together until the
+  longest fits. North and south share the ring with the needle and get less room than east and west, which may
+  reach further towards the hub (`LABEL_MAX_WIDTH`, `SIDE_LABEL_MAX_WIDTH`).
 
 ## Settings
 
@@ -327,7 +329,8 @@ English. The full guide, including how to add a language, is
 - English texts are in `res/values/`, because Android falls back to that folder. The app's own language is in
   `res/values-xx/`.
 - `ProvideAppLanguage.kt` wraps all screens in a context with the chosen locale, so `stringResource()` follows the
-  choice made inside the app. The phone's language is neither read nor changed.
+  choice made inside the app. The phone's language is neither read nor changed. The screen reads from right to left
+  if the chosen language does, whatever the phone uses. The dial is drawn, not laid out, so it is never mirrored.
 - The second line under the direction shows the same word in the other language (`AppLanguage.companion`).
 
 ## Theme and text
@@ -338,9 +341,12 @@ English. The full guide, including how to add a language, is
 - `Type.kt` defines the type scale. Nothing outside the dial is smaller than 16sp. Lines are taller than usual for Latin text,
   because Indian scripts stack signs above and below the letters.
 - Fonts are bundled, because the built-in Indian fonts differ between phone makers. A sans is used for reading and
-  a serif for large words.
+  a serif for large words, if the script has one.
 - `Buttons.kt` has the one button shape, always an icon with a word. `ButtonGroup` places buttons side by side if
   every word fits and stacks them otherwise, so that no word is ever broken in the middle.
+- `WholeWordsText.kt` is for headings, labels and messages. If one word alone is wider than its place, as happens
+  in languages with long words when the system font is large, the text shrinks until the word fits. Paragraphs use
+  the ordinary `Text` and keep the size the user has chosen.
 
 ## Accessibility
 
@@ -396,16 +402,17 @@ Unit tests in `app/src/test` run on the computer in seconds:
 | `CompassViewModelTest.kt` | Number and name agree, no false headings, sensors shared and switched off |
 | `SettingsRepositoryTest.kt` | Choices survive a restart, unknown values are harmless |
 | `TranslationsTest.kt` | Every text in both languages, placeholders intact, no text in Kotlin, no third language |
-| `TeluguTextTest`, `HindiTextTest` or `TamilTextTest` | The agreed wording in the app's own language |
+| `FontCoverageTest.kt` | Every bundled font has every letter and digit that the app shows |
+| `TeluguTextTest`, or its counterpart for the app's language | The agreed wording in the app's own language |
 | `DocumentationTest.kt` | This document and the README name the right files, links, versions and values |
 
-`StringFiles.kt` helps `TranslationsTest` read the string files.
+`StringFiles.kt` helps the tests in `localization/` read the string files.
 
 Instrumented tests in `app/src/androidTest` need a phone or an emulator:
 
 | File | Checks |
 |---|---|
-| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, the app's name on a narrow phone and in large text |
+| `CompassFlowTest.kt` | The whole interface with scripted readings, once in each language: all directions, every sensor state, calibration, language switching, double taps, button size, reading direction, the app's name on a narrow phone and in large text, whole words in headings and messages at 200 % |
 | `AndroidCompassSourceTest.kt` | On real or emulated sensors: the fallback agrees with the rotation vector within 5° |
 
 `CompassFlowTest` replaces `CompassSource` with a scripted one, so it can also show states that an emulator
@@ -510,6 +517,7 @@ Paths are relative to `app/src/main/java/com/diksoochi/compass/`.
 | `Buttons.kt` | `IconTextButton`, `ButtonGroup`, press animation |
 | `StatusCard.kt` | Words, icon and colour for every sensor state |
 | `SubScreen.kt` | Frame of all secondary screens |
+| `WholeWordsText.kt` | Headings and messages that shrink rather than break a word |
 | `Illustrations.kt` | Drawings for the tips, and the calibration animation |
 | **`ui/language/`** | |
 | `ProvideAppLanguage.kt` | Shows everything in the chosen language; second-language texts; number format |

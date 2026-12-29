@@ -1,18 +1,24 @@
 package com.diksoochi.compass
 
 import android.content.res.Configuration
+import android.icu.text.BreakIterator
+import android.text.TextUtils
+import android.view.View
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.LayoutDirection
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -23,6 +29,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.then
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,7 +53,9 @@ import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -241,11 +250,77 @@ class CompassFlowTest(private val language: AppLanguage) {
             compose.onNode(hasText(text(R.string.settings)) and hasClickAction()).assertIsDisplayed()
             compose.onAllNodes(hasText(text(R.string.app_name))).fetchSemanticsNodes()
                 .filter { it.layoutInfo.isPlaced }
-                .forEach { name ->
-                    val layouts = mutableListOf<TextLayoutResult>()
-                    name.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
-                    assertFalse("cut off at font size $scale", layouts.single().hasVisualOverflow)
-                }
+                .forEach { assertFalse("cut off at font size $scale", layoutOf(it).hasVisualOverflow) }
+        }
+    }
+
+    @Test
+    fun headingsAndMessagesNeverBreakAWordOnANarrowPhoneInLargeText() {
+        phone = DeviceConfigurationOverride.ForcedSize(DpSize(360.dp, 800.dp)) then
+            DeviceConfigurationOverride.FontScale(2f)
+        show(0f, CompassAccuracy.UNRELIABLE)
+        assertWordsAreWhole(R.string.status_needs_calibration, R.string.status_needs_calibration_detail)
+        show(0f, interference = true)
+        assertWordsAreWhole(R.string.status_interference, R.string.status_interference_detail)
+        show(0f)
+        assertWordsAreWhole(R.string.status_good, R.string.status_good_detail)
+
+        tapButton(text(R.string.how_to_use))
+        waitFor(text(R.string.howto_hold_title))
+        assertWordsAreWhole(
+            R.string.how_to_use, R.string.howto_hold_title, R.string.howto_turn_title, R.string.howto_needle_title,
+            R.string.howto_magnet_title, R.string.howto_outdoors_title, R.string.howto_calibrate_title,
+        )
+        tapButton(text(R.string.back))
+        tapButton(text(R.string.calibration))
+        waitFor(text(R.string.move_your_phone))
+        assertWordsAreWhole(R.string.calibration, R.string.move_your_phone)
+        tapButton(text(R.string.back))
+        tapButton(text(R.string.settings))
+        waitFor(text(R.string.theme))
+        assertWordsAreWhole(
+            R.string.settings, R.string.language, R.string.theme, R.string.theme_light, R.string.theme_dark,
+            R.string.theme_system, R.string.direction_alerts, R.string.haptics, R.string.haptics_detail,
+            R.string.sound, R.string.sound_detail, R.string.about,
+        )
+        tapButton(text(R.string.about))
+        waitFor(text(R.string.about_description))
+        assertWordsAreWhole(
+            R.string.about, R.string.app_name, R.string.about_description, R.string.about_privacy_title,
+            R.string.about_north_title,
+        )
+    }
+
+    private fun layoutOf(node: SemanticsNode): TextLayoutResult {
+        val layouts = mutableListOf<TextLayoutResult>()
+        node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        return layouts.single()
+    }
+
+    /** Every line has to end where the language allows a line to end. */
+    private fun assertWordsAreWhole(@StringRes vararg ids: Int) = ids.forEach { id ->
+        val text = text(id)
+        val breaks = BreakIterator.getLineInstance(Locale.forLanguageTag(language.tag)).apply { setText(text) }
+        val nodes = compose.onAllNodes(hasText(text), useUnmergedTree = true).fetchSemanticsNodes()
+        assertTrue("not on the screen: $text", nodes.isNotEmpty())
+        nodes.map(::layoutOf).forEach { layout ->
+            for (line in 0 until layout.lineCount) {
+                val end = layout.getLineEnd(line)
+                assertTrue("broken after \"${text.take(end)}\"", breaks.isBoundary(end))
+            }
+        }
+    }
+
+    @Test
+    fun theScreenReadsInTheDirectionOfTheLanguageWhateverThePhoneUses() {
+        val locale = Locale.forLanguageTag(language.tag)
+        val rightToLeft = TextUtils.getLayoutDirectionFromLocale(locale) == View.LAYOUT_DIRECTION_RTL
+        for (direction in LayoutDirection.entries) {
+            phone = DeviceConfigurationOverride.LayoutDirection(direction)
+            compose.waitForIdle()
+            val name = compose.onNodeWithText(text(R.string.app_name)).getBoundsInRoot()
+            val button = compose.onNode(hasText(text(R.string.settings)) and hasClickAction()).getBoundsInRoot()
+            assertEquals("phone set to $direction", rightToLeft, button.left < name.left)
         }
     }
 

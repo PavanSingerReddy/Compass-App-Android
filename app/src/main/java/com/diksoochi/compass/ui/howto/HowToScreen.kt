@@ -20,6 +20,7 @@ import com.diksoochi.compass.R
 import com.diksoochi.compass.ui.components.Illustration
 import com.diksoochi.compass.ui.components.Picture
 import com.diksoochi.compass.ui.components.SubScreen
+import com.diksoochi.compass.ui.components.WholeWordsText
 
 private enum class Tip(val picture: Picture, @param:StringRes val title: Int, @param:StringRes val body: Int) {
     HOLD(Picture.HOLD_FLAT, R.string.howto_hold_title, R.string.howto_hold_body),
@@ -52,7 +53,7 @@ private fun TipRow(tip: Tip) {
     ) {
         Illustration(tip.picture, Modifier.size(104.dp))
         Column(Modifier.weight(1f)) {
-            Text(
+            WholeWordsText(
                 text = stringResource(tip.title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
